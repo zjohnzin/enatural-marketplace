@@ -14,9 +14,26 @@ const products = [
     rating: 4.8,
     reviews: 234,
     image: 'img/product-honey.png',
+    images: ['img/product-honey.png', 'img/product-granola.png', 'img/product-tea.png'],
     badges: ['organic'],
     tags: ['organic'],
-    pix: true
+    pix: true,
+    category: 'Alimentos Naturais',
+    weight: '500g',
+    sku: 'MEL-ORG-500',
+    stock: 47,
+    shortDescription: 'Mel puro extraído de flores silvestres da Mata Atlântica, certificado orgânico pelo IBD.',
+    description: 'Nosso Mel Orgânico Silvestre é coletado de colmeias localizadas em áreas de preservação da Mata Atlântica, longe de agrotóxicos e poluição. O processo de extração a frio preserva todas as enzimas, antioxidantes e propriedades antibacterianas naturais do mel. Cada lote é testado em laboratório e certificado pelo IBD (Instituto Biodinâmico). Produção familiar sustentável, sem uso de antibióticos ou produtos químicos nas colmeias.',
+    ingredients: ['Mel puro de flores silvestres 100%'],
+    howToUse: 'Consuma 1 a 2 colheres de sopa por dia. Pode ser usado puro, em bebidas mornas (não ferventes, para preservar as enzimas), em receitas de culinária ou como adoçante natural.',
+    benefits: ['Rico em antioxidantes', 'Propriedades antibacterianas', 'Fonte de energia natural', 'Auxilia na imunidade', 'Adoçante saudável'],
+    specifications: { 'Embalagem': 'Vidro âmbar', 'Validade': '24 meses', 'Origem': 'Mata Atlântica, SP', 'Certificação': 'IBD Orgânico', 'Armazenamento': 'Ambiente, longe do calor' },
+    sellerInfo: { name: 'Apiário São José', tagline: 'Apicultura familiar sustentável desde 1982', rating: 4.9, totalReviews: 487, productsCount: 24, verified: true },
+    reviewsList: [
+      { author: 'Mariana C.', rating: 5, date: 'Jan 2026', text: 'Mel incrível! Sabor diferenciado, claramente de qualidade superior. Recebi rápido e bem embalado.' },
+      { author: 'Roberto S.', rating: 5, date: 'Dez 2025', text: 'Uso todo dia no chá. Muito melhor que o mel de supermercado. Vale cada centavo.' },
+      { author: 'Priscila M.', rating: 4, date: 'Nov 2025', text: 'Excelente produto, orgânico de verdade. Só achei o preço um pouco salgado, mas a qualidade justifica.' }
+    ]
   },
   {
     id: 2,
@@ -27,9 +44,27 @@ const products = [
     rating: 4.9,
     reviews: 187,
     image: 'img/product-matcha.png',
+    images: ['img/product-matcha.png', 'img/product-tea.png', 'img/product-supplements.png'],
     badges: ['natural', 'vegan'],
     tags: ['vegan', 'organic'],
-    pix: true
+    pix: true,
+    category: 'Chás e Infusões',
+    weight: '80g',
+    sku: 'MAT-CER-080',
+    stock: 23,
+    shortDescription: 'Matcha Ceremonial Grade autêntico do Japão, cultivado à sombra e moído em pedra para sabor superior.',
+    description: 'Nosso Matcha Ceremonial Grade é proveniente das regiões de Uji e Kagoshima, no Japão, onde as tradições milenares de cultivo são preservadas. As folhas de chá são cultivadas à sombra por 3–4 semanas antes da colheita, o que aumenta a concentração de clorofila e L-teanina. Após a colheita, as folhas são vaporizadas, secas e moídas lentamente em pedras de granito para produzir um pó ultrafino de coloração verde vibrante. Sem aditivos, sem açúcar, 100% folha de chá.',
+    ingredients: ['Folha de chá verde (Camellia sinensis) moída 100%'],
+    howToUse: 'Peneire 1–2 colheres de chá (2–4g) em uma tigela. Adicione 60–70ml de água a 70°C–80°C. Bata com um chasen (batedor de bambu) em movimentos em "W" até formar espuma. Beba imediatamente. Pode ser usado em receitas, lattes e smoothies.',
+    benefits: ['Rico em L-teanina (relaxamento focado)', 'Alto teor de antioxidantes (EGCG)', 'Energia sustentada sem nervosismo', 'Acelera o metabolismo', 'Detox natural'],
+    specifications: { 'Grau': 'Ceremonial Grade', 'Origem': 'Uji, Japão', 'Embalagem': 'Lata hermética', 'Validade': '12 meses', 'Armazenamento': 'Refrigerado após aberto' },
+    sellerInfo: { name: 'Chá & Vida', tagline: 'Especialistas em chás orientais e infusões premium', rating: 4.8, totalReviews: 312, productsCount: 41, verified: true },
+    reviewsList: [
+      { author: 'Fernanda L.', rating: 5, date: 'Fev 2026', text: 'O melhor matcha que já experimentei no Brasil. Coloração verde intensa e sabor umami perfeito.' },
+      { author: 'Lucas P.', rating: 5, date: 'Jan 2026', text: 'Substituí o café pelo matcha há 3 meses. Energia mais estável, sem ansiedade. Recomendo!' },
+      { author: 'Ana B.', rating: 5, date: 'Dez 2025', text: 'Produto de altíssima qualidade. A lata hermética mantém o frescor. Comprarei sempre aqui.' },
+      { author: 'Carlos T.', rating: 4, date: 'Nov 2025', text: 'Muito bom, mas prefiro um sabor um pouco menos amargo. Para fãs de matcha tradicional é perfeito.' }
+    ]
   },
   {
     id: 3,
@@ -40,9 +75,26 @@ const products = [
     rating: 4.7,
     reviews: 156,
     image: 'img/product-oils.png',
+    images: ['img/product-oils.png', 'img/product-honey.png', 'img/product-matcha.png'],
     badges: ['natural'],
     tags: ['vegan'],
-    pix: true
+    pix: true,
+    category: 'Óleos Essenciais',
+    weight: '3 × 10ml',
+    sku: 'KIT-OEO-REL',
+    stock: 15,
+    shortDescription: 'Kit com 3 óleos essenciais puros para aromaterapia: Lavanda, Ylang Ylang e Bergamota.',
+    description: 'Este kit cuidadosamente selecionado reúne os três óleos essenciais mais indicados para relaxamento e bem-estar emocional. A Lavanda (Lavandula angustifolia) é conhecida por suas propriedades calmantes. O Ylang Ylang reduz o estresse e eleva o humor. A Bergamota promove leveza e clareza mental. Todos os óleos são 100% puros, sem diluição, sem aditivos sintéticos, obtidos por destilação a vapor ou prensagem a frio.',
+    ingredients: ['Óleo essencial de Lavanda 10ml', 'Óleo essencial de Ylang Ylang 10ml', 'Óleo essencial de Bergamota 10ml'],
+    howToUse: 'Difusor: adicione 5–10 gotas. Banho relaxante: misture 15 gotas em sal grosso antes de adicionar à banheira. Massagem: dilua 3–5 gotas em 10ml de óleo vegetal. Inalação direta: pingue 1–2 gotas nas palmas, esfregue e inale profundamente.',
+    benefits: ['Reduz ansiedade e estresse', 'Melhora a qualidade do sono', 'Eleva o humor naturalmente', 'Aromaterapia terapêutica', 'Vegano e cruelty-free'],
+    specifications: { 'Conteúdo': '3 frascos de 10ml', 'Extração': 'Destilação a vapor / Prensagem a frio', 'Pureza': '100% puro sem diluição', 'Embalagem': 'Vidro âmbar com gotejador', 'Validade': '36 meses' },
+    sellerInfo: { name: 'Aroma Natural', tagline: 'Aromaterapia e bem-estar desde 2010', rating: 4.7, totalReviews: 289, productsCount: 35, verified: true },
+    reviewsList: [
+      { author: 'Juliana F.', rating: 5, date: 'Jan 2026', text: 'Uso o kit todo dia antes de dormir. A combinação de lavanda e ylang ylang é simplesmente divina!' },
+      { author: 'Beatriz A.', rating: 5, date: 'Dez 2025', text: 'Qualidade excepcional. Os óleos são muito concentrados e duram bastante. Perfeito para o difusor.' },
+      { author: 'Marina R.', rating: 4, date: 'Nov 2025', text: 'Amei o kit, a bergamota tem cheiro maravilhoso. Só achei a embalagem um pouco frágil no transporte.' }
+    ]
   },
   {
     id: 4,
@@ -53,9 +105,27 @@ const products = [
     rating: 4.6,
     reviews: 312,
     image: 'img/product-granola.png',
+    images: ['img/product-granola.png', 'img/product-honey.png', 'img/product-tea.png'],
     badges: ['organic', 'glutenfree'],
     tags: ['organic', 'glutenfree', 'lowcarb'],
-    pix: true
+    pix: true,
+    category: 'Alimentos Naturais',
+    weight: '400g',
+    sku: 'GRA-ART-400',
+    stock: 82,
+    shortDescription: 'Granola artesanal sem glúten com mix de castanhas, aveia certificada e mel orgânico, assada lentamente.',
+    description: 'Nossa Granola Artesanal é produzida em pequenos lotes para garantir qualidade e frescor. A receita foi desenvolvida por nutricionistas para oferecer o equilíbrio perfeito entre sabor e nutrição. Assada lentamente em baixa temperatura, preserva os nutrientes dos ingredientes. Sem conservantes artificiais, sem corantes, sem glúten certificado. Ideal para café da manhã, lanches ou como cobertura de iogurtes e frutas.',
+    ingredients: ['Aveia em flocos certificada sem glúten', 'Castanha-do-Brasil', 'Amêndoas', 'Mel orgânico', 'Óleo de coco extravirgem', 'Coco ralado sem açúcar', 'Canela em pó', 'Sal marinho'],
+    howToUse: 'Sirva com iogurte natural, leite vegetal ou frutas frescas. Pode ser consumida pura como snack saudável. Sugestão de porção: 40–50g por refeição.',
+    benefits: ['Fonte de fibras e proteínas', 'Sem glúten certificado', 'Energia de longa duração', 'Sem conservantes artificiais', 'Certificada orgânica'],
+    specifications: { 'Porção': '40g', 'Calorias': '180kcal por porção', 'Proteínas': '5g', 'Fibras': '4g', 'Embalagem': 'Stand-up pouch com zip-lock', 'Validade': '6 meses' },
+    sellerInfo: { name: 'Grãos da Terra', tagline: 'Granolas e cereais artesanais produzidos com amor', rating: 4.8, totalReviews: 392, productsCount: 18, verified: true },
+    reviewsList: [
+      { author: 'Camila N.', rating: 5, date: 'Fev 2026', text: 'A granola mais gostosa que já comi! Crocante, com gosto de mel e as castanhas deixam tudo mais especial.' },
+      { author: 'Diego M.', rating: 5, date: 'Jan 2026', text: 'Celíaco aqui e super aprovado. Sem glúten de verdade, com sabor incrível. Já é produto fixo na minha compra.' },
+      { author: 'Sofia V.', rating: 4, date: 'Dez 2025', text: 'Muito boa! Gostaria de uma versão com menos açúcar, mas assim também está ótima. Recomendo.' },
+      { author: 'André L.', rating: 5, date: 'Nov 2025', text: 'Uso toda manhã com iogurte de coco. A embalagem com zip-lock mantém crocante por semanas.' }
+    ]
   },
   {
     id: 5,
@@ -66,9 +136,26 @@ const products = [
     rating: 4.5,
     reviews: 98,
     image: 'img/product-supplements.png',
+    images: ['img/product-supplements.png', 'img/product-matcha.png', 'img/product-granola.png'],
     badges: ['vegan', 'natural'],
     tags: ['vegan', 'sugarfree'],
-    pix: true
+    pix: true,
+    category: 'Suplementos',
+    weight: '60 cápsulas',
+    sku: 'MUL-VEG-060',
+    stock: 34,
+    shortDescription: 'Multivitamínico 100% vegano com 23 vitaminas e minerais de fontes vegetais. Sem gelatin, sem lactose.',
+    description: 'O Multivitamínico Plant-Based da VidaVerde Labs foi formulado por uma equipe de nutricionistas especializados em nutrição vegana. Cada cápsula fornece 23 micronutrientes essenciais derivados exclusivamente de fontes vegetais, sem ingredientes animais. As cápsulas são de celulose vegetal (HPMC), sem gelatin. Fórmula bioativa com formas mais absorvíveis de cada nutriente: metilfolato (B9), metilcobalamina (B12), vitamina D3 de líquen.',
+    ingredients: ['Vitamina A (de cenoura)', 'Vitamina C (de acerola)', 'Vitamina D3 (de líquen)', 'Vitamina E (de girassol)', 'Vitaminas do complexo B (metiladas)', 'Ferro quelato', 'Zinco quelato', 'Selênio', 'Iodo', 'Cápsula de celulose vegetal (HPMC)'],
+    howToUse: 'Tome 1 cápsula ao dia, preferencialmente com uma refeição. Não exceda a dose recomendada sem orientação médica ou nutricional.',
+    benefits: ['100% vegano e cruelty-free', 'Sem gelatin, lactose ou glúten', 'Formas bioativas mais absorvíveis', 'Formulação completa 23 nutrientes', 'Cápsula de celulose vegetal'],
+    specifications: { 'Cápsulas': '60 por frasco', 'Duração': '2 meses', 'Embalagem': 'Frasco HDPE com tampa de segurança', 'Registro': 'ANVISA', 'Validade': '24 meses' },
+    sellerInfo: { name: 'VidaVerde Labs', tagline: 'Suplementos 100% vegetais com base científica', rating: 4.6, totalReviews: 203, productsCount: 22, verified: true },
+    reviewsList: [
+      { author: 'Thaís B.', rating: 5, date: 'Fev 2026', text: 'Sou vegana há 5 anos e esse é o melhor multivitamínico que encontrei. Sem gosto ruim e bem completo.' },
+      { author: 'Rafael O.', rating: 4, date: 'Jan 2026', text: 'Boa formulação, especialmente a B12 na forma metilada. Estou usando há 2 meses e me sinto com mais energia.' },
+      { author: 'Larissa C.', rating: 5, date: 'Dez 2025', text: 'Finalmente um multivitamínico vegano de qualidade no Brasil. Cápsulas fáceis de engolir, sem cheiro forte.' }
+    ]
   },
   {
     id: 6,
@@ -79,9 +166,27 @@ const products = [
     rating: 4.8,
     reviews: 276,
     image: 'img/product-tea.png',
+    images: ['img/product-tea.png', 'img/product-honey.png', 'img/product-matcha.png'],
     badges: ['organic'],
     tags: ['organic', 'sugarfree'],
-    pix: true
+    pix: true,
+    category: 'Chás e Infusões',
+    weight: '30 sachês (45g)',
+    sku: 'CHA-CAM-030',
+    stock: 61,
+    shortDescription: 'Chá de camomila orgânica com mel desidratado natural. 30 sachês biodegradáveis, sabor suave e reconfortante.',
+    description: 'Nosso Chá de Camomila & Mel é cultivado em fazendas orgânicas certificadas no interior de Minas Gerais. A camomila (Matricaria chamomilla) é colhida manualmente no pico da floração para garantir máxima concentração de apigenina, o principal flavonoide responsável pelos efeitos calmantes. O mel desidratado é adicionado na proporção ideal para um toque de doçura natural sem açúcar refinado. Os sachês são biodegradáveis e a caixa é reciclável.',
+    ingredients: ['Camomila orgânica (Matricaria chamomilla)', 'Mel desidratado orgânico'],
+    howToUse: 'Coloque 1 sachê em uma xícara (200ml). Despeje água quente (90°C) e deixe infundir por 3–5 minutos. Retire o sachê e sirva. Pode ser apreciado quente ou gelado. Recomenda-se 2–3 xícaras ao dia.',
+    benefits: ['Efeito calmante natural', 'Auxilia no sono de qualidade', 'Anti-inflamatório natural', 'Sem açúcar adicionado', 'Sachês biodegradáveis'],
+    specifications: { 'Sachês': '30 unidades', 'Peso': '45g', 'Embalagem': 'Caixa reciclável', 'Sachê': 'Biodegradável sem agrafes', 'Validade': '24 meses', 'Certificação': 'IBD Orgânico' },
+    sellerInfo: { name: 'Erva Pura', tagline: 'Chás e infusões naturais colhidos com respeito à natureza', rating: 4.7, totalReviews: 310, productsCount: 32, verified: true },
+    reviewsList: [
+      { author: 'Patrícia G.', rating: 5, date: 'Fev 2026', text: 'Uso todo dia antes de dormir. Meu sono melhorou muito desde que comecei. Sabor delicioso e suave.' },
+      { author: 'Henrique R.', rating: 5, date: 'Jan 2026', text: 'O toque de mel é perfeito. Não precisa adicionar açúcar nenhum. Chá de qualidade superior.' },
+      { author: 'Vanessa K.', rating: 5, date: 'Dez 2025', text: 'Compro para toda a família. As crianças adoram! A embalagem dos sachês é fofa e ecológica.' },
+      { author: 'Marcos S.', rating: 4, date: 'Nov 2025', text: 'Chá muito bom. Gostaria que viesse em caixa com 60 sachês. Acaba rápido!' }
+    ]
   },
   {
     id: 7,
@@ -92,9 +197,26 @@ const products = [
     rating: 4.4,
     reviews: 89,
     image: 'img/product-supplements.png',
+    images: ['img/product-supplements.png', 'img/product-granola.png', 'img/product-matcha.png'],
     badges: ['organic', 'vegan'],
     tags: ['organic', 'vegan', 'glutenfree'],
-    pix: true
+    pix: true,
+    category: 'Suplementos',
+    weight: '200g',
+    sku: 'SPI-ORG-200',
+    stock: 28,
+    shortDescription: 'Spirulina orgânica em pó com alto teor de proteínas (~70%), rica em ferro, B12 e betacaroteno. Pura e sem aditivos.',
+    description: 'A Spirulina (Arthrospira platensis) é considerada um dos alimentos mais nutritivos do planeta. Nossa Spirulina Orgânica é cultivada em tanques controlados com água pura e luz solar natural, sem pesticidas ou fertilizantes químicos. Com cerca de 70% de proteína de alta biodisponibilidade, é especialmente indicada para veganos e atletas. Rica em ferro, betacaroteno, vitamina B12, ácidos graxos essenciais e ficocianina (pigmento antioxidante exclusivo das algas azul-verdes).',
+    ingredients: ['Spirulina orgânica (Arthrospira platensis) 100%'],
+    howToUse: 'Comece com 1/2 colher de chá (2g) ao dia e aumente gradualmente até 1 colher de sopa (5–7g). Misture em sucos, smoothies, vitaminas ou água com limão. Não aqueça para preservar nutrientes.',
+    benefits: ['~70% proteína completa', 'Rica em ferro e B12', 'Poderoso antioxidante (ficocianina)', 'Desintoxicação do organismo', 'Ideal para veganos e atletas'],
+    specifications: { 'Proteína': '~70% em peso seco', 'Origem': 'Cultivo nacional controlado', 'Embalagem': 'Pouch stand-up com zip-lock', 'Validade': '24 meses', 'Certificação': 'IBD Orgânico' },
+    sellerInfo: { name: 'SuperAlimentos BR', tagline: 'Superalimentos orgânicos para máxima performance', rating: 4.5, totalReviews: 178, productsCount: 16, verified: false },
+    reviewsList: [
+      { author: 'Igor M.', rating: 5, date: 'Jan 2026', text: 'Coloco todo dia no smoothie matinal. Meus exames de ferro melhoraram muito. Produto excelente!' },
+      { author: 'Débora L.', rating: 4, date: 'Dez 2025', text: 'Qualidade muito boa. O sabor é forte, mas misturado com banana e laranja fica ótimo.' },
+      { author: 'Paulo R.', rating: 4, date: 'Nov 2025', text: 'Spirulina de boa procedência. Gosto que vem com a informação de rastreabilidade do lote.' }
+    ]
   },
   {
     id: 8,
@@ -105,9 +227,57 @@ const products = [
     rating: 4.9,
     reviews: 203,
     image: 'img/product-oils.png',
+    images: ['img/product-oils.png', 'img/product-honey.png', 'img/product-granola.png'],
     badges: ['natural', 'vegan'],
     tags: ['vegan', 'organic'],
-    pix: true
+    pix: true,
+    category: 'Cosméticos Naturais',
+    weight: '200ml',
+    sku: 'KAR-PUR-200',
+    stock: 39,
+    shortDescription: 'Manteiga de Karité Pura não refinada, extraída a frio no Gana. 100% natural, vegana e cruelty-free.',
+    description: 'Nossa Manteiga de Karité (Shea Butter) é proveniente do Gana, onde mulheres cooperativadas extraem manualmente a manteiga das nozes de karitê usando métodos tradicionais. A versão não refinada preserva todos os nutrientes, inclusive ácidos graxos insaturados (oleico e esteárico), vitaminas A, E e F, e triterpenos com propriedades anti-inflamatórias. Consistência mais firme no inverno e mais cremosa no verão — isso é natural e indica ausência de processamento.',
+    ingredients: ['Manteiga de Karité (Butyrospermum parkii) 100% não refinada'],
+    howToUse: 'Pele: aplique pequena quantidade nas mãos aquecidas e massageie suavemente na área desejada. Ideal para peles secas, cabelos, cutículas e lábios. Cabelos: use como máscara de hidratação profunda, aplique da raiz às pontas, deixe agir 30 minutos e lave.',
+    benefits: ['Hidratação profunda e duradoura', 'Anti-inflamatório natural', 'Rico em vitaminas A, E e F', 'Auxilia na cicatrização', '100% vegano e cruelty-free'],
+    specifications: { 'Tipo': 'Não refinada (raw)', 'Origem': 'Gana, África Ocidental', 'Embalagem': 'Pote de vidro', 'Validade': '24 meses', 'Certificação': 'Cosmos Natural, Vegan Society' },
+    sellerInfo: { name: 'Beleza Consciente', tagline: 'Cosméticos naturais e veganos com impacto positivo', rating: 4.9, totalReviews: 265, productsCount: 15, verified: false },
+    reviewsList: [
+      { author: 'Aline F.', rating: 5, date: 'Fev 2026', text: 'Uso na pele e nos cabelos. Minha pele nunca esteve tão hidratada. Vale muito mais do que paguei!' },
+      { author: 'Renata S.', rating: 5, date: 'Jan 2026', text: 'Produto incrível! Resolvi meu problema de ressecamento nas mãos que nenhum creme comum resolvia.' },
+      { author: 'Isabela M.', rating: 5, date: 'Dez 2025', text: 'A manteiga não refinada tem aroma suave e textura deliciosa. Sinto diferença na pele em 2 dias.' },
+      { author: 'Thiago B.', rating: 4, date: 'Nov 2025', text: 'Comprei para minha esposa, ela amou! O pote de vidro é um diferencial, fácil de reciclar.' }
+    ]
+  },
+  {
+    id: 9,
+    name: 'Iogurte de Coco Zero Lactose 400g',
+    seller: 'Naturalmente Puro',
+    price: 32.90,
+    originalPrice: 42.90,
+    rating: 4.7,
+    reviews: 148,
+    image: 'img/product-granola.png',
+    images: ['img/product-granola.png', 'img/product-honey.png', 'img/product-tea.png'],
+    badges: ['natural', 'vegan'],
+    tags: ['lactosefree', 'vegan', 'sugarfree'],
+    pix: true,
+    category: 'Alimentos Naturais',
+    weight: '400g',
+    sku: 'IOG-COC-400',
+    stock: 19,
+    shortDescription: 'Iogurte cremoso de leite de coco fermentado com probióticos vivos. Sem lactose, vegano e sem açúcar adicionado.',
+    description: 'Nosso Iogurte de Coco é produzido a partir do leite de coco integral, fermentado com culturas probióticas vivas (Lactobacillus acidophilus, Bifidobacterium lactis e Streptococcus thermophilus). A fermentação natural produz uma textura cremosa semelhante ao iogurte grego tradicional. Sem leite animal, sem lactose, sem soja, sem glúten e sem açúcar adicionado. O sabor levemente ácido é natural do processo de fermentação.',
+    ingredients: ['Leite de coco integral (50%)', 'Água', 'Culturas probióticas vivas (L. acidophilus, B. lactis, S. thermophilus)', 'Amido de tapioca (espessante natural)'],
+    howToUse: 'Consuma puro, com frutas, granola ou mel. Pode ser usado em receitas salgadas como substituto do iogurte comum ou creme azedo. Mantenha refrigerado (2°–8°C) e consuma em até 5 dias após aberto.',
+    benefits: ['Probióticos vivos para saúde intestinal', 'Sem lactose e sem soja', 'Vegano e cruelty-free', 'Rico em gorduras boas do coco', 'Sem açúcar adicionado'],
+    specifications: { 'Peso': '400g', 'Refrigeração': 'Obrigatória (2°–8°C)', 'Validade fechado': '30 dias', 'Validade aberto': '5 dias', 'Probióticos': '3 cepas certificadas' },
+    sellerInfo: { name: 'Naturalmente Puro', tagline: 'Laticínios vegetais artesanais fermentados com amor', rating: 4.7, totalReviews: 198, productsCount: 9, verified: true },
+    reviewsList: [
+      { author: 'Gabriela O.', rating: 5, date: 'Jan 2026', text: 'Intolerante à lactose há anos e esse é o melhor iogurte de coco que já provei. Cremoso de verdade!' },
+      { author: 'Felipe T.', rating: 5, date: 'Dez 2025', text: 'Perfeito com granola pela manhã. Sem açúcar e ainda assim tem sabor ótimo. Compro toda semana.' },
+      { author: 'Simone A.', rating: 4, date: 'Nov 2025', text: 'Gosto muito do produto. Só queria que a validade fosse maior, pois às vezes não consumo a tempo.' }
+    ]
   }
 ];
 
@@ -263,7 +433,9 @@ function renderProducts() {
     return `
     <article class="product-card fade-in fade-in-delay-${Math.min(i % 4 + 1, 6)}" tabindex="0" aria-label="${p.name}">
       <div class="product-card__image">
-        <img class="lazy-image" src="${transparentPixel}" data-src="${p.image}" alt="${p.name}" width="300" height="300" loading="lazy">
+        <a href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true">
+          <img class="lazy-image" src="${transparentPixel}" data-src="${p.image}" alt="${p.name}" width="300" height="300" loading="lazy">
+        </a>
         <div class="product-card__badges">
           ${discount > 0 ? `<span class="badge badge--sale">-${discount}%</span>` : ''}
           ${p.badges.map(b => `<span class="badge badge--${b}">${badgeLabels[b]}</span>`).join('')}
@@ -272,7 +444,7 @@ function renderProducts() {
       </div>
       <div class="product-card__body">
         <span class="product-card__seller">${p.seller}</span>
-        <h3 class="product-card__name">${p.name}</h3>
+        <h3 class="product-card__name"><a href="product.html?id=${p.id}" class="product-card__name-link">${p.name}</a></h3>
         <div class="product-card__rating">
           ${renderStars(p.rating)}
           <span class="product-card__rating-count">${p.rating} (${p.reviews})</span>
@@ -282,7 +454,7 @@ function renderProducts() {
           ${p.originalPrice ? `<span class="product-card__price-original">R$ ${p.originalPrice.toFixed(2).replace('.', ',')}</span>` : ''}
         </div>
         ${p.pix ? `<span class="product-card__pix">PIX R$ ${(p.price * 0.95).toFixed(2).replace('.', ',')} (5% off)</span>` : ''}
-        <button class="product-card__cart-btn" aria-label="Adicionar ${p.name} ao carrinho">
+        <button class="product-card__cart-btn" data-product-id="${p.id}" aria-label="Adicionar ${p.name} ao carrinho">
           ${cartSVG}
           Adicionar
         </button>
@@ -396,7 +568,7 @@ function renderBlogPreview() {
         </div>
         <h3 class="blog-card__title">${post.title}</h3>
         <p class="blog-card__excerpt">${post.excerpt}</p>
-        <a href="${post.href}" class="blog-card__link" aria-label="Ler artigo: ${post.title}">
+        <a href="#" class="blog-card__link" data-coming-soon="Artigo completo em breve!" aria-label="Ler artigo: ${post.title}">
           Ler artigo ${arrowSVG}
         </a>
       </div>
@@ -447,10 +619,12 @@ const filterMap = {
 function initFilterPills() {
   const pills = document.querySelectorAll('.filter-pill');
   const grid = document.getElementById('productsGrid');
+  if (pills.length === 0 || !grid) return;
 
   pills.forEach(pill => {
     pill.addEventListener('click', () => {
       pill.classList.toggle('active');
+      pill.setAttribute('aria-pressed', pill.classList.contains('active') ? 'true' : 'false');
       filterProducts();
     });
   });
@@ -466,6 +640,8 @@ function initFilterPills() {
     });
 
     const cards = grid.querySelectorAll('.product-card');
+    if (cards.length === 0) return;
+
     let visibleCount = 0;
 
     cards.forEach((card, index) => {
@@ -492,6 +668,232 @@ function initFilterPills() {
     }
   }
   filterProducts(); // apply initial active-pill state on load
+}
+
+// ========== FAQ ACCORDION ==========
+function initFAQ() {
+  const faq = document.getElementById('faq');
+  if (!faq || faq.dataset.faqReady === 'true') return;
+
+  faq.dataset.faqReady = 'true';
+
+  const syncFaqOpenClasses = () => {
+    faq.querySelectorAll('details').forEach(item => {
+      item.classList.toggle('faq__item--open', item.open);
+    });
+  };
+
+  syncFaqOpenClasses();
+
+  faq.addEventListener('toggle', (e) => {
+    const details = e.target;
+    if (!details || details.tagName !== 'DETAILS') return;
+
+    if (details.open) {
+      faq.querySelectorAll('details').forEach(item => {
+        if (item !== details && item.open) {
+          item.open = false;
+        }
+      });
+    }
+
+    details.classList.toggle('faq__item--open', details.open);
+  }, true);
+}
+
+// ========== BACK TO TOP ==========
+function initBackToTop() {
+  if (document.querySelector('.back-to-top')) return;
+
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'back-to-top';
+  btn.setAttribute('aria-label', 'Voltar ao topo');
+  btn.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  `;
+
+  document.body.appendChild(btn);
+
+  const toggleVisibility = () => {
+    btn.classList.toggle('visible', window.scrollY > 500);
+  };
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+  });
+
+  window.addEventListener('scroll', toggleVisibility, { passive: true });
+  toggleVisibility();
+}
+
+// ========== SKELETON LOADING ==========
+function initSkeletonLoading() {
+  if (document.body.dataset.skeletonLoadingReady === 'true') return;
+  document.body.dataset.skeletonLoadingReady = 'true';
+
+  const skeletonCard = `
+    <div class="skeleton-card">
+      <div class="skeleton-image"></div>
+      <div class="skeleton-text"></div>
+      <div class="skeleton-text" style="width:60%"></div>
+    </div>
+  `;
+
+  const injectSkeleton = (gridId, count) => {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.innerHTML = Array.from({ length: count }, () => skeletonCard).join('');
+  };
+
+  injectSkeleton('productsGrid', 8);
+  injectSkeleton('sellersGrid', 4);
+  injectSkeleton('kitsGrid', 3);
+
+  setTimeout(() => {
+    renderProducts();
+    renderSellers();
+    renderKits();
+    renderTestimonials();
+    renderBlogPreview();
+    initLazyImages();
+    initScrollAnimations(); // re-run for JS-rendered elements
+    initFilterPills();
+  }, 800);
+}
+
+// ========== TRUST BAR COUNTER ANIMATION ==========
+function initCounterAnimation() {
+  const trustBar = document.querySelector('.trust-bar, #trustBar');
+  if (!trustBar || trustBar.dataset.counterReady === 'true') return;
+
+  trustBar.dataset.counterReady = 'true';
+
+  const rawTargets = Array.from(trustBar.querySelectorAll('.trust-bar__number, .trust-bar__text h4, [data-counter]'));
+  const items = rawTargets
+    .filter(el => /\d/.test(el.textContent || ''))
+    .map((el) => {
+      const finalText = (el.textContent || '').trim();
+      const numberMatch = finalText.match(/\d[\d.,\s]*/);
+      if (!numberMatch) return null;
+
+      const numericToken = numberMatch[0];
+      const finalValue = Number.parseInt(numericToken.replace(/\D/g, ''), 10);
+      if (!Number.isFinite(finalValue)) return null;
+
+      return {
+        el,
+        finalText,
+        finalValue,
+        startIndex: numberMatch.index,
+        endIndex: (numberMatch.index || 0) + numericToken.length,
+        useGrouping: /[.,\s]/.test(numericToken) || finalValue >= 1000
+      };
+    })
+    .filter(Boolean);
+
+  if (items.length === 0) return;
+
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const animateItem = (item) => {
+    if (item.el.dataset.counterAnimated === 'true') return;
+
+    item.el.dataset.counterAnimated = 'true';
+    const duration = 2000;
+    let startTime = null;
+
+    const step = (timestamp) => {
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = easeOut(progress);
+      const value = Math.round(item.finalValue * eased);
+      const formatted = item.useGrouping ? value.toLocaleString('pt-BR') : String(value);
+
+      item.el.textContent = `${item.finalText.slice(0, item.startIndex || 0)}${formatted}${item.finalText.slice(item.endIndex)}`;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  const runAnimation = () => {
+    items.forEach(animateItem);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    runAnimation();
+    return;
+  }
+
+  let hasAnimated = false;
+  const observer = new IntersectionObserver((entries, io) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting || hasAnimated) return;
+      hasAnimated = true;
+      runAnimation();
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+
+  observer.observe(trustBar);
+}
+
+// ========== PRODUCT IMAGE ZOOM ==========
+function initImageGalleryZoom() {
+  if (document.body.dataset.imageGalleryZoomReady === 'true') return;
+  document.body.dataset.imageGalleryZoomReady = 'true';
+
+  const getImageParts = (target) => {
+    const container = target?.closest?.('.product-card__image');
+    if (!container) return null;
+    const img = container.querySelector('img');
+    if (!img) return null;
+    return { container, img };
+  };
+
+  document.addEventListener('mouseover', (e) => {
+    const parts = getImageParts(e.target);
+    if (!parts) return;
+    if (e.relatedTarget && parts.container.contains(e.relatedTarget)) return;
+
+    parts.container.style.overflow = 'hidden';
+    parts.img.style.transition = parts.img.style.transition || 'transform 180ms ease';
+    parts.img.style.willChange = 'transform';
+    parts.img.style.transform = 'scale(1.5)';
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    const parts = getImageParts(e.target);
+    if (!parts) return;
+
+    const rect = parts.container.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    const boundedX = Math.min(100, Math.max(0, x));
+    const boundedY = Math.min(100, Math.max(0, y));
+    parts.container.style.overflow = 'hidden';
+    parts.img.style.transformOrigin = `${boundedX}% ${boundedY}%`;
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    const parts = getImageParts(e.target);
+    if (!parts) return;
+    if (e.relatedTarget && parts.container.contains(e.relatedTarget)) return;
+
+    parts.img.style.transform = 'scale(1)';
+    parts.img.style.transformOrigin = '50% 50%';
+  });
 }
 
 // ========== SEARCH SUGGESTIONS ==========
@@ -679,53 +1081,245 @@ function initWishlist() {
   });
 }
 
+// ========== GLOBAL CART HELPERS ==========
+// These are shared across all pages (index, product, cart)
+const CART_STORAGE_KEY = 'ge_naturais_cart_items';
+
+function cartReadItems() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || (parsed.length > 0 && typeof parsed[0] === 'string')) {
+      localStorage.removeItem(CART_STORAGE_KEY);
+      return [];
+    }
+    return parsed.filter(item => item && typeof item === 'object' && Number.isFinite(Number(item.id)));
+  } catch (e) {
+    console.warn('[cartReadItems]', e);
+    return [];
+  }
+}
+
+function cartWriteItems(items) {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+  } catch (e) {
+    console.warn('[cartWriteItems]', e);
+  }
+}
+
+function cartUpdateBadge() {
+  const badges = document.querySelectorAll('.navbar__cart-count');
+  const items = cartReadItems();
+  const total = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  badges.forEach(badge => {
+    badge.textContent = total > 0 ? String(total) : '';
+    badge.style.display = total > 0 ? '' : 'none';
+  });
+}
+
+function cartAddItem(product, quantity) {
+  const items = cartReadItems();
+  const qty = quantity || 1;
+  const existing = items.find(i => i.id === product.id);
+  if (existing) {
+    existing.quantity = (existing.quantity || 1) + qty;
+  } else {
+    items.push({
+      id: product.id,
+      name: product.name,
+      seller: product.seller,
+      price: product.price,
+      image: product.image,
+      quantity: qty,
+      badges: product.badges || []
+    });
+  }
+  cartWriteItems(items);
+  cartUpdateBadge();
+}
+
 // ========== CART COUNTER ==========
 function initCartCounter() {
   const cartBadge = document.querySelector('.navbar__cart-count');
-  if (!cartBadge) return;
+  if (!cartBadge || cartBadge.dataset.cartCounterReady === 'true') return;
+  cartBadge.dataset.cartCounterReady = 'true';
 
-  const storageKey = 'ge_naturais_cart_count';
-  const initialCount = Number.parseInt(cartBadge.textContent, 10) || 0;
+  const itemsStorageKey = 'ge_naturais_cart_items';
+  const cartButton = cartBadge.closest('.navbar__action-btn');
 
-  const readStoredCount = () => {
+  const normalizeStoredItem = (item) => {
+    if (!item || typeof item !== 'object') return null;
+
+    const id = Number(item.id);
+    if (!Number.isFinite(id)) return null;
+
+    const quantityRaw = Number(item.quantity);
+    const quantity = Number.isFinite(quantityRaw) && quantityRaw > 0
+      ? Math.max(1, Math.floor(quantityRaw))
+      : 1;
+
+    const normalizedBadges = Array.isArray(item.badges)
+      ? item.badges.filter(Boolean).map((badge) => String(badge))
+      : [];
+
+    return {
+      ...item,
+      id,
+      quantity,
+      badges: normalizedBadges
+    };
+  };
+
+  const readStoredItems = () => {
     try {
-      const storedValue = Number.parseInt(localStorage.getItem(storageKey), 10);
-      return Number.isFinite(storedValue) ? storedValue : initialCount;
+      const parsed = JSON.parse(localStorage.getItem(itemsStorageKey) || '[]');
+      if (!Array.isArray(parsed)) return [];
+      // Detect old string[] format — wipe it and start fresh
+      if (parsed.length > 0 && typeof parsed[0] === 'string') {
+        localStorage.removeItem(itemsStorageKey);
+        return [];
+      }
+      return parsed
+        .map(normalizeStoredItem)
+        .filter(Boolean);
     } catch {
-      return initialCount;
+      return [];
     }
   };
 
-  const writeStoredCount = (count) => {
+  const writeStoredItems = (items) => {
     try {
-      localStorage.setItem(storageKey, String(count));
+      localStorage.setItem(itemsStorageKey, JSON.stringify(items));
     } catch {
       // Ignore storage errors (private mode / blocked storage)
     }
   };
 
-  let cartCount = readStoredCount();
+  let cartItems = readStoredItems();
+
+  const getTotalCount = () => cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+
   cartBadge.setAttribute('aria-live', 'polite');
 
+  let flyout = null;
+  const ensureFlyout = () => {
+    if (!cartButton) return null;
+    if (flyout) return flyout;
+
+    flyout = cartButton.querySelector('.cart-flyout') || document.createElement('div');
+    flyout.className = 'cart-flyout';
+    flyout.hidden = true;
+    flyout.setAttribute('aria-label', 'Últimos itens adicionados ao carrinho');
+
+    cartButton.style.position = cartButton.style.position || 'relative';
+    Object.assign(flyout.style, {
+      position: 'absolute',
+      top: 'calc(100% + 10px)',
+      right: '0',
+      zIndex: '30'
+    });
+
+    if (!flyout.parentElement) {
+      cartButton.appendChild(flyout);
+    }
+
+    return flyout;
+  };
+
+  const renderCartFlyout = () => {
+    const element = ensureFlyout();
+    if (!element) return;
+
+    const latestItems = cartItems.slice(-3).reverse();
+    if (latestItems.length === 0) {
+      element.innerHTML = '<div class="cart-flyout__empty">Seu carrinho está vazio.</div>';
+      return;
+    }
+
+    element.innerHTML = `
+      <div class="cart-flyout__title">Últimos itens adicionados</div>
+      <ul class="cart-flyout__list">
+        ${latestItems.map(item => `<li class="cart-flyout__item">${item.name}</li>`).join('')}
+      </ul>
+    `;
+  };
+
   const updateCartBadge = () => {
-    cartBadge.textContent = String(cartCount);
+    const count = getTotalCount();
+    cartBadge.textContent = count > 0 ? String(count) : '';
+    cartBadge.style.display = count > 0 ? '' : 'none';
     cartBadge.style.transform = 'scale(1.12)';
     clearTimeout(updateCartBadge.timeoutId);
     updateCartBadge.timeoutId = setTimeout(() => {
       cartBadge.style.transform = '';
     }, 180);
-    writeStoredCount(cartCount);
   };
   updateCartBadge.timeoutId = null;
 
   updateCartBadge();
+  renderCartFlyout();
+
+  if (cartButton) {
+    const showFlyout = () => {
+      renderCartFlyout();
+      const element = ensureFlyout();
+      if (!element) return;
+      element.hidden = false;
+      element.classList.add('visible');
+    };
+
+    const hideFlyout = () => {
+      const element = ensureFlyout();
+      if (!element) return;
+      element.classList.remove('visible');
+      element.hidden = true;
+    };
+
+    cartButton.addEventListener('mouseenter', showFlyout);
+    cartButton.addEventListener('mouseleave', hideFlyout);
+  }
 
   document.addEventListener('click', (e) => {
     const addToCartButton = e.target.closest('.product-card__cart-btn');
     if (!addToCartButton) return;
 
-    cartCount += 1;
+    const productId = Number(addToCartButton.dataset.productId);
+    const product = typeof products !== 'undefined'
+      ? products.find(p => p.id === productId)
+      : null;
+
+    if (!product) {
+      // Fallback: read name from DOM
+      const productCard = addToCartButton.closest('.product-card');
+      const name = productCard?.querySelector('.product-card__name')?.textContent?.trim() || 'Produto';
+      const existing = cartItems.find(i => i.name === name);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cartItems.push({ id: Date.now(), name, quantity: 1 });
+      }
+    } else {
+      const existing = cartItems.find(i => i.id === product.id);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cartItems.push({
+          id: product.id,
+          name: product.name,
+          seller: product.seller,
+          price: product.price,
+          image: product.image,
+          quantity: 1,
+          badges: Array.isArray(product.badges) ? [...product.badges] : []
+        });
+      }
+    }
+
+    writeStoredItems(cartItems);
     updateCartBadge();
+    renderCartFlyout();
 
     addToCartButton.classList.add('is-added');
     clearTimeout(addToCartButton._cartFeedbackTimeout);
@@ -785,9 +1379,11 @@ function initHeroSlider() {
   function goTo(index) {
     slides[current].classList.remove('active');
     dots[current].classList.remove('active');
+    dots[current].setAttribute('aria-current', 'false');
     current = (index + slides.length) % slides.length;
     slides[current].classList.add('active');
     dots[current].classList.add('active');
+    dots[current].setAttribute('aria-current', 'true');
   }
 
   function startAutoPlay() {
@@ -810,6 +1406,26 @@ function initHeroSlider() {
   if (slider) {
     slider.addEventListener('mouseenter', stopAutoPlay);
     slider.addEventListener('mouseleave', startAutoPlay);
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    slider.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    slider.addEventListener('touchend', (e) => {
+      const deltaX = e.changedTouches[0].clientX - touchStartX;
+      const deltaY = e.changedTouches[0].clientY - touchStartY;
+      // Only trigger if horizontal swipe is dominant (> 40px) and not a vertical scroll
+      if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        stopAutoPlay();
+        goTo(deltaX < 0 ? current + 1 : current - 1);
+        startAutoPlay();
+      }
+    }, { passive: true });
   }
 
   startAutoPlay();
@@ -964,6 +1580,653 @@ function initLazyImages() {
   lazyImages.forEach(img => observer.observe(img));
 }
 
+// ========== CART PAGE ==========
+
+function getShippingInfo(uf) {
+  const regions = {
+    SP: { rate: 12.90, delivery: '1–2 dias úteis' },
+    RJ: { rate: 12.90, delivery: '2–3 dias úteis' },
+    MG: { rate: 12.90, delivery: '2–3 dias úteis' },
+    ES: { rate: 12.90, delivery: '2–3 dias úteis' },
+    PR: { rate: 14.90, delivery: '3–4 dias úteis' },
+    SC: { rate: 14.90, delivery: '3–4 dias úteis' },
+    RS: { rate: 14.90, delivery: '3–4 dias úteis' },
+    GO: { rate: 16.90, delivery: '4–5 dias úteis' },
+    MT: { rate: 16.90, delivery: '4–5 dias úteis' },
+    MS: { rate: 16.90, delivery: '4–5 dias úteis' },
+    DF: { rate: 16.90, delivery: '4–5 dias úteis' },
+    BA: { rate: 18.90, delivery: '5–7 dias úteis' },
+    SE: { rate: 18.90, delivery: '5–7 dias úteis' },
+    AL: { rate: 18.90, delivery: '5–7 dias úteis' },
+    PE: { rate: 18.90, delivery: '5–7 dias úteis' },
+    PB: { rate: 18.90, delivery: '5–7 dias úteis' },
+    RN: { rate: 18.90, delivery: '5–7 dias úteis' },
+    CE: { rate: 18.90, delivery: '5–7 dias úteis' },
+    PI: { rate: 18.90, delivery: '5–7 dias úteis' },
+    MA: { rate: 18.90, delivery: '5–7 dias úteis' },
+    AM: { rate: 22.90, delivery: '7–10 dias úteis' },
+    PA: { rate: 22.90, delivery: '7–10 dias úteis' },
+    AC: { rate: 22.90, delivery: '7–10 dias úteis' },
+    RO: { rate: 22.90, delivery: '7–10 dias úteis' },
+    RR: { rate: 22.90, delivery: '7–10 dias úteis' },
+    AP: { rate: 22.90, delivery: '7–10 dias úteis' },
+    TO: { rate: 22.90, delivery: '7–10 dias úteis' },
+  };
+  return regions[uf] || { rate: 18.90, delivery: '5–8 dias úteis' };
+}
+
+function initCartPage() {
+  const root = document.getElementById('cartRoot');
+  if (!root) return;
+
+  document.body.dataset.page = 'cart';
+
+  const STORAGE_KEY = 'ge_naturais_cart_items';
+
+  if (!document.getElementById('cartRuntimeStyles')) {
+    const runtimeStyle = document.createElement('style');
+    runtimeStyle.id = 'cartRuntimeStyles';
+    runtimeStyle.textContent = `
+      @media (max-width: 768px) {
+        body[data-page="cart"] .whatsapp-float {
+          display: none;
+        }
+
+        body[data-page="cart"] .cart-item__remove {
+          width: 36px;
+          height: 36px;
+          border-radius: var(--radius-full);
+          color: var(--gray-500);
+        }
+
+        body[data-page="cart"] .cart-page__clear-btn {
+          font-size: 0.76rem;
+          gap: 2px;
+          white-space: nowrap;
+        }
+      }
+
+      @media (max-width: 375px) {
+        body[data-page="cart"] .cart-page__items-header {
+          padding-right: var(--space-2);
+        }
+
+        body[data-page="cart"] .cart-page__clear-btn {
+          font-size: 0.72rem;
+          width: 28px;
+          min-width: 28px;
+          margin-right: 2px;
+          padding: 0;
+          transform: translateX(-2px);
+          justify-content: center;
+        }
+
+        body[data-page="cart"] .cart-page__clear-btn svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    `;
+    document.head.appendChild(runtimeStyle);
+  }
+
+  const normalizeStoredItem = (item) => {
+    if (!item || typeof item !== 'object') return null;
+
+    const id = Number(item.id);
+    if (!Number.isFinite(id)) return null;
+
+    const quantityRaw = Number(item.quantity);
+    const quantity = Number.isFinite(quantityRaw) && quantityRaw > 0
+      ? Math.max(1, Math.floor(quantityRaw))
+      : 1;
+
+    const priceRaw = Number(item.price);
+    const price = Number.isFinite(priceRaw) && priceRaw >= 0 ? priceRaw : 0;
+
+    return {
+      id,
+      name: typeof item.name === 'string' && item.name.trim() ? item.name : 'Produto',
+      seller: typeof item.seller === 'string' && item.seller.trim() ? item.seller : 'Marketplace GE Naturais',
+      price,
+      image: typeof item.image === 'string' && item.image.trim() ? item.image : 'img/product-honey.png',
+      quantity,
+      badges: Array.isArray(item.badges)
+        ? item.badges.filter(Boolean).map((badge) => String(badge))
+        : []
+    };
+  };
+
+  const readStoredItems = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      // Guard against old string[] format
+      if (!Array.isArray(parsed) || (parsed.length > 0 && typeof parsed[0] === 'string')) {
+        localStorage.removeItem(STORAGE_KEY);
+        return [];
+      }
+      return parsed
+        .map(normalizeStoredItem)
+        .filter(Boolean);
+    } catch (e) {
+      console.warn('[initCartPage] Failed to read cart:', e);
+      return [];
+    }
+  };
+
+  const writeStoredItems = (items) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {
+      console.warn('[initCartPage] Failed to save cart:', e);
+    }
+  };
+
+  // Badge label map
+  const badgeLabels = {
+    organic: 'Orgânico',
+    vegan: 'Vegano',
+    natural: 'Natural',
+    glutenfree: 'Sem Glúten',
+    lowcarb: 'Low Carb',
+    sugarfree: 'Sem Açúcar',
+  };
+
+  // STATE
+  let cartItems = readStoredItems();
+  let shippingInfo = null; // { city, uf, rate, delivery }
+  let pixEnabled = false;
+
+  // DOM refs
+  const itemsList = document.getElementById('cartItemsList');
+  const itemsHeader = document.getElementById('cartItemsHeader');
+  const clearBtn = document.getElementById('clearCartBtn');
+  const summarySubtotal = document.getElementById('summarySubtotal');
+  const summaryShipping = document.getElementById('summaryShipping');
+  const summaryPix = document.getElementById('summaryPix');
+  const summaryPixRow = document.getElementById('summaryPixRow');
+  const summaryTotal = document.getElementById('summaryTotal');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const cepInput = document.getElementById('cepInput');
+  const cepBtn = document.getElementById('cepBtn');
+  const cepResult = document.getElementById('cepResult');
+  const pixToggle = document.getElementById('pixToggle');
+  const pixToggleRow = document.getElementById('pixToggleRow');
+  const modalOverlay = document.getElementById('cartModalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  const modalWhatsapp = document.getElementById('modalWhatsapp');
+  const recommendationsGrid = document.getElementById('cartRecommendationsGrid');
+  const cartPageCount = document.getElementById('cartPageCount');
+
+  const fmt = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const getSubtotal = () => cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+  const syncNavbarCartBadge = () => {
+    const totalQty = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelectorAll('.navbar__cart-count').forEach((el) => {
+      el.textContent = totalQty > 0 ? String(totalQty) : '';
+      el.style.display = totalQty > 0 ? '' : 'none';
+    });
+  };
+
+  const updateCartPageCount = () => {
+    if (!cartPageCount) return;
+    const total = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    cartPageCount.textContent = `${total} ${total === 1 ? 'item' : 'itens'}`;
+    cartPageCount.setAttribute('aria-label', `${total} ${total === 1 ? 'item' : 'itens'} no carrinho`);
+  };
+
+  const syncClearButtonLabel = () => {
+    if (!clearBtn) return;
+
+    const isCompact = window.innerWidth <= 375;
+    const labelText = isCompact ? '' : 'Limpar carrinho';
+    const textNode = Array.from(clearBtn.childNodes).find(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0
+    );
+
+    if (textNode) {
+      textNode.textContent = labelText ? ` ${labelText}` : '';
+      return;
+    }
+
+    let label = clearBtn.querySelector('.cart-page__clear-btn-text');
+    if (!label) {
+      label = document.createElement('span');
+      label.className = 'cart-page__clear-btn-text';
+      clearBtn.appendChild(label);
+    }
+
+    label.textContent = labelText;
+    label.hidden = isCompact;
+  };
+
+  syncClearButtonLabel();
+  window.addEventListener('resize', syncClearButtonLabel, { passive: true });
+
+  if (pixToggle) {
+    pixToggle.setAttribute('aria-pressed', 'false');
+  }
+
+  // ---- RENDER ITEMS ----
+  const renderCartItems = () => {
+    if (!itemsList) return;
+
+    updateCartPageCount();
+
+    if (cartItems.length === 0) {
+      if (itemsHeader) itemsHeader.style.display = 'none';
+      itemsList.innerHTML = `
+        <div class="cart-empty">
+          <div class="cart-empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+          </div>
+          <h2 class="cart-empty__title">Seu carrinho está vazio</h2>
+          <p class="cart-empty__text">Adicione produtos naturais e orgânicos para começar sua compra saudável.</p>
+          <a href="index.html" class="cart-empty__cta">Explorar Produtos</a>
+        </div>`;
+      if (checkoutBtn) checkoutBtn.disabled = true;
+      if (pixToggleRow) pixToggleRow.style.display = 'none';
+      return;
+    }
+
+    if (itemsHeader) itemsHeader.style.display = '';
+    if (checkoutBtn) checkoutBtn.disabled = false;
+    if (pixToggleRow) pixToggleRow.style.display = '';
+
+    itemsList.innerHTML = cartItems.map(item => {
+      const badgesHtml = (item.badges || []).map(b =>
+        `<span class="badge badge--${b}">${badgeLabels[b] || b}</span>`
+      ).join('');
+
+      return `
+        <article class="cart-item" data-item-id="${item.id}">
+          <div class="cart-item__image-wrap">
+            <img src="${item.image}" alt="${item.name}" class="cart-item__image" loading="lazy" width="90" height="90">
+          </div>
+          <div class="cart-item__info">
+            <p class="cart-item__seller">${item.seller}</p>
+            <h3 class="cart-item__name">${item.name}</h3>
+            ${badgesHtml ? `<div class="cart-item__badges">${badgesHtml}</div>` : ''}
+            <div class="cart-item__qty-row">
+              <div class="cart-qty-stepper" role="group" aria-label="Quantidade de ${item.name}">
+                <button class="cart-qty-stepper__btn" data-action="decrease" data-id="${item.id}" aria-label="Diminuir quantidade">−</button>
+                <span class="cart-qty-stepper__count" aria-live="polite">${item.quantity}</span>
+                <button class="cart-qty-stepper__btn" data-action="increase" data-id="${item.id}" aria-label="Aumentar quantidade">+</button>
+              </div>
+              <span class="cart-item__unit-price">${fmt(item.price)} / un.</span>
+            </div>
+          </div>
+          <div class="cart-item__price-col">
+            <span class="cart-item__subtotal">${fmt(item.price * item.quantity)}</span>
+            <button class="cart-item__remove" data-action="remove" data-id="${item.id}" aria-label="Remover ${item.name} do carrinho">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+              </svg>
+            </button>
+          </div>
+        </article>`;
+    }).join('');
+  };
+
+  // ---- RENDER SUMMARY ----
+  const renderSummary = () => {
+    const subtotal = getSubtotal();
+
+    if (summarySubtotal) summarySubtotal.textContent = fmt(subtotal);
+
+    // Shipping
+    let shippingDisplay = '';
+    let shippingVal = 0;
+    const qualifiesFreeShipping = subtotal >= 150;
+
+    if (!shippingInfo) {
+      shippingDisplay = '<span class="cart-summary__value cart-summary__value--pending">Calcule o frete</span>';
+    } else if (qualifiesFreeShipping) {
+      shippingDisplay = '<span class="cart-summary__value cart-summary__value--free">Grátis</span>';
+      shippingVal = 0;
+    } else {
+      shippingDisplay = `<span class="cart-summary__value">${fmt(shippingInfo.rate)}</span>`;
+      shippingVal = shippingInfo.rate;
+    }
+    if (summaryShipping) summaryShipping.innerHTML = shippingDisplay;
+
+    // PIX discount
+    const pixDiscount = pixEnabled ? subtotal * 0.05 : 0;
+    if (summaryPixRow) summaryPixRow.style.display = pixEnabled ? '' : 'none';
+    if (summaryPix) summaryPix.textContent = `−${fmt(pixDiscount)}`;
+
+    if (
+      shippingInfo &&
+      cepResult &&
+      !cepResult.classList.contains('cart-cep__result--error') &&
+      !cepResult.classList.contains('cart-cep__result--loading')
+    ) {
+      const frete = qualifiesFreeShipping ? 'Grátis' : fmt(shippingInfo.rate);
+      cepResult.innerHTML = `<strong>${frete}</strong> &bull; Estimado: ${shippingInfo.delivery} para ${shippingInfo.city}/${shippingInfo.uf}`;
+      cepResult.className = 'cart-cep__result';
+    }
+
+    // Total
+    const total = subtotal + shippingVal - pixDiscount;
+    if (summaryTotal) summaryTotal.textContent = fmt(total);
+  };
+
+  // ---- RENDER RECOMMENDATIONS ----
+  const renderRecommendations = () => {
+    if (!recommendationsGrid) return;
+    const recommendationsSection = recommendationsGrid.closest('.cart-recommendations');
+    const cartIds = new Set(cartItems.map(i => i.id));
+    const pool = products.filter(p => !cartIds.has(p.id));
+    // Shuffle and pick up to 4
+    const picks = [...pool].sort(() => 0.5 - Math.random()).slice(0, 4);
+
+    if (picks.length === 0) {
+      if (recommendationsSection) recommendationsSection.style.display = 'none';
+      return;
+    }
+
+    if (recommendationsSection) recommendationsSection.style.display = '';
+
+    recommendationsGrid.innerHTML = picks.map(p => {
+      const badgesHtml = (p.badges || []).map(b =>
+        `<span class="badge badge--${b}">${badgeLabels[b] || b}</span>`
+      ).join('');
+      const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+      return `
+        <article class="product-card">
+          <div class="product-card__image-wrap">
+            <img src="${p.image}" alt="${p.name}" class="product-card__image" loading="lazy" width="280" height="280">
+            <div class="product-card__badges">${badgesHtml}</div>
+          </div>
+          <div class="product-card__body">
+            <p class="product-card__seller">${p.seller}</p>
+            <h3 class="product-card__name">${p.name}</h3>
+            <div class="product-card__rating">
+              <span class="product-card__stars" aria-hidden="true">${stars}</span>
+              <span class="product-card__reviews">(${p.reviews})</span>
+            </div>
+            <div class="product-card__pricing">
+              ${p.originalPrice ? `<span class="product-card__original">${fmt(p.originalPrice)}</span>` : ''}
+              <span class="product-card__price">${fmt(p.price)}</span>
+            </div>
+            <button class="product-card__cart-btn" data-product-id="${p.id}" aria-label="Adicionar ${p.name} ao carrinho">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                <path d="M3 6h18"/>
+                <path d="M16 10a4 4 0 01-8 0"/>
+              </svg>
+              Adicionar
+            </button>
+          </div>
+        </article>`;
+    }).join('');
+  };
+
+  // ---- QUANTITY STEPPER & REMOVE (event delegation) ----
+  if (itemsList) {
+    itemsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = parseInt(btn.dataset.id, 10);
+      const idx = cartItems.findIndex(i => i.id === id);
+      if (idx === -1) return;
+
+      if (action === 'increase') {
+        cartItems[idx].quantity++;
+      } else if (action === 'decrease') {
+        if (cartItems[idx].quantity > 1) {
+          cartItems[idx].quantity--;
+        }
+      } else if (action === 'remove') {
+        cartItems.splice(idx, 1);
+      }
+
+      if (cartItems.length === 0) {
+        shippingInfo = null;
+        pixEnabled = false;
+        if (pixToggle) {
+          pixToggle.classList.remove('cart-pix--active');
+          pixToggle.setAttribute('aria-pressed', 'false');
+        }
+        if (cepResult) {
+          cepResult.textContent = '';
+          cepResult.className = 'cart-cep__result';
+        }
+      }
+
+      writeStoredItems(cartItems);
+      renderCartItems();
+      renderSummary();
+      renderRecommendations();
+      syncNavbarCartBadge();
+    });
+  }
+
+  if (recommendationsGrid) {
+    recommendationsGrid.addEventListener('click', (e) => {
+      const addButton = e.target.closest('.product-card__cart-btn');
+      if (!addButton) return;
+
+      requestAnimationFrame(() => {
+        cartItems = readStoredItems();
+        renderCartItems();
+        renderSummary();
+        renderRecommendations();
+        syncNavbarCartBadge();
+      });
+    });
+  }
+
+  // ---- CLEAR CART ----
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (!confirm('Deseja limpar todos os itens do carrinho?')) return;
+      cartItems = [];
+      writeStoredItems(cartItems);
+      shippingInfo = null;
+      pixEnabled = false;
+      if (pixToggle) {
+        pixToggle.classList.remove('cart-pix--active');
+        pixToggle.setAttribute('aria-pressed', 'false');
+      }
+      if (cepResult) { cepResult.textContent = ''; cepResult.className = 'cart-cep__result'; }
+      if (cepInput) cepInput.value = '';
+      renderCartItems();
+      renderSummary();
+      renderRecommendations();
+      syncNavbarCartBadge();
+    });
+  }
+
+  // ---- CEP SHIPPING ----
+  const calculateShipping = async () => {
+    if (!cepInput) return;
+    const rawCep = cepInput.value.replace(/\D/g, '');
+    if (rawCep.length !== 8) {
+      if (cepResult) {
+        cepResult.textContent = 'CEP inválido. Informe 8 dígitos.';
+        cepResult.className = 'cart-cep__result cart-cep__result--error';
+      }
+      return;
+    }
+
+    if (cepBtn) { cepBtn.disabled = true; cepBtn.textContent = 'Calculando...'; }
+    if (cepResult) { cepResult.textContent = ''; cepResult.className = 'cart-cep__result cart-cep__result--loading'; cepResult.textContent = 'Buscando CEP...'; }
+
+    try {
+      const res = await fetch(`https://viacep.com.br/ws/${rawCep}/json/`);
+      const data = await res.json();
+
+      if (data.erro) {
+        if (cepResult) {
+          cepResult.textContent = 'CEP não encontrado. Verifique e tente novamente.';
+          cepResult.className = 'cart-cep__result cart-cep__result--error';
+        }
+        shippingInfo = null;
+      } else {
+        const region = getShippingInfo(data.uf);
+        const subtotal = getSubtotal();
+        shippingInfo = {
+          city: data.localidade,
+          uf: data.uf,
+          rate: region.rate,
+          delivery: region.delivery
+        };
+        const frete = subtotal >= 150 ? 'Grátis' : fmt(region.rate);
+        if (cepResult) {
+          cepResult.innerHTML = `<strong>${frete}</strong> &bull; Estimado: ${region.delivery} para ${data.localidade}/${data.uf}`;
+          cepResult.className = 'cart-cep__result';
+        }
+      }
+    } catch (err) {
+      console.warn('[initCartPage] CEP lookup failed:', err);
+      if (cepResult) {
+        cepResult.textContent = 'Erro ao buscar CEP. Tente novamente.';
+        cepResult.className = 'cart-cep__result cart-cep__result--error';
+      }
+      shippingInfo = null;
+    } finally {
+      if (cepBtn) { cepBtn.disabled = false; cepBtn.textContent = 'Calcular'; }
+    }
+
+    renderSummary();
+  };
+
+  if (cepBtn) cepBtn.addEventListener('click', calculateShipping);
+  if (cepInput) {
+    cepInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculateShipping(); });
+    // Auto-format XXXXX-XXX
+    cepInput.addEventListener('input', () => {
+      let val = cepInput.value.replace(/\D/g, '').slice(0, 8);
+      if (val.length > 5) val = val.slice(0, 5) + '-' + val.slice(5);
+      cepInput.value = val;
+    });
+  }
+
+  // ---- PIX TOGGLE ----
+  if (pixToggle) {
+    pixToggle.addEventListener('click', () => {
+      pixEnabled = !pixEnabled;
+      pixToggle.classList.toggle('cart-pix--active', pixEnabled);
+      pixToggle.setAttribute('aria-pressed', pixEnabled ? 'true' : 'false');
+      renderSummary();
+    });
+  }
+
+  let lastFocusedElement = null;
+  const modalFocusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  const getModalFocusableElements = () => {
+    if (!modalOverlay) return [];
+    return Array.from(modalOverlay.querySelectorAll(modalFocusableSelector))
+      .filter((el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true');
+  };
+
+  const closeModal = () => {
+    if (!modalOverlay || modalOverlay.hasAttribute('hidden')) return;
+    modalOverlay.setAttribute('hidden', '');
+    document.removeEventListener('keydown', handleModalKeydown);
+
+    if (lastFocusedElement && document.contains(lastFocusedElement)) {
+      lastFocusedElement.focus();
+      return;
+    }
+
+    checkoutBtn?.focus();
+  };
+
+  const handleModalKeydown = (e) => {
+    if (!modalOverlay || modalOverlay.hasAttribute('hidden')) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (e.key !== 'Tab') return;
+
+    const focusableElements = getModalFocusableElements();
+    if (focusableElements.length === 0) {
+      e.preventDefault();
+      return;
+    }
+
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
+    const active = document.activeElement;
+
+    if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  const openModal = () => {
+    if (!modalOverlay) return;
+    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    modalOverlay.removeAttribute('hidden');
+    document.addEventListener('keydown', handleModalKeydown);
+
+    const focusableElements = getModalFocusableElements();
+    (focusableElements[0] || modalOverlay).focus?.();
+  };
+
+  // ---- CHECKOUT ----
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', () => {
+      if (cartItems.length === 0) return;
+
+      const lines = cartItems.map(i =>
+        `• ${i.name} (x${i.quantity}) — ${fmt(i.price * i.quantity)}`
+      ).join('\n');
+      const subtotal = getSubtotal();
+      const pixDiscount = pixEnabled ? subtotal * 0.05 : 0;
+      const hasCalculatedShipping = Boolean(shippingInfo);
+      const shippingIsFree = subtotal >= 150;
+      const shippingVal = hasCalculatedShipping && !shippingIsFree ? shippingInfo.rate : 0;
+      const total = subtotal + shippingVal - pixDiscount;
+      const shippingLabel = hasCalculatedShipping
+        ? (shippingIsFree ? 'Grátis' : fmt(shippingInfo.rate))
+        : (shippingIsFree ? 'Grátis' : 'A calcular');
+
+      const msg = `Olá! Gostaria de finalizar meu pedido:\n\n${lines}\n\nSubtotal: ${fmt(subtotal)}${pixEnabled ? `\nDesconto PIX: -${fmt(pixDiscount)}` : ''}\nFrete: ${shippingLabel}\n*Total: ${fmt(total)}*`;
+
+      if (modalWhatsapp) {
+        modalWhatsapp.href = `https://wa.me/5511999999999?text=${encodeURIComponent(msg)}`;
+      }
+      openModal();
+    });
+  }
+
+  // ---- MODAL CLOSE ----
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalOverlay) {
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+  }
+
+  // ---- INIT ----
+  renderCartItems();
+  renderSummary();
+  renderRecommendations();
+  syncNavbarCartBadge();
+}
+
+// ========== FAQ / UTILITIES INITS FOR SPRINT 2 ==========
+
 function initWhatsApp() {
   const wrapper = document.getElementById('whatsappFloat');
   const btn = document.getElementById('whatsappBtn');
@@ -989,20 +2252,185 @@ function initWhatsApp() {
 
 }
 
+// ========== TOAST NOTIFICATION UTILITY ==========
+function showToast(message, icon = '🚧', type = 'warning') {
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast--${type}`;
+  toast.innerHTML = `
+    <span class="toast__icon">${icon}</span>
+    <span class="toast__message">${message}</span>
+  `;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('toast--removing');
+    toast.addEventListener('animationend', () => toast.remove());
+  }, 3000);
+}
+
+// ========== COMING SOON LINKS ==========
+function initComingSoon() {
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-coming-soon]');
+    if (!link) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const label = link.dataset.comingSoon || 'Página em construção!';
+    showToast(label, '🚧', 'warning');
+  });
+}
+
+// ========== CATEGORY CARDS CLICK ==========
+function initCategoryCards() {
+  const cards = document.querySelectorAll('.category-card');
+  if (cards.length === 0) return;
+
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+
+  cards.forEach(card => {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+
+    const handleClick = () => {
+      const name = card.querySelector('.category-card__name')?.textContent?.trim() || 'Categoria';
+      const productsSection = document.getElementById('products');
+      if (productsSection) {
+        const navbarHeight = document.getElementById('navbar')?.offsetHeight || 0;
+        const top = productsSection.getBoundingClientRect().top + window.scrollY - navbarHeight - 12;
+        window.scrollTo({ top: Math.max(top, 0), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+      showToast(`Categoria "${name}" — em breve, filtragem por categoria!`, '🏷️', 'warning');
+    };
+
+    card.addEventListener('click', handleClick);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleClick();
+      }
+    });
+  });
+}
+
+// ========== SELLER "VER LOJA" BUTTONS ==========
+function initSellerButtons() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seller-card__btn');
+    if (!btn) return;
+
+    const sellerCard = btn.closest('.seller-card');
+    const sellerName = sellerCard?.querySelector('.seller-card__name')?.textContent?.trim() || 'Vendedor';
+    showToast(`Página de "${sellerName}" em construção! Em breve você poderá visitar a loja.`, '🏪', 'warning');
+  });
+}
+
+// ========== KIT "MONTAR MEU KIT" BUTTONS ==========
+function initKitButtons() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.kit-card__cta-btn');
+    if (!btn) return;
+
+    const kitCard = btn.closest('.kit-card');
+    const kitName = kitCard?.querySelector('.kit-card__name')?.textContent?.trim() || 'Kit';
+
+    // Find kit data from the global kits array
+    const kitData = typeof kits !== 'undefined'
+      ? kits.find(k => k.name === kitName)
+      : null;
+
+    if (kitData) {
+      // Add kit as a single item to cart
+      const storageKey = 'ge_naturais_cart_items';
+      let cartItems = [];
+      try {
+        const raw = localStorage.getItem(storageKey);
+        cartItems = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(cartItems) || (cartItems.length > 0 && typeof cartItems[0] === 'string')) {
+          cartItems = [];
+        }
+      } catch { cartItems = []; }
+
+      const existing = cartItems.find(i => i.name === kitData.name);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cartItems.push({
+          id: Date.now(),
+          name: kitData.name,
+          seller: 'GE Naturais Kits',
+          price: kitData.price,
+          image: kitData.image,
+          quantity: 1,
+          badges: ['kit']
+        });
+      }
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(cartItems));
+      } catch { }
+
+      // Update navbar cart badge
+      const cartBadge = document.querySelector('.navbar__cart-count');
+      if (cartBadge) {
+        const totalCount = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        cartBadge.textContent = totalCount > 0 ? String(totalCount) : '';
+        cartBadge.style.display = totalCount > 0 ? '' : 'none';
+        cartBadge.style.transform = 'scale(1.2)';
+        setTimeout(() => { cartBadge.style.transform = ''; }, 200);
+      }
+
+      // Visual feedback on button
+      btn.classList.add('is-added');
+      setTimeout(() => btn.classList.remove('is-added'), 400);
+
+      showToast(`"${kitData.name}" adicionado ao carrinho!`, '✅', 'success');
+    } else {
+      showToast(`Montagem de "${kitName}" em construção! Em breve.`, '🚧', 'warning');
+    }
+  });
+}
+
+// ========== NAVBAR ACTION BUTTONS (Favoritos + Conta) ==========
+function initNavbarActions() {
+  const actionBtns = document.querySelectorAll('.navbar__action-btn');
+  actionBtns.forEach(btn => {
+    const label = btn.getAttribute('aria-label') || '';
+
+    if (label.includes('Favoritos')) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Em breve! Sua lista de favoritos está chegando. ♡', '💚', 'warning');
+      });
+    }
+
+    if (label.includes('conta')) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('Em breve! Área do cliente em construção.', '👤', 'warning');
+      });
+    }
+  });
+}
+
 // ========== INITIALIZE ==========
 document.addEventListener('DOMContentLoaded', () => {
-  renderProducts();
-  renderSellers();
-  renderKits();
-  renderTestimonials();
-  renderBlogPreview();
-  initLazyImages();
-  initScrollAnimations();
+  initSkeletonLoading();
+  initScrollAnimations(); // run immediately for static .fade-in elements
   initNavbar();
-  initFilterPills();
+  initFAQ();
+  initBackToTop();
+  initCounterAnimation();
   initMobileMenu();
   initSearchSuggestions();
   initCartCounter();
+  initImageGalleryZoom();
   initSmoothScroll();
   initWhatsApp();
   initWishlist();
@@ -1010,4 +2438,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initActiveNavLinks();
   initMobileSearch();
   initNewsletter();
+  initCartPage();
+  // Sprint 2 — Audit fixes
+  initComingSoon();
+  initCategoryCards();
+  initSellerButtons();
+  initKitButtons();
+  initNavbarActions();
 });
+
