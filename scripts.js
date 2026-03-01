@@ -433,18 +433,18 @@ function renderProducts() {
     return `
     <article class="product-card fade-in fade-in-delay-${Math.min(i % 4 + 1, 6)}" tabindex="0" aria-label="${p.name}">
       <div class="product-card__image">
-        <a href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true">
+        <a href="product.html#${p.id}" tabindex="-1" aria-hidden="true">
           <img class="lazy-image" src="${transparentPixel}" data-src="${p.image}" alt="${p.name}" width="300" height="300" loading="lazy">
         </a>
         <div class="product-card__badges">
           ${discount > 0 ? `<span class="badge badge--sale">-${discount}%</span>` : ''}
-          ${p.badges.map(b => `<span class="badge badge--${b}">${badgeLabels[b]}</span>`).join('')}
+          ${(p.badges || []).map(b => `<span class="badge badge--${b}">${badgeLabels[b]}</span>`).join('')}
         </div>
         <button class="product-card__wishlist" aria-label="Adicionar ${p.name} aos favoritos">${heartSVG}</button>
       </div>
       <div class="product-card__body">
         <span class="product-card__seller">${p.seller}</span>
-        <h3 class="product-card__name"><a href="product.html?id=${p.id}" class="product-card__name-link">${p.name}</a></h3>
+        <h3 class="product-card__name"><a href="product.html#${p.id}" class="product-card__name-link">${p.name}</a></h3>
         <div class="product-card__rating">
           ${renderStars(p.rating)}
           <span class="product-card__rating-count">${p.rating} (${p.reviews})</span>
@@ -2419,6 +2419,300 @@ function initNavbarActions() {
   });
 }
 
+// ========== PRODUCT DETAIL PAGE ==========
+function initProductPage() {
+  const root = document.getElementById('productRoot');
+  if (!root) return; // only runs on product.html
+
+  // --- Resolve product from hash or query string ---
+  const hashId = parseInt(window.location.hash.slice(1), 10);
+  const params = new URLSearchParams(window.location.search);
+  const productId = hashId || parseInt(params.get('id'), 10);
+  const p = products.find(prod => prod.id === productId);
+
+  if (!p) {
+    const notFound = document.getElementById('productNotFound');
+    const hero = document.getElementById('productHero');
+    if (notFound) notFound.hidden = false;
+    if (hero) hero.hidden = true;
+    return;
+  }
+
+  // --- Update page title & breadcrumb ---
+  document.title = `${p.name} — GE Naturais`;
+  const breadcrumbProduct = document.getElementById('breadcrumbProduct');
+  if (breadcrumbProduct) breadcrumbProduct.textContent = p.name;
+  const breadcrumbCategory = document.getElementById('breadcrumbCategory');
+  if (breadcrumbCategory) breadcrumbCategory.textContent = p.category || 'Produtos';
+
+  // --- Gallery ---
+  const galleryMain = document.getElementById('productGalleryMain');
+  const galleryThumbs = document.getElementById('productGalleryThumbs');
+  const images = (p.images && p.images.length) ? p.images : [p.image];
+
+  if (galleryMain) {
+    galleryMain.innerHTML = `<img id="mainGalleryImg" src="${images[0]}" alt="${p.name}" width="480" height="480" class="product-gallery__main-img">`;
+  }
+
+  if (galleryThumbs) {
+    galleryThumbs.innerHTML = images.map((src, i) => `
+      <button class="product-gallery__thumb${i === 0 ? ' product-gallery__thumb--active' : ''}"
+        aria-label="Ver imagem ${i + 1}" data-index="${i}" role="listitem">
+        <img src="${src}" alt="${p.name} — imagem ${i + 1}" width="72" height="72">
+      </button>`).join('');
+
+    galleryThumbs.addEventListener('click', e => {
+      const btn = e.target.closest('.product-gallery__thumb');
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.index, 10);
+      const mainImg = document.getElementById('mainGalleryImg');
+      if (mainImg) mainImg.src = images[idx];
+      galleryThumbs.querySelectorAll('.product-gallery__thumb').forEach(b => b.classList.remove('product-gallery__thumb--active'));
+      btn.classList.add('product-gallery__thumb--active');
+    });
+  }
+
+  // --- Info panel ---
+  const infoPanel = document.getElementById('productInfo');
+  if (infoPanel) {
+    const discount = p.originalPrice ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
+    const pixPrice = (p.price * 0.95).toFixed(2).replace('.', ',');
+    const fmtPrice = p.price.toFixed(2).replace('.', ',');
+    const fmtOrig = p.originalPrice ? p.originalPrice.toFixed(2).replace('.', ',') : null;
+
+    infoPanel.innerHTML = `
+      <div class="product-info__badges">
+        ${(p.badges || []).map(b => `<span class="badge badge--${b}">${badgeLabels[b] || b}</span>`).join('')}
+        ${discount > 0 ? `<span class="badge badge--sale">-${discount}%</span>` : ''}
+      </div>
+      <h1 class="product-info__name">${p.name}</h1>
+      <div class="product-info__meta">
+        <span class="product-info__seller">por <strong>${p.seller}</strong></span>
+        ${p.sku ? `<span class="product-info__sku">SKU: ${p.sku}</span>` : ''}
+      </div>
+      <div class="product-info__rating">
+        ${renderStars(p.rating)}
+        <span class="product-info__rating-score">${p.rating}</span>
+        <span class="product-info__review-count">(${p.reviews} avaliações)</span>
+      </div>
+      <p class="product-info__short-desc">${p.shortDescription || ''}</p>
+      <div class="product-info__price-block">
+        ${fmtOrig ? `<span class="product-info__price-original">R$ ${fmtOrig}</span>` : ''}
+        <span class="product-info__price">R$ ${fmtPrice}</span>
+        ${p.pix ? `<span class="product-info__pix">R$ ${pixPrice} no PIX <span class="product-info__pix-tag">5% OFF</span></span>` : ''}
+      </div>
+      <div class="product-info__stock">
+        ${p.stock > 0
+          ? `<span class="product-info__stock--ok">Em estoque (${p.stock} unidades)</span>`
+          : `<span class="product-info__stock--out">Fora de estoque</span>`}
+      </div>
+      <div class="product-info__actions">
+        <button class="product-info__btn-cart btn btn--primary" id="productAddToCart"
+          data-product-id="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>
+          ${cartSVG} Adicionar ao Carrinho
+        </button>
+        <button class="product-info__btn-buy btn btn--secondary" id="productBuyNow"
+          ${p.stock === 0 ? 'disabled' : ''}>
+          Comprar Agora ${arrowSVG}
+        </button>
+      </div>
+      <div class="product-info__trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Compra segura</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Frete para todo o Brasil</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg> Reembolso garantido</span>
+      </div>`;
+  }
+
+  // --- Tabs ---
+  const tabsNav = document.getElementById('productTabsNav');
+  const tabsContent = document.getElementById('productTabsContent');
+  const tabs = [
+    { id: 'descricao', label: 'Descrição' },
+    { id: 'ingredientes', label: 'Ingredientes' },
+    { id: 'como-usar', label: 'Como Usar' },
+    { id: 'especificacoes', label: 'Especificações' },
+    { id: 'vendedor', label: 'Vendedor' }
+  ];
+
+  if (tabsNav) {
+    tabsNav.innerHTML = tabs.map((t, i) => `
+      <button class="product-tabs__tab${i === 0 ? ' product-tabs__tab--active' : ''}"
+        role="tab" aria-selected="${i === 0 ? 'true' : 'false'}"
+        aria-controls="tabpanel-${t.id}" id="tab-${t.id}">${t.label}</button>`).join('');
+
+    tabsNav.addEventListener('click', e => {
+      const btn = e.target.closest('.product-tabs__tab');
+      if (!btn) return;
+      tabsNav.querySelectorAll('.product-tabs__tab').forEach(b => {
+        b.classList.remove('product-tabs__tab--active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('product-tabs__tab--active');
+      btn.setAttribute('aria-selected', 'true');
+      const panelId = btn.getAttribute('aria-controls');
+      if (tabsContent) {
+        tabsContent.querySelectorAll('.product-tabs__panel').forEach(panel => {
+          panel.hidden = panel.id !== panelId;
+        });
+      }
+    });
+  }
+
+  if (tabsContent) {
+    const specsHtml = p.specifications
+      ? `<table class="product-specs-table" aria-label="Especificações do produto">
+          ${Object.entries(p.specifications).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+        </table>`
+      : '<p>Especificações não disponíveis.</p>';
+
+    const ingredientsHtml = p.ingredients && p.ingredients.length
+      ? `<ul class="product-ingredients">${p.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>`
+      : '<p>Informações de ingredientes não disponíveis.</p>';
+
+    const benefitsHtml = p.benefits && p.benefits.length
+      ? `<ul class="product-benefits">${p.benefits.map(b => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> ${b}</li>`).join('')}</ul>`
+      : '';
+
+    const sellerHtml = p.sellerInfo ? `
+      <div class="product-seller-card">
+        <div class="product-seller-card__avatar">${p.sellerInfo.name.charAt(0)}</div>
+        <div class="product-seller-card__info">
+          <h3 class="product-seller-card__name">
+            ${p.sellerInfo.name}
+            ${p.sellerInfo.verified ? '<span class="product-seller-card__verified" aria-label="Vendedor verificado">✓</span>' : ''}
+          </h3>
+          <p class="product-seller-card__tagline">${p.sellerInfo.tagline}</p>
+          <div class="product-seller-card__stats">
+            <span>${renderStars(p.sellerInfo.rating)} ${p.sellerInfo.rating} (${p.sellerInfo.totalReviews} avaliações)</span>
+            <span>${p.sellerInfo.productsCount} produtos</span>
+          </div>
+        </div>
+      </div>` : '<p>Informações do vendedor não disponíveis.</p>';
+
+    tabsContent.innerHTML = `
+      <div class="product-tabs__panel" id="tabpanel-descricao" role="tabpanel" aria-labelledby="tab-descricao">
+        <p class="product-tabs__desc">${p.description || p.shortDescription || ''}</p>
+        ${benefitsHtml ? `<h4 class="product-tabs__subtitle">Benefícios</h4>${benefitsHtml}` : ''}
+      </div>
+      <div class="product-tabs__panel" id="tabpanel-ingredientes" role="tabpanel" aria-labelledby="tab-ingredientes" hidden>
+        ${ingredientsHtml}
+      </div>
+      <div class="product-tabs__panel" id="tabpanel-como-usar" role="tabpanel" aria-labelledby="tab-como-usar" hidden>
+        <p class="product-tabs__desc">${p.howToUse || 'Modo de uso não disponível.'}</p>
+      </div>
+      <div class="product-tabs__panel" id="tabpanel-especificacoes" role="tabpanel" aria-labelledby="tab-especificacoes" hidden>
+        ${specsHtml}
+      </div>
+      <div class="product-tabs__panel" id="tabpanel-vendedor" role="tabpanel" aria-labelledby="tab-vendedor" hidden>
+        ${sellerHtml}
+      </div>`;
+  }
+
+  // --- Reviews ---
+  const reviewsEl = document.getElementById('productReviews');
+  if (reviewsEl && p.reviewsList && p.reviewsList.length) {
+    reviewsEl.innerHTML = `
+      <h2 class="product-reviews__title">Avaliações dos Clientes</h2>
+      <div class="product-reviews__summary">
+        <span class="product-reviews__avg">${p.rating}</span>
+        ${renderStars(p.rating)}
+        <span class="product-reviews__count">${p.reviews} avaliações</span>
+      </div>
+      <div class="product-reviews__list">
+        ${p.reviewsList.map(r => `
+          <article class="product-review-card">
+            <div class="product-review-card__header">
+              <span class="product-review-card__author">${r.author}</span>
+              <span class="product-review-card__date">${r.date}</span>
+              <div class="product-review-card__stars">${renderStars(r.rating)}</div>
+            </div>
+            <p class="product-review-card__text">${r.text}</p>
+          </article>`).join('')}
+      </div>`;
+  }
+
+  // --- Related products ---
+  const relatedGrid = document.getElementById('relatedProductsGrid');
+  if (relatedGrid) {
+    const related = products.filter(prod => prod.id !== p.id).slice(0, 4);
+    relatedGrid.innerHTML = related.map(rp => {
+      const disc = rp.originalPrice ? Math.round((1 - rp.price / rp.originalPrice) * 100) : 0;
+      return `
+        <a href="product.html#${rp.id}" class="product-related-card">
+          <img src="${rp.image}" alt="${rp.name}" width="180" height="180" loading="lazy">
+          <div class="product-related-card__body">
+            <h4 class="product-related-card__name">${rp.name}</h4>
+            <div class="product-related-card__price">
+              ${disc > 0 ? `<span class="product-related-card__orig">R$ ${rp.originalPrice.toFixed(2).replace('.', ',')}</span>` : ''}
+              <span>R$ ${rp.price.toFixed(2).replace('.', ',')}</span>
+            </div>
+          </div>
+        </a>`;
+    }).join('');
+  }
+
+  // --- Add to cart button ---
+  const cartBtn = document.getElementById('productAddToCart');
+  const stickyAdd = document.getElementById('productStickyAdd');
+  const stickyBuy = document.getElementById('productStickyBuy');
+  const stickyCta = document.getElementById('productStickyCta');
+
+  function addProductToCart() {
+    const storageKey = 'ge_naturais_cart_items';
+    let cartItems = [];
+    try {
+      const raw = localStorage.getItem(storageKey);
+      cartItems = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(cartItems)) cartItems = [];
+    } catch { cartItems = []; }
+
+    const existing = cartItems.find(i => i.id === p.id);
+    if (existing) {
+      existing.quantity = (existing.quantity || 1) + 1;
+    } else {
+      cartItems.push({ id: p.id, name: p.name, seller: p.seller, price: p.price, image: p.image, quantity: 1, badges: p.badges || [] });
+    }
+
+    try { localStorage.setItem(storageKey, JSON.stringify(cartItems)); } catch { }
+
+    const badge = document.querySelector('.navbar__cart-count');
+    if (badge) {
+      const total = cartItems.reduce((s, i) => s + (i.quantity || 1), 0);
+      badge.textContent = total > 0 ? String(total) : '';
+      badge.style.display = total > 0 ? '' : 'none';
+      badge.style.transform = 'scale(1.2)';
+      setTimeout(() => { badge.style.transform = ''; }, 200);
+    }
+
+    showToast(`"${p.name}" adicionado ao carrinho!`, '✅', 'success');
+  }
+
+  if (cartBtn) cartBtn.addEventListener('click', addProductToCart);
+  if (stickyAdd) stickyAdd.addEventListener('click', addProductToCart);
+  if (stickyBuy) {
+    stickyBuy.addEventListener('click', () => {
+      addProductToCart();
+      window.location.href = 'cart.html';
+    });
+  }
+  const buyNowBtn = document.getElementById('productBuyNow');
+  if (buyNowBtn) {
+    buyNowBtn.addEventListener('click', () => {
+      addProductToCart();
+      window.location.href = 'cart.html';
+    });
+  }
+
+  // --- Sticky CTA: show on scroll past info panel ---
+  if (stickyCta && infoPanel) {
+    const observer = new IntersectionObserver(([entry]) => {
+      stickyCta.setAttribute('aria-hidden', entry.isIntersecting ? 'true' : 'false');
+      stickyCta.classList.toggle('product-sticky-cta--visible', !entry.isIntersecting);
+    }, { threshold: 0.1 });
+    observer.observe(infoPanel);
+  }
+}
+
 // ========== INITIALIZE ==========
 document.addEventListener('DOMContentLoaded', () => {
   initSkeletonLoading();
@@ -2445,5 +2739,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSellerButtons();
   initKitButtons();
   initNavbarActions();
+  initProductPage();
 });
 

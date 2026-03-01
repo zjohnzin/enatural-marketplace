@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalhes do produto — GE Naturais. Produtos naturais, orgânicos e artesanais com qualidade certificada.">
+  <title>Produto — GE Naturais</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="GE Naturais">
+  <meta property="og:title" content="Produto — GE Naturais">
+  <meta property="og:description" content="Produtos naturais, orgânicos e artesanais com qualidade certificada.">
+  <meta property="og:image" content="https://genaturais.com.br/img/hero-banner.png">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%231B4332'/><text x='50' y='52' font-size='44' font-family='serif' fill='%2395D5B2' text-anchor='middle' dominant-baseline='central'>GE</text></svg>">
+</head>
+
+<body>
+
+  <noscript>
+    <div class="noscript-warning" style="text-align:center;padding:16px;background:#fef3cd;color:#856404;font-family:sans-serif;font-size:0.9rem">
+      Este site requer JavaScript para funcionar corretamente. Por favor, habilite o JavaScript no seu navegador.
+    </div>
+  </noscript>
+
+  <!-- ========== TOP BAR ========== -->
+  <div class="top-bar" role="banner">
+    <div class="container top-bar__inner">
+      <span class="top-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+        Frete grátis acima de R$150
+      </span>
+      <span class="top-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <path d="M2 10h20" />
+        </svg>
+        5% OFF no PIX
+      </span>
+      <span class="top-bar__item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22c4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 4 8 8 12z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        100% Produtos Naturais
+      </span>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Navegação principal">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="GE Naturais Home">
+        <img src="img/ge-naturais-logo.png" alt="GE Naturais — Para uma vida mais saudável" class="navbar__logo-img">
+      </a>
+
+      <div class="navbar__search">
+        <svg class="navbar__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input type="search" placeholder="Buscar produtos naturais, orgânicos, veganos..." aria-label="Buscar produtos">
+      </div>
+
+      <div class="navbar__links">
+        <a href="index.html#categories" class="navbar__link">Categorias</a>
+        <a href="index.html#products" class="navbar__link">Ofertas</a>
+        <a href="index.html#sellers" class="navbar__link">Vendedores</a>
+        <a href="index.html#kits" class="navbar__link">Kits</a>
+      </div>
+
+      <div class="navbar__actions">
+        <button class="navbar__action-btn" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+          </svg>
+        </button>
+        <button class="navbar__action-btn" aria-label="Minha conta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </button>
+        <a href="cart.html" class="navbar__action-btn" aria-label="Carrinho de compras">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span class="navbar__cart-count" aria-live="polite" aria-label="Itens no carrinho"></span>
+        </a>
+        <button class="navbar__menu-toggle" aria-label="Abrir menu" id="menuToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== BREADCRUMB ========== -->
+  <nav aria-label="Breadcrumb" class="breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb__list">
+        <li class="breadcrumb__item">
+          <a href="index.html" class="breadcrumb__link">Início</a>
+        </li>
+        <li class="breadcrumb__item">
+          <a href="index.html#products" class="breadcrumb__link" id="breadcrumbCategory">Produtos</a>
+        </li>
+        <li class="breadcrumb__item breadcrumb__item--current" aria-current="page" id="breadcrumbProduct">Carregando...</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- ========== PRODUCT PAGE ROOT ========== -->
+  <main id="productRoot" class="product-page">
+
+    <!-- Not found state (hidden by default) -->
+    <div id="productNotFound" class="product-not-found" hidden>
+      <div class="container">
+        <div class="product-not-found__inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+            <path d="M8 11h6M11 8v6" />
+          </svg>
+          <h1>Produto não encontrado</h1>
+          <p>O produto que você está procurando não existe ou foi removido.</p>
+          <a href="index.html#products" class="product-not-found__cta">Ver todos os produtos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero: gallery + info -->
+    <section id="productHero" class="product-page__hero" aria-label="Detalhes do produto">
+      <div class="container product-page__hero-inner">
+
+        <!-- Gallery -->
+        <div class="product-gallery" aria-label="Galeria de imagens do produto">
+          <div class="product-gallery__main" id="productGalleryMain">
+            <!-- Skeleton placeholder -->
+            <div class="skeleton product-gallery__skeleton"></div>
+          </div>
+          <div class="product-gallery__thumbs" id="productGalleryThumbs" role="list" aria-label="Miniaturas">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Info panel -->
+        <div id="productInfo" class="product-info" aria-live="polite">
+          <!-- Skeleton placeholders while JS loads -->
+          <div class="skeleton skeleton-text" style="width:40%;height:12px;margin-bottom:8px"></div>
+          <div class="skeleton skeleton-text" style="width:85%;height:28px;margin-bottom:12px"></div>
+          <div class="skeleton skeleton-text" style="width:55%;height:14px;margin-bottom:24px"></div>
+          <div class="skeleton skeleton-text" style="width:35%;height:36px;margin-bottom:8px"></div>
+          <div class="skeleton skeleton-text" style="width:50%;height:14px;margin-bottom:32px"></div>
+          <div class="skeleton" style="width:100%;height:48px;border-radius:var(--radius-md);margin-bottom:12px"></div>
+          <div class="skeleton" style="width:100%;height:48px;border-radius:var(--radius-md)"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Tabs: description / ingredients / how-to / specs -->
+    <section class="product-tabs" aria-label="Informações detalhadas do produto">
+      <div class="container">
+        <nav class="product-tabs__nav" id="productTabsNav" role="tablist" aria-label="Abas de detalhes">
+          <!-- Populated by JS -->
+        </nav>
+        <div class="product-tabs__content" id="productTabsContent">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="product-reviews-section" aria-label="Avaliações do produto">
+      <div class="container">
+        <div id="productReviews" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Related products -->
+    <section class="product-related" aria-label="Produtos relacionados">
+      <div class="container">
+        <h2 class="product-related__title">Você também pode gostar</h2>
+        <div class="product-related__grid" id="relatedProductsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== STICKY MOBILE CTA ========== -->
+  <div class="product-sticky-cta" id="productStickyCta" aria-hidden="true">
+    <button class="product-sticky-cta__add" id="productStickyAdd" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+        <path d="M3 6h18" />
+        <path d="M16 10a4 4 0 01-8 0" />
+      </svg>
+      Adicionar ao Carrinho
+    </button>
+    <button class="product-sticky-cta__buy" id="productStickyBuy" type="button">
+      Comprar Agora
+    </button>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo-link" aria-label="GE Naturais">
+            <div class="footer__logo-mark">
+              <span class="footer__logo-ge">GE</span>
+              <svg class="footer__logo-leaf" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" />
+              </svg>
+            </div>
+            <span class="footer__logo-naturais">Naturais</span>
+            <span class="footer__logo-slogan">Para uma vida mais saudável.</span>
+          </a>
+          <p class="footer__brand-desc">Seu marketplace de produtos naturais, orgânicos e artesanais. Conectamos quem produz com amor a quem consome com consciência.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="5" />
+              <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+            </svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+            </svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22.54 6.42A2.78 2.78 0 0020.6 4.5C18.88 4 12 4 12 4s-6.88 0-8.6.46A2.78 2.78 0 001.46 6.42 29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-1.93 29 29 0 00.46-5.32 29 29 0 00-.46-5.33z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg></a>
+          </div>
+        </div>
+        <div class="footer__column">
+          <h4>Institucional</h4>
+          <ul>
+            <li><a href="#">Sobre a GE Naturais</a></li>
+            <li><a href="#">Seja um Vendedor</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Trabalhe Conosco</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h4>Atendimento</h4>
+          <ul>
+            <li><a href="#">Central de Ajuda</a></li>
+            <li><a href="#">Trocas e Devoluções</a></li>
+            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="#">Termos de Uso</a></li>
+          </ul>
+        </div>
+        <div class="footer__column">
+          <h4>Categorias</h4>
+          <ul>
+            <li><a href="#">Alimentos Naturais</a></li>
+            <li><a href="#">Suplementos</a></li>
+            <li><a href="#">Cosméticos Naturais</a></li>
+            <li><a href="#">Óleos Essenciais</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Security Seals -->
+      <div class="footer__security" aria-label="Selos de segurança e certificação">
+        <div class="footer__security-item">
+          <svg class="footer__security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="24" height="24">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0110 0v4" />
+          </svg>
+          <div class="footer__security-text">
+            <span class="footer__security-label">Site Seguro</span>
+            <span class="footer__security-detail">SSL 256-bit</span>
+          </div>
+        </div>
+        <div class="footer__security-item">
+          <svg class="footer__security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="24" height="24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <div class="footer__security-text">
+            <span class="footer__security-label">Pagamento Protegido</span>
+            <span class="footer__security-detail">Anti-fraude</span>
+          </div>
+        </div>
+        <div class="footer__security-item">
+          <svg class="footer__security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="24" height="24">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14" />
+            <path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07" />
+          </svg>
+          <div class="footer__security-text">
+            <span class="footer__security-label">Dados Criptografados</span>
+            <span class="footer__security-detail">LGPD Compliant</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="footer__copy">&copy; 2026 GE Naturais. Todos os direitos reservados.</span>
+        <div class="footer__payments">
+          <span>Pagamentos:</span>
+          <div class="footer__payment-icon" title="PIX">
+            <svg viewBox="0 0 40 26" fill="none" aria-hidden="true">
+              <path d="M20 5l4 4-4 4-4-4 4-4zm-6 6l4 4-4 4-4-4 4-4zm12 0l4 4-4 4-4-4 4-4zM20 17l4 4-4 4-4-4 4-4z" fill="rgba(216,243,220,0.85)" stroke="rgba(216,243,220,0.4)" stroke-width="0.5"/>
+            </svg>
+          </div>
+          <div class="footer__payment-icon" title="Visa">
+            <svg viewBox="0 0 40 26" fill="none" aria-hidden="true">
+              <text x="6" y="18" font-family="Arial,sans-serif" font-size="12" font-weight="700" font-style="italic" fill="rgba(216,243,220,0.85)">VISA</text>
+            </svg>
+          </div>
+          <div class="footer__payment-icon" title="Mastercard">
+            <svg viewBox="0 0 40 26" fill="none" aria-hidden="true">
+              <circle cx="16" cy="13" r="6" fill="rgba(216,243,220,0.5)"/>
+              <circle cx="24" cy="13" r="6" fill="rgba(216,243,220,0.35)"/>
+              <text x="13" y="17" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="rgba(216,243,220,0.9)">MC</text>
+            </svg>
+          </div>
+          <div class="footer__payment-icon" title="Elo">
+            <svg viewBox="0 0 40 26" fill="none" aria-hidden="true">
+              <text x="10" y="18" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="rgba(216,243,220,0.85)">elo</text>
+            </svg>
+          </div>
+          <div class="footer__payment-icon" title="Boleto">
+            <svg viewBox="0 0 40 26" fill="none" aria-hidden="true">
+              <rect x="8"  y="6" width="2"  height="14" rx="0.5" fill="rgba(216,243,220,0.85)"/>
+              <rect x="12" y="6" width="1"  height="14" rx="0.5" fill="rgba(216,243,220,0.55)"/>
+              <rect x="15" y="6" width="3"  height="14" rx="0.5" fill="rgba(216,243,220,0.85)"/>
+              <rect x="20" y="6" width="1"  height="14" rx="0.5" fill="rgba(216,243,220,0.55)"/>
+              <rect x="23" y="6" width="2"  height="14" rx="0.5" fill="rgba(216,243,220,0.85)"/>
+              <rect x="27" y="6" width="3"  height="14" rx="0.5" fill="rgba(216,243,220,0.55)"/>
+              <rect x="32" y="6" width="1"  height="14" rx="0.5" fill="rgba(216,243,220,0.85)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== WHATSAPP FLOATING BUTTON ========== -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <div class="whatsapp-float__tooltip" id="whatsappTooltip">
+      <button class="whatsapp-float__close" id="whatsappClose" aria-label="Fechar">×</button>
+      <div class="whatsapp-float__header">
+        <div class="whatsapp-float__avatar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+        </div>
+        <div>
+          <strong>Suporte GE Naturais</strong>
+          <span class="whatsapp-float__status">
+            <span class="whatsapp-float__status-dot"></span>
+            Online 24h
+          </span>
+        </div>
+      </div>
+      <p class="whatsapp-float__message">Olá! Como podemos ajudar?</p>
+      <ul class="whatsapp-float__services">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:6px" aria-hidden="true">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+          </svg>
+          Tirar dúvidas sobre produtos
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:6px" aria-hidden="true">
+            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+          </svg>
+          Reembolso e trocas
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:6px" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          Compre pelo WhatsApp
+        </li>
+      </ul>
+      <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21%20Gostaria%20de%20atendimento%20da%20GE%20Naturais."
+        class="whatsapp-float__cta" target="_blank" rel="noopener noreferrer">
+        Iniciar Conversa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+    <button class="whatsapp-float__btn" id="whatsappBtn" aria-label="Falar no WhatsApp">
+      <svg class="whatsapp-float__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+      <svg class="whatsapp-float__icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+      <span class="whatsapp-float__pulse"></span>
+    </button>
+  </div>
+
+  <!-- Toast container (shared with other pages) -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts.js"></script>
+</body>
+
+</html>
