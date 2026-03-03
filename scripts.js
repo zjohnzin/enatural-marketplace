@@ -775,7 +775,7 @@ function initSkeletonLoading() {
     initLazyImages();
     initScrollAnimations(); // re-run for JS-rendered elements
     initFilterPills();
-  }, 800);
+  }, 900);
 }
 
 // ========== TRUST BAR COUNTER ANIMATION ==========
@@ -785,7 +785,7 @@ function initCounterAnimation() {
 
   trustBar.dataset.counterReady = 'true';
 
-  const rawTargets = Array.from(trustBar.querySelectorAll('.trust-bar__number, .trust-bar__text h4, [data-counter]'));
+  const rawTargets = Array.from(trustBar.querySelectorAll('.trust-bar__number, .trust-bar__text h3, .trust-bar__text h4, [data-counter]'));
   const items = rawTargets
     .filter(el => /\d/.test(el.textContent || ''))
     .map((el) => {
@@ -810,6 +810,16 @@ function initCounterAnimation() {
 
   if (items.length === 0) return;
 
+  const toDisplayText = (item, value) => {
+    const formatted = item.useGrouping ? value.toLocaleString('pt-BR') : String(value);
+    return `${item.finalText.slice(0, item.startIndex || 0)}${formatted}${item.finalText.slice(item.endIndex)}`;
+  };
+
+  // Ensure users perceive the counter animation when the trust bar enters viewport.
+  items.forEach((item) => {
+    item.el.textContent = toDisplayText(item, 0);
+  });
+
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const animateItem = (item) => {
     if (item.el.dataset.counterAnimated === 'true') return;
@@ -823,9 +833,7 @@ function initCounterAnimation() {
       const progress = Math.min((timestamp - startTime) / duration, 1);
       const eased = easeOut(progress);
       const value = Math.round(item.finalValue * eased);
-      const formatted = item.useGrouping ? value.toLocaleString('pt-BR') : String(value);
-
-      item.el.textContent = `${item.finalText.slice(0, item.startIndex || 0)}${formatted}${item.finalText.slice(item.endIndex)}`;
+      item.el.textContent = toDisplayText(item, value);
 
       if (progress < 1) {
         requestAnimationFrame(step);
@@ -852,7 +860,7 @@ function initCounterAnimation() {
       runAnimation();
       io.unobserve(entry.target);
     });
-  }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+  }, { threshold: 0.35, rootMargin: '0px 0px -15% 0px' });
 
   observer.observe(trustBar);
 }
@@ -1381,7 +1389,8 @@ function initSmoothScroll() {
 function initHeroSlider() {
   const slides = document.querySelectorAll('.hero__slide');
   const dots = document.querySelectorAll('.hero__dot');
-  if (slides.length <= 1 || dots.length === 0) return;
+  const slider = document.getElementById('heroSlider');
+  if (!slider || slides.length <= 1 || dots.length === 0) return;
 
   let current = 0;
   let interval;
@@ -1412,31 +1421,114 @@ function initHeroSlider() {
     });
   });
 
-  const slider = document.getElementById('heroSlider');
-  if (slider) {
-    slider.addEventListener('mouseenter', stopAutoPlay);
-    slider.addEventListener('mouseleave', startAutoPlay);
+  const hero = slider.closest('.hero');
+  if (hero && !hero.querySelector('.hero__arrow')) {
+    if (!document.getElementById('heroRuntimeControlStyles')) {
+      const style = document.createElement('style');
+      style.id = 'heroRuntimeControlStyles';
+      style.textContent = `
+        .hero__arrow {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 44px;
+          height: 44px;
+          border-radius: var(--radius-full);
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          background: rgba(0, 0, 0, 0.28);
+          color: var(--white);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 6;
+          transition: background var(--transition-fast), transform var(--transition-fast);
+        }
+        .hero__arrow:hover {
+          background: rgba(0, 0, 0, 0.45);
+        }
+        .hero__arrow:focus-visible {
+          outline: 2px solid var(--green-100);
+          outline-offset: 2px;
+        }
+        .hero__arrow--prev {
+          left: 16px;
+        }
+        .hero__arrow--next {
+          right: 16px;
+        }
+        @media (max-width: 768px) {
+          .hero__arrow {
+            width: 38px;
+            height: 38px;
+          }
+          .hero__arrow--prev {
+            left: 8px;
+          }
+          .hero__arrow--next {
+            right: 8px;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
 
-    // Touch/swipe support
-    let touchStartX = 0;
-    let touchStartY = 0;
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'hero__arrow hero__arrow--prev';
+    prevBtn.setAttribute('aria-label', 'Slide anterior');
+    prevBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    `;
 
-    slider.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'hero__arrow hero__arrow--next';
+    nextBtn.setAttribute('aria-label', 'Próximo slide');
+    nextBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    `;
 
-    slider.addEventListener('touchend', (e) => {
-      const deltaX = e.changedTouches[0].clientX - touchStartX;
-      const deltaY = e.changedTouches[0].clientY - touchStartY;
-      // Only trigger if horizontal swipe is dominant (> 40px) and not a vertical scroll
-      if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-        stopAutoPlay();
-        goTo(deltaX < 0 ? current + 1 : current - 1);
-        startAutoPlay();
-      }
-    }, { passive: true });
+    prevBtn.addEventListener('click', () => {
+      stopAutoPlay();
+      goTo(current - 1);
+      startAutoPlay();
+    });
+    nextBtn.addEventListener('click', () => {
+      stopAutoPlay();
+      goTo(current + 1);
+      startAutoPlay();
+    });
+
+    hero.appendChild(prevBtn);
+    hero.appendChild(nextBtn);
   }
+
+  slider.addEventListener('mouseenter', stopAutoPlay);
+  slider.addEventListener('mouseleave', startAutoPlay);
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  slider.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  slider.addEventListener('touchend', (e) => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    const deltaY = e.changedTouches[0].clientY - touchStartY;
+    // Only trigger if horizontal swipe is dominant (> 40px) and not a vertical scroll
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      stopAutoPlay();
+      goTo(deltaX < 0 ? current + 1 : current - 1);
+      startAutoPlay();
+    }
+  }, { passive: true });
 
   startAutoPlay();
 }
@@ -1471,9 +1563,17 @@ function createFocusTrap(container, options = {}) {
       return;
     }
 
+    const active = document.activeElement;
+    const activeIndex = focusable.indexOf(active);
+
+    if (activeIndex === -1) {
+      e.preventDefault();
+      (e.shiftKey ? focusable[focusable.length - 1] : focusable[0]).focus();
+      return;
+    }
+
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-    const active = document.activeElement;
 
     if (e.shiftKey && active === first) {
       e.preventDefault();
@@ -1707,7 +1807,9 @@ function initMobileMenu() {
     overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     toggle.setAttribute('aria-expanded', 'true');
-    focusTrap.activate(closeBtn);
+    setTimeout(() => {
+      focusTrap.activate(closeBtn);
+    }, 140);
   }
 
   function closeMenu() {
@@ -2492,7 +2594,9 @@ function initWhatsApp() {
     wrapper.classList.add('active');
     popup.setAttribute('aria-hidden', 'false');
     btn.setAttribute('aria-expanded', 'true');
-    focusTrap.activate(closeBtn || primaryAction || popup);
+    setTimeout(() => {
+      focusTrap.activate(closeBtn || primaryAction || popup);
+    }, 140);
   };
 
   const closePopup = (restoreFocus = false) => {
@@ -3015,6 +3119,29 @@ function initCookieBanner() {
   });
 }
 
+// ========== PRODUCT CARD CLICK NAVIGATION ==========
+function initProductCardClicks() {
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.product-card');
+    if (!card) return;
+    // Skip if clicking interactive child elements
+    if (e.target.closest('.product-card__cart-btn') || e.target.closest('.product-card__wishlist')) return;
+    // Skip if clicking an existing link inside the card
+    if (e.target.closest('a')) return;
+    const link = card.querySelector('.product-card__name-link');
+    if (link) link.click();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.product-card');
+    if (!card || card !== e.target) return;
+    e.preventDefault();
+    const link = card.querySelector('.product-card__name-link');
+    if (link) link.click();
+  });
+}
+
 // ========== INITIALIZE ==========
 document.addEventListener('DOMContentLoaded', () => {
   initSkeletonLoading();
@@ -3044,5 +3171,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbarActions();
   initProductPage();
   initCookieBanner();
+  initProductCardClicks();
 });
 
