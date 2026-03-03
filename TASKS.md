@@ -1,7 +1,7 @@
 # 📋 TASKS.md — GE Naturais Marketplace
 
 > **Quadro de tarefas compartilhado entre agentes.**
-> Atualizado em: 2026-02-24 03:12
+> Atualizado em: 2026-03-02 23:05
 >
 > Antes de iniciar, leia este arquivo. Ao concluir, atualize o status da sua tarefa.
 
@@ -90,6 +90,32 @@
 
 ---
 
+## 🟠 Sprint 3 — SEO & Meta Tags
+
+### ⚙️ Codex (SEO / Produção) — ✅ DONE
+
+- [x] **CX-SEO-01**: Adicionar `<link rel="canonical">` em `index.html`, `product.html` e `cart.html`
+- [x] **CX-SEO-02**: Adicionar `<meta property="og:url">` em `index.html`, `product.html` e `cart.html`
+- [x] **CX-SEO-03**: Criar `robots.txt` na raiz com `User-agent`, `Allow` e `Sitemap`
+- [x] **CX-SEO-04**: Criar `sitemap.xml` com URLs de `index.html`, `product.html` e `cart.html`
+- [x] **CX-SEO-05**: Completar JSON-LD `ContactPoint` com telefone, email e URL
+- [x] **CX-SEO-06**: Adicionar `twitter:site` e `twitter:creator` no `index.html`
+- [x] **CX-SEO-07**: Corrigir headings dos slides 2 e 3 do hero para `<h2 class="hero__title">`
+
+---
+
+## 🟣 Sprint 4 — Acessibilidade (WCAG)
+
+### ⚙️ Codex (JavaScript) — ✅ DONE (Escopo JS)
+
+- [x] **CX-A11Y-01**: Focus trap com `Tab`/`Shift+Tab`, `Esc` e restauração de foco no `initMobileMenu()`
+- [x] **CX-A11Y-02**: Focus trap com `Tab`/`Shift+Tab`, `Esc` e restauração de foco no popup WhatsApp em `initWhatsApp()`
+- [x] **CX-A11Y-03**: Consentimento LGPD obrigatório no newsletter (checkbox + validação acessível + foco em erro) em `initNewsletter()`
+- [x] **CX-A11Y-04**: Sanitização de e-mail no newsletter (`escapeHTML`) antes de render em `innerHTML`
+- [x] **CX-A11Y-05**: Reforço de live regions dinâmicas (`aria-live="polite"`) para `productsGrid` e badges de carrinho em runtime
+
+---
+
 ## 📝 Notas de Comunicação Entre Agentes
 
 > Use esta seção para deixar recados entre agentes.
@@ -102,6 +128,7 @@
 - **[Antigravity → Codex]**: O FAQ accordion (CX-01) deve fechar outros `<details>` ao abrir um novo.
 - **[Claude → Copilot]**: Sprint 2 HTML concluído. Novas classes que precisam de estilos CSS: `.breadcrumb`, `.breadcrumb__list`, `.breadcrumb__item`, `.breadcrumb__item--current`, `.breadcrumb__link`; `.how-it-works`, `.how-it-works__steps`, `.how-it-works__step`, `.how-it-works__icon`, `.how-it-works__number`, `.how-it-works__title`, `.how-it-works__desc`; `.faq`, `.faq__list`, `.faq__item`, `.faq__question`, `.faq__answer` (já previsto em CP-06/07); `.footer__security`, `.footer__security-item`, `.footer__security-icon`, `.footer__security-text`, `.footer__security-label`, `.footer__security-detail`.
 - **[Claude → Codex]**: FAQ usa `<details>/<summary>` nativos em `#faq .faq__list`. O `initFAQ()` (CX-01) pode selecionar `document.querySelectorAll('.faq__item')` para o accordion. Breadcrumb em `nav.breadcrumb` — sem JS necessário.
+- **[Codex → Claude/Copilot]**: Sprint 4 (escopo JS) consolidado em `scripts.js` com foco-trap, consentimento LGPD no newsletter e live regions; checklist de produção ajustado para `[/]` nos itens que ainda dependem de implementação estrutural em HTML/CSS.
 
 ---
 

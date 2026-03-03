@@ -4,8 +4,7 @@
    Skills: frontend-design, ui-ux-pro-max, web-design-guidelines
    ============================================================ */
 
-/* ---------- Google Fonts ---------- */
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap');
+/* ---------- Google Fonts (loaded via <link> in HTML head) ---------- */
 
 /* ---------- Design Tokens ---------- */
 :root {
@@ -140,6 +139,26 @@ ol {
 :focus-visible {
   outline: 2px solid var(--green-500);
   outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: 10000;
+  padding: var(--space-3) var(--space-6);
+  background: var(--green-900);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -711,7 +730,7 @@ h3,
   color: var(--green-700);
 }
 
-.trust-bar__text h4 {
+.trust-bar__text h3 {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--gray-800);
@@ -991,7 +1010,8 @@ h3,
   opacity: 0;
 }
 
-.product-card:hover .product-card__wishlist {
+.product-card:hover .product-card__wishlist,
+.product-card:focus-within .product-card__wishlist {
   opacity: 1;
 }
 
@@ -1385,7 +1405,8 @@ h3,
 .newsletter__input:focus {
   border-color: var(--green-400);
   background: rgba(255, 255, 255, 0.18);
-  outline: none;
+  outline: 2px solid var(--green-400);
+  outline-offset: 2px;
 }
 
 .newsletter__btn {
@@ -1485,7 +1506,7 @@ h3,
   height: 18px;
 }
 
-.footer__column h4 {
+.footer__column h3 {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--white);
@@ -1779,7 +1800,12 @@ h3,
   font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--gray-700);
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.mobile-menu__search input:focus {
+  outline-color: var(--green-400);
 }
 
 /* Active nav link */
@@ -3863,7 +3889,8 @@ details[open] > .faq__answer {
 }
 
 .cart-cep__input:focus {
-  outline: none;
+  outline: 2px solid var(--green-400);
+  outline-offset: 2px;
   border-color: var(--green-400);
   background: var(--white);
   box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.12);

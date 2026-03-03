@@ -492,9 +492,9 @@ function renderSellers() {
         ${starSVG}
         <span>${s.rating} (${s.reviews} avaliações)</span>
       </div>
-      <button class="seller-card__btn">
+      <a href="product.html" class="seller-card__btn" aria-label="Ver loja de ${s.name}">
         Ver Loja ${arrowSVG}
-      </button>
+      </a>
     </div>
   `).join('');
 }
@@ -517,9 +517,9 @@ function renderKits() {
           <span class="kit-card__price-original">R$ ${k.originalPrice.toFixed(2).replace('.', ',')}</span>
           <span class="kit-card__discount">-${k.discount}%</span>
         </div>
-        <button class="kit-card__cta-btn">
+        <a href="product.html" class="kit-card__cta-btn" aria-label="Montar kit ${k.name}">
           Montar Meu Kit ${arrowSVG}
-        </button>
+        </a>
       </div>
     </div>
   `).join('');
@@ -578,7 +578,7 @@ function renderBlogPreview() {
         </div>
         <h3 class="blog-card__title">${post.title}</h3>
         <p class="blog-card__excerpt">${post.excerpt}</p>
-        <a href="#" class="blog-card__link" data-coming-soon="Artigo completo em breve!" aria-label="Ler artigo: ${post.title}">
+        <a href="#blog-preview" class="blog-card__link" data-coming-soon="Artigo completo em breve!" aria-label="Ler artigo: ${post.title}">
           Ler artigo ${arrowSVG}
         </a>
       </div>
@@ -1441,39 +1441,231 @@ function initHeroSlider() {
   startAutoPlay();
 }
 
+const A11Y_FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getFocusableElements(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(A11Y_FOCUSABLE_SELECTOR))
+    .filter((el) => !el.hasAttribute('disabled') && !el.hasAttribute('hidden') && el.getAttribute('aria-hidden') !== 'true');
+}
+
+function createFocusTrap(container, options = {}) {
+  const onEscape = typeof options.onEscape === 'function' ? options.onEscape : null;
+  let isActive = false;
+
+  const handleKeydown = (e) => {
+    if (!isActive) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      onEscape?.();
+      return;
+    }
+
+    if (e.key !== 'Tab') return;
+
+    const focusable = getFocusableElements(container);
+    if (focusable.length === 0) {
+      e.preventDefault();
+      container.focus?.();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+
+    if (e.shiftKey && active === first) {
+      e.preventDefault();
+      last.focus();
+      return;
+    }
+
+    if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  return {
+    activate(initialFocusElement) {
+      if (isActive) return;
+      isActive = true;
+
+      if (container && !container.hasAttribute('tabindex')) {
+        container.setAttribute('tabindex', '-1');
+      }
+
+      document.addEventListener('keydown', handleKeydown);
+      const focusable = getFocusableElements(container);
+      (initialFocusElement || focusable[0] || container).focus?.();
+    },
+    deactivate() {
+      if (!isActive) return;
+      isActive = false;
+      document.removeEventListener('keydown', handleKeydown);
+    }
+  };
+}
+
+function escapeHTML(value) {
+  return String(value || '').replace(/[&<>"']/g, (char) => {
+    const entities = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      '\'': '&#39;'
+    };
+    return entities[char] || char;
+  });
+}
+
+function initAccessibilityLiveRegions() {
+  const productsGrid = document.getElementById('productsGrid');
+  if (productsGrid) {
+    productsGrid.setAttribute('aria-live', 'polite');
+    productsGrid.setAttribute('aria-atomic', 'false');
+  }
+
+  document.querySelectorAll('.navbar__cart-count').forEach((badge) => {
+    badge.setAttribute('aria-live', 'polite');
+  });
+}
+
 // ========== NEWSLETTER FORM ==========
 function initNewsletter() {
   const form = document.getElementById('newsletterForm');
-  if (!form) return;
+  if (!form || form.dataset.newsletterReady === 'true') return;
+  form.dataset.newsletterReady = 'true';
+
+  if (!document.getElementById('newsletterRuntimeA11yStyles')) {
+    const runtimeStyle = document.createElement('style');
+    runtimeStyle.id = 'newsletterRuntimeA11yStyles';
+    runtimeStyle.textContent = `
+      .newsletter__form {
+        flex-wrap: wrap;
+      }
+      .newsletter__consent {
+        flex-basis: 100%;
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 0.82rem;
+        line-height: 1.45;
+        text-align: left;
+      }
+      .newsletter__consent-checkbox {
+        margin-top: 0.15rem;
+        accent-color: var(--green-500);
+      }
+      .newsletter__consent a {
+        color: var(--green-100);
+        text-decoration: underline;
+      }
+      .newsletter__consent a:hover {
+        color: var(--white);
+      }
+      .newsletter__error {
+        flex-basis: 100%;
+        margin: 0;
+        color: var(--terracotta);
+        font-size: 0.82rem;
+        text-align: left;
+      }
+    `;
+    document.head.appendChild(runtimeStyle);
+  }
+
+  const emailInput = form.querySelector('input[type="email"]');
+  const submitButton = form.querySelector('button[type="submit"]');
+  if (!emailInput || !submitButton) return;
+
+  const consentId = 'newsletterConsent';
+  let consentInput = form.querySelector(`#${consentId}`);
+
+  if (!consentInput) {
+    const consentLabel = document.createElement('label');
+    consentLabel.className = 'newsletter__consent';
+    consentLabel.innerHTML = `
+      <input class="newsletter__consent-checkbox" type="checkbox" id="${consentId}" name="newsletterConsent" required>
+      <span>Li e aceito receber comunicações por e-mail conforme a <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+    `;
+    form.insertBefore(consentLabel, submitButton);
+    consentInput = consentLabel.querySelector('input');
+  }
+
+  let errorMessage = form.querySelector('.newsletter__error');
+  if (!errorMessage) {
+    errorMessage = document.createElement('p');
+    errorMessage.className = 'newsletter__error';
+    errorMessage.id = 'newsletterError';
+    errorMessage.setAttribute('role', 'alert');
+    errorMessage.setAttribute('aria-live', 'polite');
+    errorMessage.hidden = true;
+    form.appendChild(errorMessage);
+  }
+
+  emailInput.setAttribute('aria-describedby', errorMessage.id);
+  consentInput?.setAttribute('aria-describedby', errorMessage.id);
+
+  const clearError = () => {
+    errorMessage.hidden = true;
+    errorMessage.textContent = '';
+    emailInput.removeAttribute('aria-invalid');
+    consentInput?.removeAttribute('aria-invalid');
+  };
+
+  const showError = (message, field) => {
+    errorMessage.textContent = message;
+    errorMessage.hidden = false;
+    field?.setAttribute('aria-invalid', 'true');
+    field?.focus();
+  };
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const input = form.querySelector('input[type="email"]');
+    clearError();
+
+    const emailValue = emailInput.value.trim();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!input || !emailRegex.test(input.value.trim())) {
-      input.style.borderColor = '#EF4444';
-      setTimeout(() => (input.style.borderColor = ''), 1500);
+
+    if (!emailRegex.test(emailValue)) {
+      showError('Digite um e-mail válido para continuar.', emailInput);
       return;
     }
+
+    if (!consentInput?.checked) {
+      showError('Você precisa aceitar a Política de Privacidade para se cadastrar.', consentInput);
+      return;
+    }
+
     form.innerHTML = `
-      <div class="newsletter__success">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="40" height="40">
+      <div class="newsletter__success" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="40" height="40" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/>
         </svg>
-        <p>Obrigado! Seu cupom de 10% foi enviado para <strong>${escapeHTML(input.value.trim())}</strong>.</p>
+        <p>Obrigado! Seu cupom de 10% foi enviado para <strong>${escapeHTML(emailValue)}</strong>.</p>
       </div>`;
   });
+
+  emailInput.addEventListener('input', clearError);
+  consentInput?.addEventListener('change', clearError);
 }
 
 
 function initMobileMenu() {
   const toggle = document.getElementById('menuToggle');
   const navbar = document.getElementById('navbar');
-  if (!toggle || !navbar) return;
+  if (!toggle || !navbar || toggle.dataset.mobileMenuReady === 'true') return;
+  toggle.dataset.mobileMenuReady = 'true';
 
   // Create mobile menu overlay
   const overlay = document.createElement('div');
   overlay.className = 'mobile-menu-overlay';
+  overlay.id = 'mobileMenuOverlay';
+  overlay.setAttribute('aria-hidden', 'true');
   overlay.innerHTML = `
     <div class="mobile-menu">
       <button class="mobile-menu__close" aria-label="Fechar menu">
@@ -1495,18 +1687,53 @@ function initMobileMenu() {
 
   const menu = overlay.querySelector('.mobile-menu');
   const closeBtn = overlay.querySelector('.mobile-menu__close');
+  if (!menu || !closeBtn) return;
+
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-modal', 'true');
+  menu.setAttribute('aria-label', 'Menu principal mobile');
+  toggle.setAttribute('aria-controls', overlay.id);
+  toggle.setAttribute('aria-expanded', 'false');
+
+  let lastFocusedElement = null;
+  const focusTrap = createFocusTrap(menu, {
+    onEscape: () => closeMenu()
+  });
 
   function openMenu() {
+    if (overlay.classList.contains('active')) return;
+    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    toggle.setAttribute('aria-expanded', 'true');
+    focusTrap.activate(closeBtn);
   }
 
   function closeMenu() {
+    if (!overlay.classList.contains('active')) return;
     overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    toggle.setAttribute('aria-expanded', 'false');
+    focusTrap.deactivate();
+
+    if (lastFocusedElement && document.contains(lastFocusedElement)) {
+      lastFocusedElement.focus();
+      return;
+    }
+
+    toggle.focus();
   }
 
-  toggle.addEventListener('click', openMenu);
+  toggle.addEventListener('click', () => {
+    if (overlay.classList.contains('active')) {
+      closeMenu();
+      return;
+    }
+    openMenu();
+  });
+
   closeBtn.addEventListener('click', closeMenu);
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeMenu();
@@ -2241,22 +2468,67 @@ function initWhatsApp() {
   const wrapper = document.getElementById('whatsappFloat');
   const btn = document.getElementById('whatsappBtn');
   const closeBtn = document.getElementById('whatsappClose');
-  if (!wrapper || !btn) return;
+  const popup = document.getElementById('whatsappTooltip');
+  if (!wrapper || !btn || !popup || wrapper.dataset.whatsappReady === 'true') return;
+  wrapper.dataset.whatsappReady = 'true';
+
+  popup.setAttribute('role', 'dialog');
+  popup.setAttribute('aria-modal', 'true');
+  popup.setAttribute('aria-label', 'Atendimento pelo WhatsApp');
+  popup.setAttribute('aria-hidden', 'true');
+  btn.setAttribute('aria-controls', popup.id);
+  btn.setAttribute('aria-expanded', 'false');
+
+  const primaryAction = popup.querySelector('.whatsapp-float__cta');
+  let lastFocusedElement = null;
+
+  const focusTrap = createFocusTrap(popup, {
+    onEscape: () => closePopup(true)
+  });
+
+  const openPopup = () => {
+    if (wrapper.classList.contains('active')) return;
+    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    wrapper.classList.add('active');
+    popup.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+    focusTrap.activate(closeBtn || primaryAction || popup);
+  };
+
+  const closePopup = (restoreFocus = false) => {
+    if (!wrapper.classList.contains('active')) return;
+    wrapper.classList.remove('active');
+    popup.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    focusTrap.deactivate();
+
+    if (restoreFocus && lastFocusedElement && document.contains(lastFocusedElement)) {
+      lastFocusedElement.focus();
+    }
+  };
 
   btn.addEventListener('click', () => {
-    wrapper.classList.toggle('active');
+    if (wrapper.classList.contains('active')) {
+      closePopup(true);
+      return;
+    }
+    openPopup();
   });
 
   if (closeBtn) {
     closeBtn.addEventListener('click', () => {
-      wrapper.classList.remove('active');
+      closePopup(true);
     });
   }
+
+  primaryAction?.addEventListener('click', () => {
+    closePopup(false);
+  });
 
   // Close when clicking outside
   document.addEventListener('click', (e) => {
     if (!wrapper.contains(e.target)) {
-      wrapper.classList.remove('active');
+      closePopup(false);
     }
   });
 
@@ -2746,6 +3018,7 @@ function initCookieBanner() {
 // ========== INITIALIZE ==========
 document.addEventListener('DOMContentLoaded', () => {
   initSkeletonLoading();
+  initAccessibilityLiveRegions();
   initScrollAnimations(); // run immediately for static .fade-in elements
   initNavbar();
   initFAQ();

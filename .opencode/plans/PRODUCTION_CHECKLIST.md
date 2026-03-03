@@ -40,7 +40,7 @@
 | 6 | P3 | [ ] Criar `service-worker.js` | Sem suporte offline e sem estrategia de cache |
 | 7 | P1 | [ ] Criar `favicon.ico` fisico | O favicon inline SVG (data URI) nao funciona em browsers antigos e servicos como Google Search |
 | 8 | P1 | [ ] Adicionar `<link rel="apple-touch-icon">` com multiplos tamanhos | Sem icone para iOS homescreen (16x16, 32x32, 180x180, 192x192, 512x512) |
-| 9 | P1 | [ ] Adicionar `<meta name="theme-color" content="#1B4332">` | Chrome mobile nao colore a barra do browser |
+| 9 | P1 | [x] Adicionar `<meta name="theme-color" content="#1B4332">` | Chrome mobile nao colore a barra do browser |
 
 ### 1.3 Paginas de Erro & Navegacao
 
@@ -61,7 +61,7 @@
 |---|-----------|------|-----------|
 | 13 | P3 | [ ] Criar `.github/workflows/ci.yml` | Zero pipeline de CI/CD. Nao ha validacao automatica de HTML, syntax check do JS, ou lint do CSS |
 | 14 | P3 | [ ] Configurar Lighthouse CI | Sem benchmarking de performance automatizado |
-| 15 | P1 | [ ] Atualizar `.gitignore` | Faltam: `nul`, `*.log`, `node_modules/`, `.env*`, `.vscode/`, `.idea/` |
+| 15 | P1 | [x] Atualizar `.gitignore` | Faltam: `nul`, `*.log`, `node_modules/`, `.env*`, `.vscode/`, `.idea/` |
 
 ### 1.6 Analytics & Monitoramento
 
@@ -130,15 +130,15 @@
 
 | # | Prioridade | Item | Arquivo | Local | Descricao |
 |---|-----------|------|---------|-------|-----------|
-| 39 | P0 | [ ] Adicionar `<main>` landmark | `index.html` | Body | Nao existe elemento `<main>`. Todas as secoes sao filhos diretos do `<body>`. Quebra navegacao por landmarks para leitores de tela |
-| 40 | P0 | [ ] Adicionar skip navigation link | `index.html` | Topo do body | Nao existe link "Pular para conteudo principal". Requisito WCAG 2.1 Level A (2.4.1). Usuarios de teclado precisam tabular por toda a navbar, top-bar, e breadcrumb para chegar ao conteudo |
-| 41 | P1 | [ ] Adicionar `aria-hidden="true"` em ~40 SVGs decorativos | `index.html` | Top-bar, navbar, hero, trust bar, categorias, newsletter, footer, social, payment, WhatsApp | Leitores de tela tentam ler os dados SVG path |
+| 39 | P0 | [x] Adicionar `<main>` landmark | `index.html` | Body | Envolvido conteudo principal em `<main id="main-content">` |
+| 40 | P0 | [x] Adicionar skip navigation link | `index.html` | Topo do body | Link "Pular para conteudo principal" + CSS `.skip-link` |
+| 41 | P1 | [x] Adicionar `aria-hidden="true"` em ~40 SVGs decorativos | `index.html` | Top-bar, navbar, hero, trust bar, categorias, newsletter, footer, social, payment, WhatsApp | 57/57 SVGs decorativos marcados |
 | 42 | P1 | [/] Adicionar `aria-live="polite"` em regioes dinamicas | `index.html` + `scripts.js` | Cart badge (L148), productsGrid (L469), outros containers JS | Reforco em runtime via `initAccessibilityLiveRegions()` no JS; pendente consolidar diretamente no HTML em todos os pontos |
-| 43 | P1 | [ ] Corrigir `outline: none` que remove foco visivel | `styles.css` | L1388, L1782 | `.newsletter__input:focus` e `.mobile-menu__search input` removem o indicador de foco para usuarios de teclado. Violacao WCAG 2.2 SC 2.4.7 |
-| 44 | P1 | [ ] Tornar wishlist visivel sem hover | `styles.css` | L991-994 | `.product-card__wishlist` tem `opacity: 0` e so aparece no `:hover`. Usuarios de teclado e touch nao conseguem ver nem alcancar o botao. Precisa de regra `:focus-within` |
-| 45 | P3 | [ ] Corrigir hierarquia de headings | `index.html` | Trust-bar, footer | `<h4>` usado sem `<h3>` precedente no contexto |
-| 46 | P3 | [ ] Adicionar `role="search"` no input de busca | `index.html` | L114-120 | Search `<input>` dentro de `<div>` simples, nao em `<form role="search">` |
-| 47 | P3 | [ ] Adicionar `<nav>` nas colunas de links do footer | `index.html` | L721-747 | Tres colunas de links sem wrapper `<nav>` |
+| 43 | P1 | [x] Corrigir `outline: none` que remove foco visivel | `styles.css` | L1388, L1782, L3866 | Substituido por `outline: 2px solid var(--green-400)` com `outline-offset` |
+| 44 | P1 | [x] Tornar wishlist visivel sem hover | `styles.css` | L991-994 | Adicionado `:focus-within` para `.product-card__wishlist` |
+| 45 | P3 | [x] Corrigir hierarquia de headings | `index.html` | Trust-bar, footer | `<h4>` alterado para `<h3>` + seletores CSS atualizados |
+| 46 | P3 | [x] Adicionar `role="search"` no input de busca | `index.html` | L114-120 | Envolvido em `<form role="search">` |
+| 47 | P3 | [x] Adicionar `<nav>` nas colunas de links do footer | `index.html` | L721-747 | Colunas envolvidas em `<nav aria-label="...">` |
 | 48 | P1 | [x] Gerenciamento de foco no mobile menu e WhatsApp popup | `scripts.js` | Mobile menu, WhatsApp | Focus trap com `Tab`/`Shift+Tab`, suporte a `Esc` e restauracao de foco no trigger |
 
 ### 3.2 SEO
