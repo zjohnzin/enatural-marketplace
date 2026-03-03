@@ -3,6 +3,16 @@
    Handles: data rendering, animations, carousel, interactions
    ============================================================ */
 
+// ========== UTILS ==========
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // ========== PRODUCT DATA ==========
 const products = [
   {
@@ -1450,7 +1460,7 @@ function initNewsletter() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="40" height="40">
           <circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/>
         </svg>
-        <p>Obrigado! Seu cupom de 10% foi enviado para <strong>${input.value.trim()}</strong>.</p>
+        <p>Obrigado! Seu cupom de 10% foi enviado para <strong>${escapeHTML(input.value.trim())}</strong>.</p>
       </div>`;
   });
 }
@@ -2204,7 +2214,7 @@ function initCartPage() {
       const msg = `Olá! Gostaria de finalizar meu pedido:\n\n${lines}\n\nSubtotal: ${fmt(subtotal)}${pixEnabled ? `\nDesconto PIX: -${fmt(pixDiscount)}` : ''}\nFrete: ${shippingLabel}\n*Total: ${fmt(total)}*`;
 
       if (modalWhatsapp) {
-        modalWhatsapp.href = `https://wa.me/5511999999999?text=${encodeURIComponent(msg)}`;
+        modalWhatsapp.href = `https://wa.me/5561982306759?text=${encodeURIComponent(msg)}`;
       }
       openModal();
     });
@@ -2713,6 +2723,26 @@ function initProductPage() {
   }
 }
 
+// ========== COOKIE BANNER ==========
+function initCookieBanner() {
+  const banner = document.getElementById('cookieBanner');
+  if (!banner) return;
+
+  if (!localStorage.getItem('cookieConsent')) {
+    banner.removeAttribute('hidden');
+  }
+
+  document.getElementById('cookieAccept')?.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    banner.setAttribute('hidden', '');
+  });
+
+  document.getElementById('cookieReject')?.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'rejected');
+    banner.setAttribute('hidden', '');
+  });
+}
+
 // ========== INITIALIZE ==========
 document.addEventListener('DOMContentLoaded', () => {
   initSkeletonLoading();
@@ -2740,5 +2770,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initKitButtons();
   initNavbarActions();
   initProductPage();
+  initCookieBanner();
 });
 
