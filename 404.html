@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagina nao encontrada | GE Naturais</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1B4332">
+  <!-- Security -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-900: #1B4332;
+      --green-700: #2D6A4F;
+      --green-500: #52B788;
+      --green-100: #D8F3DC;
+      --cream: #FEFDF5;
+      --font-display: 'DM Serif Display', serif;
+      --font-body: 'Outfit', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--green-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .error-page__code {
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 15vw, 12rem);
+      color: var(--green-100);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .error-page__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--green-700);
+      margin-bottom: 1rem;
+    }
+
+    .error-page__text {
+      font-size: 1.1rem;
+      color: var(--green-900);
+      opacity: 0.7;
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .error-page__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 2rem;
+      background: var(--green-700);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .error-page__link:hover {
+      background: var(--green-900);
+      transform: translateY(-2px);
+    }
+
+    .error-page__link svg {
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="error-page__code">404</p>
+    <h1 class="error-page__title">Pagina nao encontrada</h1>
+    <p class="error-page__text">
+      A pagina que voce esta procurando pode ter sido removida, renomeada ou esta temporariamente indisponivel.
+    </p>
+    <a href="index.html" class="error-page__link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Voltar para a loja
+    </a>
+  </main>
+</body>
+</html>
