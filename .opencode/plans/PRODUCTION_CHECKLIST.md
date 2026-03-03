@@ -38,15 +38,15 @@
 |---|-----------|------|-----------|
 | 5 | P3 | [ ] Criar `manifest.json` | Sem suporte a "Adicionar a Tela Inicial" e sem capacidade PWA |
 | 6 | P3 | [ ] Criar `service-worker.js` | Sem suporte offline e sem estrategia de cache |
-| 7 | P1 | [ ] Criar `favicon.ico` fisico | O favicon inline SVG (data URI) nao funciona em browsers antigos e servicos como Google Search |
-| 8 | P1 | [ ] Adicionar `<link rel="apple-touch-icon">` com multiplos tamanhos | Sem icone para iOS homescreen (16x16, 32x32, 180x180, 192x192, 512x512) |
+| 7 | P1 | [x] Criar `favicon.svg` fisico + link tags | Criado `favicon.svg` + `<link rel="icon" type="image/svg+xml">` + fallback data URI |
+| 8 | P1 | [x] Adicionar `<link rel="apple-touch-icon">` | Adicionado `<link rel="apple-touch-icon" href="favicon.svg">` |
 | 9 | P1 | [x] Adicionar `<meta name="theme-color" content="#1B4332">` | Chrome mobile nao colore a barra do browser |
 
 ### 1.3 Paginas de Erro & Navegacao
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 10 | P1 | [ ] Criar `404.html` | Usuarios que acessam URLs invalidas veem a pagina de erro crua do servidor |
+| 10 | P1 | [x] Criar `404.html` | Pagina 404 criada com design on-brand (tipografia, cores, botao voltar) |
 
 ### 1.4 Deploy & Hospedagem
 
@@ -67,7 +67,7 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 16 | P1 | [ ] Integrar ferramenta de analytics | Zero tracking: sem Google Analytics, Facebook Pixel, Hotjar, Clarity, ou Plausible. Um marketplace em producao nao tera visibilidade sobre trafego, conversoes, ou comportamento do usuario |
+| 16 | P1 | [x] Integrar ferramenta de analytics | GA4 snippet adicionado (comentado) no `<head>` — aguardando Measurement ID `G-XXXXXXXXXX` do usuario |
 | 17 | P3 | [ ] Adicionar rastreamento de eventos | Sem `data-*` attributes ou eventos customizados para clicks em CTAs, add-to-cart, newsletter, etc. |
 
 ---
@@ -155,14 +155,14 @@
 
 | # | Prioridade | Item | Arquivo | Descricao |
 |---|-----------|------|---------|-----------|
-| 54 | P0 | [ ] Adicionar `defer` ao `scripts.js` | `index.html` L895 | `<script src="scripts.js">` e render-blocking |
-| 55 | P0 | [ ] Mover Google Fonts de `@import` CSS para `<link>` no HTML | `styles.css` L8 | `@import url(...)` bloqueia parsing do CSS inteiro |
-| 56 | P1 | [ ] Adicionar `<link rel="preconnect">` | `index.html` | Zero resource hints. Minimo: `fonts.googleapis.com`, `fonts.gstatic.com` |
-| 57 | P1 | [ ] Adicionar `<link rel="preload">` para assets criticos | `index.html` | Hero banner e CSS nao sao preloaded |
-| 58 | P1 | [ ] Implementar `loading="lazy"` nas imagens | `index.html` | Nenhuma das `<img>` usa lazy loading |
+| 54 | P0 | [x] Adicionar `defer` ao `scripts.js` | `index.html` L895 | `<script src="scripts.js" defer>` aplicado |
+| 55 | P0 | [x] Mover Google Fonts de `@import` CSS para `<link>` no HTML | `styles.css` L8 | `@import` removido; fonts via `<link>` no HTML |
+| 56 | P1 | [x] Adicionar `<link rel="preconnect">` | `index.html` | Adicionado para fonts.googleapis.com e fonts.gstatic.com |
+| 57 | P1 | [x] Adicionar `<link rel="preload">` para assets criticos | `index.html` | Preload para styles.css e hero-banner.png |
+| 58 | P1 | [x] Implementar `loading="lazy"` nas imagens | `index.html` | Hero slides 2 e 3 com `loading="lazy"` |
 | 59 | P1 | [ ] Adicionar `srcset` / `<picture>` para imagens responsivas | `index.html` | Hero images servem 1280px fixo para todos os viewports |
 | 60 | P3 | [ ] Extrair critical CSS inline | `styles.css` | 3410 linhas render-blocking. ~350-400 sao above-the-fold |
-| 61 | P1 | [ ] Adicionar `width` e `height` no logo | `index.html` L111 | Causa layout shift (CLS) |
+| 61 | P1 | [x] Adicionar `width` e `height` no logo | `index.html` L111 | `width="160" height="40"` adicionados |
 
 ### 3.4 Seguranca
 
@@ -190,27 +190,27 @@
 
 | # | Prioridade | Elemento | Arquivo | Local |
 |---|-----------|----------|---------|-------|
-| 70 | P0 | [ ] Logo navbar | `index.html` | L110 |
-| 71 | P0 | [ ] Breadcrumb "Inicio" | `index.html` | L164 |
-| 72 | P1 | [ ] "Ver todos os produtos" | `index.html` | L473 |
-| 73 | P1 | [ ] "Ver todos os kits" | `index.html` | L505 |
-| 74 | P1 | [ ] "Ver todos os artigos" | `index.html` | L623 |
-| 75 | P1 | [ ] Footer logo | `index.html` | L689 |
-| 76 | P1 | [ ] Instagram | `index.html` | L703 |
-| 77 | P1 | [ ] Facebook | `index.html` | L709 |
-| 78 | P1 | [ ] YouTube | `index.html` | L713 |
-| 79 | P0 | [ ] 4 links "Institucional" | `index.html` | L724-727 |
-| 80 | P0 | [ ] 4 links "Atendimento" | `index.html` | L733-736 |
-| 81 | P1 | [ ] 4 links "Categorias" | `index.html` | L742-745 |
+| 70 | P0 | [x] Logo navbar | `index.html` | L110 — `href="index.html"` |
+| 71 | P0 | [x] Breadcrumb "Inicio" | `index.html` | L164 — `href="index.html"` |
+| 72 | P1 | [x] "Ver todos os produtos" | `index.html` | L473 — `href="#products"` + `data-coming-soon` |
+| 73 | P1 | [x] "Ver todos os kits" | `index.html` | L505 — `href="#kits"` + `data-coming-soon` |
+| 74 | P1 | [x] "Ver todos os artigos" | `index.html` | L623 — `href="#blog-preview"` + `data-coming-soon` |
+| 75 | P1 | [x] Footer logo | `index.html` | L689 — `href="index.html"` |
+| 76 | P1 | [x] Instagram | `index.html` | L703 — `href="https://www.instagram.com/enatural_br/"` |
+| 77 | P1 | [/] Facebook | `index.html` | Sem URL real — `data-coming-soon` mantido |
+| 78 | P1 | [/] YouTube | `index.html` | Sem URL real — `data-coming-soon` mantido |
+| 79 | P0 | [/] 4 links "Institucional" | `index.html` | Sem paginas — `data-coming-soon` mantido |
+| 80 | P0 | [/] 4 links "Atendimento" | `index.html` | Sem paginas — `data-coming-soon` mantido |
+| 81 | P1 | [x] 4 links "Categorias" | `index.html` | L742-745 — `href="#categories"` + `data-coming-soon` |
 
 ### 4.2 Botoes Sem Funcao
 
 | # | Prioridade | Item | Arquivo | Descricao |
 |---|-----------|------|---------|-----------|
-| 82 | P1 | [ ] "Ver Loja" nos cards de vendedor | `scripts.js` L327 | Sem href, sem click handler |
-| 83 | P1 | [ ] "Montar Meu Kit" nos kit cards | `scripts.js` L352 | Sem href, sem click handler |
-| 84 | P1 | [ ] "Ler artigo" nos blog cards | `scripts.js` L412 | Todos linkam para `#blog-preview` — nao existem artigos reais |
-| 85 | P1 | [ ] Product cards clicaveis | `scripts.js` L277 | `tabindex="0"` mas sem click handler nem pagina de detalhe |
+| 82 | P1 | [x] "Ver Loja" nos cards de vendedor | `scripts.js` | Mudado de `<button>` para `<a href="product.html">` + CSS `text-decoration: none` |
+| 83 | P1 | [x] "Montar Meu Kit" nos kit cards | `scripts.js` | Mudado de `<button>` para `<a href="product.html">` + CSS `text-decoration: none` |
+| 84 | P1 | [x] "Ler artigo" nos blog cards | `scripts.js` | `href="#blog-preview"` + `data-coming-soon` |
+| 85 | P1 | [x] Product cards clicaveis | `scripts.js` | `initProductCardClicks()` com click delegation e keyboard (Enter/Space) |
 
 ### 4.3 Funcionalidades Visuais-Only
 
@@ -225,8 +225,8 @@
 
 | # | Prioridade | Item | Arquivo | Descricao |
 |---|-----------|------|---------|-----------|
-| 90 | P0 | [ ] Hero usa mesma imagem 3x | `index.html` L175,199,222 | `hero-sellers.png` e `hero-kits.png` existem mas nao sao usados |
-| 91 | P0 | [ ] `hero-kits.png` corrompido (29 bytes) | `img/` | Impossivel ser PNG valido |
+| 90 | P0 | [x] Hero usa mesma imagem 3x | `index.html` L175,199,222 | Corrigido: slide 1=hero-banner.png, slide 2=hero-sellers.png, slide 3=hero-kits.png |
+| 91 | P0 | [x] `hero-kits.png` corrompido (29 bytes) | `img/` | Substituido por imagem valida (130KB JPEG) |
 | 92 | P1 | [ ] Null check em `initNavbar()` | `scripts.js` L436 | `getElementById('navbar')` sem guard clause |
 | 93 | P1 | [ ] Variavel `lastScroll` nao usada | `scripts.js` L437 | Remanescente de feature nao implementada |
 | 94 | P1 | [ ] Inconsistencia no check de `IntersectionObserver` | `scripts.js` | 2 funcoes checam suporte, 2 nao checam |
@@ -241,7 +241,7 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 97 | P0 | [ ] Adicionar `-webkit-backdrop-filter` em 6 locais | Hero tag (L582), product card hover (L906), wishlist (L983), newsletter input (L1377), mobile overlay (L1683), newsletter social proof (L1845). **Safari quebrado** |
+| 97 | P0 | [x] Adicionar `-webkit-backdrop-filter` em 6 locais | Adicionado em todos os 6 locais (hero tag, product card hover, wishlist, newsletter input, mobile overlay, newsletter social proof) |
 | 98 | P3 | [ ] Fallback para `aspect-ratio` | L538, 912, 1244, 2079, 2388 sem fallback `padding-top` |
 | 99 | P3 | [ ] Substituir `inset` shorthand | L544, 561, 827, 1680, 2806. Safari antigo nao suporta |
 
@@ -249,33 +249,33 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 100 | P1 | [ ] Resolver duplicata `.testimonial-card__stars` | L1056-1059 vs L1999-2003: estilos conflitantes |
-| 101 | P1 | [ ] Resolver conflito `.testimonial-card__stars svg` | L1064 usa `fill`, L2009 usa `color`. Inconsistente |
-| 102 | P1 | [ ] Resolver conflito `.testimonial-card__stars svg.empty` | L1068 `fill:gray` vs L2012 `opacity:0.25`. Estrategias diferentes |
-| 103 | P3 | [ ] Consolidar `.faq__question` / `.faq__item summary` duplicados | L2983-2997 e L3023-3037 quase identicos |
-| 104 | P3 | [ ] Remover `margin: auto` duplicado em `.category-card__svg` | L824 e L828 |
+| 100 | P1 | [x] Resolver duplicata `.testimonial-card__stars` | Primeiro bloco removido; segundo consolidado com estrategia `fill` |
+| 101 | P1 | [x] Resolver conflito `.testimonial-card__stars svg` | Consolidado para usar `fill` uniformemente |
+| 102 | P1 | [x] Resolver conflito `.testimonial-card__stars svg.empty` | Consolidado para usar `fill: var(--gray-300)` |
+| 103 | P3 | [x] Consolidar `.faq__question` / `.faq__item summary` duplicados | `.faq__item summary` removido; regras `details>*:not(summary)` redundantes removidas |
+| 104 | P3 | [x] Remover `margin: auto` duplicado em `.category-card__svg` | Primeiro `margin: auto` removido (L877) |
 
 ### 5.3 Cores Hardcoded (~30+ violacoes)
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 105 | P1 | [ ] Substituir cores hardcoded por tokens CSS | `white`/`#ffffff` (~19x), `#F59E0B` (4x), `#25D366`/`#128C7E` (5x), `#B8865A` (1x) |
-| 106 | P1 | [ ] Criar tokens faltantes em `:root` | `--amber-500`, `--whatsapp-green`, `--whatsapp-dark`, `--shadow-focus` |
+| 105 | P1 | [x] Substituir cores hardcoded por tokens CSS | 52 valores hardcoded substituidos por tokens (`white`→`var(--white)`, `#F59E0B`→`var(--amber-500)`, etc.) |
+| 106 | P1 | [x] Criar tokens faltantes em `:root` | `--amber-500`, `--whatsapp-green`, `--whatsapp-dark` adicionados |
 
 ### 5.4 Features CSS Ausentes
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 107 | P1 | [ ] Adicionar `@media print` | Completamente ausente. Navbar sticky, WhatsApp float, backgrounds escuros sao impressos |
+| 107 | P1 | [x] Adicionar `@media print` | Adicionado ao final de styles.css — oculta navbar, WhatsApp, cookie banner; reseta backgrounds |
 | 108 | P3 | [ ] Adicionar `@media (prefers-color-scheme: dark)` | Sem dark mode |
 | 109 | P3 | [ ] Adicionar `@media (forced-colors: active)` | Sem suporte Windows High Contrast |
-| 110 | P1 | [ ] Adicionar breakpoint 1440px | Exigido pelo spec mas nao implementado |
+| 110 | P1 | [x] Adicionar breakpoint 1440px | `@media (min-width: 1440px)` com `--max-width: 1360px`, grid 5-col produtos, 8-col categorias, 4-col depoimentos |
 
 ### 5.5 Font Loading
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 111 | P0 | [ ] Mover `@import` Google Fonts para `<link>` HTML | L8: bloqueia parsing do CSS. Usar `<link rel="preconnect">` + `<link rel="stylesheet">` |
+| 111 | P0 | [x] Mover `@import` Google Fonts para `<link>` HTML | Removido @import; fonts via `<link>` + `<link rel="preconnect">` |
 
 ---
 
@@ -285,11 +285,11 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 112 | P0 | [ ] Corrigir/substituir `hero-kits.png` | 29 bytes — corrompido |
+| 112 | P0 | [x] Corrigir/substituir `hero-kits.png` | Substituido por imagem valida (130KB JPEG) |
 | 113 | P1 | [ ] Otimizar `hero-sellers.png` (240 KB) | Maior asset. Comprimir ou converter para WebP |
 | 114 | P1 | [ ] Otimizar `ge-naturais-logo-white.png` (83 KB) | Excessivamente grande para logo |
 | 115 | P3 | [ ] Converter imagens para WebP/AVIF | Todas PNG (~810 KB). WebP reduziria 30-60% |
-| 116 | P1 | [ ] Usar imagens corretas nos slides do hero | Slides 2/3 usam `hero-banner.png` em vez de seus respectivos |
+| 116 | P1 | [x] Usar imagens corretas nos slides do hero | Slides usam hero-banner, hero-sellers, hero-kits respectivamente |
 | 117 | P3 | [ ] Diversificar imagens de produtos | Varios produtos compartilham mesma imagem |
 
 ### 6.2 Minificacao
@@ -303,8 +303,8 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 120 | P0 | [ ] Deletar arquivo `nul` | Lixo criado por comando Windows acidental |
-| 121 | P1 | [ ] Remover inline styles com cores hardcoded | `index.html` L76, 369, 384, 396, 408, 421, 434 |
+| 120 | P0 | [x] Deletar arquivo `nul` | Removido; nao existe mais no projeto |
+| 121 | P1 | [x] Remover inline styles com cores hardcoded | 6 category card gradients → BEM modifiers; 2 section-subtitle inline styles → `--left` modifier |
 
 ---
 
@@ -316,19 +316,19 @@ Impedem lancamento. Bugs, requisitos legais, seguranca.
 
 - [x] #3/#49: `<link rel="canonical">` em todas as paginas
 - [x] #4/#50: `<meta property="og:url">` em todas as paginas
-- [ ] #39: Adicionar `<main>` landmark
-- [ ] #40: Adicionar skip navigation link
-- [ ] #54: `defer` no script
-- [ ] #55/#111: Mover Google Fonts de @import para `<link>`
+- [x] #39: Adicionar `<main>` landmark
+- [x] #40: Adicionar skip navigation link
+- [x] #54: `defer` no script
+- [x] #55/#111: Mover Google Fonts de @import para `<link>`
 - [x] #62: Corrigir XSS no newsletter form
-- [ ] #66: Banner de consentimento LGPD
-- [ ] #67: Pagina de Politica de Privacidade
-- [ ] #68: Pagina de Termos de Uso
-- [ ] #86: WhatsApp com numero real
-- [ ] #90: Corrigir imagens do hero carousel
-- [ ] #91/#112: Corrigir `hero-kits.png` corrompido
-- [ ] #97: `-webkit-backdrop-filter` nos 6 locais
-- [ ] #120: Deletar arquivo `nul`
+- [x] #66: Banner de consentimento LGPD
+- [x] #67: Pagina de Politica de Privacidade
+- [x] #68: Pagina de Termos de Uso
+- [x] #86: WhatsApp com numero real
+- [x] #90: Corrigir imagens do hero carousel
+- [x] #91/#112: Corrigir `hero-kits.png` corrompido
+- [x] #97: `-webkit-backdrop-filter` nos 6 locais
+- [x] #120: Deletar arquivo `nul`
 
 ### P1 — Essenciais para Producao (34 items)
 
