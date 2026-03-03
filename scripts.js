@@ -2214,7 +2214,7 @@ function initCartPage() {
       const msg = `Olá! Gostaria de finalizar meu pedido:\n\n${lines}\n\nSubtotal: ${fmt(subtotal)}${pixEnabled ? `\nDesconto PIX: -${fmt(pixDiscount)}` : ''}\nFrete: ${shippingLabel}\n*Total: ${fmt(total)}*`;
 
       if (modalWhatsapp) {
-        modalWhatsapp.href = `https://wa.me/5511999999999?text=${encodeURIComponent(msg)}`;
+        modalWhatsapp.href = `https://wa.me/5561982306759?text=${encodeURIComponent(msg)}`;
       }
       openModal();
     });
