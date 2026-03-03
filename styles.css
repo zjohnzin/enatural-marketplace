@@ -5086,3 +5086,61 @@ details[open] > .faq__answer {
 }
 
 .product-sticky-cta__buy:hover { background: var(--green-100); }
+/* ========== COOKIE BANNER ========== */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--green-900, #1B4332);
+  color: #fff;
+  z-index: 9999;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.2);
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner__content {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.cookie-banner__text {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.cookie-banner__link {
+  color: #86efac;
+  text-decoration: underline;
+}
+.cookie-banner__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+.cookie-banner__btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.cookie-banner__btn:hover { opacity: 0.85; }
+.cookie-banner__btn--accept {
+  background: var(--green-400, #4ade80);
+  color: var(--green-900, #1B4332);
+}
+.cookie-banner__btn--reject {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+@media (max-width: 640px) {
+  .cookie-banner__content { flex-direction: column; align-items: flex-start; }
+}

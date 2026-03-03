@@ -2723,6 +2723,26 @@ function initProductPage() {
   }
 }
 
+// ========== COOKIE BANNER ==========
+function initCookieBanner() {
+  const banner = document.getElementById('cookieBanner');
+  if (!banner) return;
+
+  if (!localStorage.getItem('cookieConsent')) {
+    banner.removeAttribute('hidden');
+  }
+
+  document.getElementById('cookieAccept')?.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'accepted');
+    banner.setAttribute('hidden', '');
+  });
+
+  document.getElementById('cookieReject')?.addEventListener('click', () => {
+    localStorage.setItem('cookieConsent', 'rejected');
+    banner.setAttribute('hidden', '');
+  });
+}
+
 // ========== INITIALIZE ==========
 document.addEventListener('DOMContentLoaded', () => {
   initSkeletonLoading();
@@ -2750,5 +2770,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initKitButtons();
   initNavbarActions();
   initProductPage();
+  initCookieBanner();
 });
 
