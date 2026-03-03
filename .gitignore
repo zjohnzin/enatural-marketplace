@@ -26,3 +26,8 @@ node_modules/
 # IDE
 .vscode/
 .idea/
+
+# Dev artifacts
+docs/browser-validation.spec.js
+.opencode/browser-validation.spec.js
+.opencode/package-lock.json
