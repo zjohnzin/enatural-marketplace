@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-02-PLAN.md
-last_updated: "2026-03-15T22:43:22Z"
-last_activity: 2026-03-15 -- Completed 02-02-PLAN.md (Catalog + Product Detail Pages)
+stopped_at: Completed 02-03-PLAN.md
+last_updated: "2026-03-15T22:55:39Z"
+last_activity: 2026-03-15 -- Completed 02-03-PLAN.md (Cart System UI)
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 8
-  completed_plans: 6
-  percent: 75
+  total_plans: 9
+  completed_plans: 7
+  percent: 78
 ---
 
 # Project State
@@ -26,16 +26,16 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 2 of 4 (Core Store + Purchase Funnel)
-Plan: 3 of 5 in current phase (02-02 complete, next: 02-03)
+Plan: 4 of 5 in current phase (02-03 complete, next: 02-04)
 Status: Executing
-Last activity: 2026-03-15 -- Completed 02-02-PLAN.md (Catalog + Product Detail Pages)
+Last activity: 2026-03-15 -- Completed 02-03-PLAN.md (Cart System UI)
 
-Progress: [███████░░░] 75% (6/8 plans total)
+Progress: [████████░░] 78% (7/9 plans total)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
+- Total plans completed: 7
 - Average duration: 8min
 - Total execution time: 0.8 hours
 
@@ -49,10 +49,11 @@ Progress: [███████░░░] 75% (6/8 plans total)
 | Phase 02 P00 | 3min | 2 tasks | 6 files |
 | Phase 02 P01 | 10min | 2 tasks | 10 files |
 | Phase 02 P02 | 11min | 2 tasks | 16 files |
+| Phase 02 P03 | 7min | 2 tasks | 12 files |
 
 **Recent Trend:**
-- Last 5 plans: 12min, 9min, 3min, 10min, 11min
-- Trend: normal (large page-building plan with many components)
+- Last 5 plans: 9min, 3min, 10min, 11min, 7min
+- Trend: normal (cart UI components + BFF routes)
 
 *Updated after each plan completion*
 
@@ -90,6 +91,11 @@ Recent decisions affecting current work:
 - [02-02]: ProductGrid bare prop for catalog page reuse (no section wrapper)
 - [02-02]: Gallery duplicates single image to simulate multiple angles
 - [02-02]: Related products fill from same category first, then other products
+- [02-03]: CartBadge converted from Link to button to open drawer instead of navigating to /carrinho
+- [02-03]: Toast + drawer auto-open triggered by itemCount changes in Header (skip initial hydration)
+- [02-03]: Coupon validation returns type + amount, client calculates absolute BRL value
+- [02-03]: Cart page layout.tsx for metadata since page.tsx is client component
+- [02-03]: Recommended products shuffled randomly excluding items already in cart
 
 ### Pending Todos
 
@@ -103,6 +109,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T22:43:22Z
-Stopped at: Completed 02-02-PLAN.md
-Resume file: .planning/phases/02-core-store-purchase-funnel/02-03-PLAN.md
+Last session: 2026-03-15T22:55:39Z
+Stopped at: Completed 02-03-PLAN.md
+Resume file: .planning/phases/02-core-store-purchase-funnel/02-04-PLAN.md

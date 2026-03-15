@@ -45,7 +45,7 @@ Plans:
   3. User can proceed to Yampi Checkout with pre-populated cart (including coupon if applied) and sees PIX, cartao, boleto as payment options on the Yampi side
   4. On mobile (375px-768px), sticky CTA appears after scrolling past original CTA, free shipping bar shows at top, WhatsApp button is accessible without overlapping other elements, and all touch targets are minimum 44x44px
   5. LCP is under 2.5s on a 4G connection with skeleton loading visible during data fetch
-**Plans:** 5 plans
+**Plans:** 4/5 plans executed
 
 Plans:
 - [x] 02-00-PLAN.md -- Wave 0: Test infrastructure (Playwright e2e stubs + cart reducer unit test stubs)
@@ -91,6 +91,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Yampi SDK | 3/3 | Complete | 2026-03-15 |
-| 2. Core Store + Purchase Funnel | 3/5 | In Progress | - |
+| 2. Core Store + Purchase Funnel | 4/5 | In Progress|  |
 | 3. Tracking Infrastructure | 0/1 | Not started | - |
 | 4. CRO Landing Pages | 0/1 | Not started | - |

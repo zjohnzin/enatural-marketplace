@@ -39,7 +39,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Mobile UX (80%+ do trafego)
 
 - [x] **MOB-01**: Sticky CTA button ("COMPRAR AGORA") fixed at bottom of screen, appears after scrolling past original CTA
-- [ ] **MOB-02**: Free shipping progress bar fixed at top while navigating
+- [x] **MOB-02**: Free shipping progress bar fixed at top while navigating
 - [ ] **MOB-03**: WhatsApp floating button fixed at bottom-right corner
 - [x] **MOB-04**: Mini cart badge fixed in header
 - [x] **MOB-05**: All touch targets minimum 44x44px with generous spacing
@@ -173,7 +173,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CART-07 | Phase 2 | Complete |
 | CART-08 | Phase 2 | Complete |
 | MOB-01 | Phase 2 | Complete |
-| MOB-02 | Phase 2 | Pending |
+| MOB-02 | Phase 2 | Complete |
 | MOB-03 | Phase 2 | Pending |
 | MOB-04 | Phase 2 | Complete |
 | MOB-05 | Phase 2 | Complete |
