@@ -8,6 +8,10 @@ import type { YampiProduct } from '@/lib/yampi'
 interface ProductGridProps {
   products: YampiProduct[]
   loading?: boolean
+  /** When true, renders grid only (no section wrapper, header, or CTA) */
+  bare?: boolean
+  /** Number of skeleton cards to show (default: 8) */
+  skeletonCount?: number
 }
 
 function ProductCardSkeleton() {
@@ -71,7 +75,28 @@ function StaggeredCard({ children, index }: { children: React.ReactNode; index: 
   return <div ref={ref}>{children}</div>
 }
 
-export function ProductGrid({ products, loading = false }: ProductGridProps) {
+export function ProductGrid({
+  products,
+  loading = false,
+  bare = false,
+  skeletonCount = 8,
+}: ProductGridProps) {
+  const grid = (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
+      {loading
+        ? Array.from({ length: skeletonCount }, (_, i) => (
+            <ProductCardSkeleton key={i} />
+          ))
+        : products.map((product, index) => (
+            <StaggeredCard key={product.id} index={index}>
+              <ProductCard product={product} index={index} />
+            </StaggeredCard>
+          ))}
+    </div>
+  )
+
+  if (bare) return grid
+
   return (
     <section id="produtos" className="py-16 lg:py-24">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
@@ -83,7 +108,7 @@ export function ProductGrid({ products, loading = false }: ProductGridProps) {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-4 tracking-tight">
             Os mais desejados da semana
           </h2>
-          <p className="text-sm sm:text-base text-green-800/60 max-w-xl mx-auto leading-relaxed mb-5">
+          <p className="text-base sm:text-lg text-green-800/60 max-w-xl mx-auto leading-relaxed mb-5">
             Suplementos naturais escolhidos a dedo, com avaliacao real e resultados comprovados por milhares de clientes.
           </p>
           <div className="section-divider">
@@ -98,24 +123,13 @@ export function ProductGrid({ products, loading = false }: ProductGridProps) {
           </div>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
-          {loading
-            ? Array.from({ length: 8 }, (_, i) => (
-                <ProductCardSkeleton key={i} />
-              ))
-            : products.map((product, index) => (
-                <StaggeredCard key={product.id} index={index}>
-                  <ProductCard product={product} index={index} />
-                </StaggeredCard>
-              ))}
-        </div>
+        {grid}
 
         {/* CTA below grid */}
         <div className="text-center mt-10">
           <a
-            href="#purchase-path"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-[--radius-md] bg-green-700 text-white font-medium text-sm hover:bg-green-800 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 min-h-[48px]"
+            href="/produtos"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-[--radius-md] border-2 border-green-700 text-green-700 font-medium text-base hover:bg-green-700 hover:text-white hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 min-h-[48px]"
           >
             Ver Todos os Produtos
             <svg

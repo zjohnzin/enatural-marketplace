@@ -1,12 +1,24 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { formatBRL } from '@/lib/utils'
 import type { YampiProduct } from '@/lib/yampi'
+import type { ProductBadge } from '@/lib/yampi/types'
 
 interface ProductCardProps {
   product: YampiProduct
   className?: string
   index?: number
+}
+
+const badgeConfig: Record<
+  NonNullable<ProductBadge>,
+  { label: string; variant: 'croBestseller' | 'croChoice' | 'croNew' | 'croOffer' }
+> = {
+  'mais-vendido': { label: 'Mais Vendido', variant: 'croBestseller' },
+  'escolha-1': { label: 'Escolha #1', variant: 'croChoice' },
+  novo: { label: 'Novo', variant: 'croNew' },
+  oferta: { label: 'Oferta', variant: 'croOffer' },
 }
 
 function StarRating({ rating }: { rating: number }) {
@@ -19,7 +31,7 @@ function StarRating({ rating }: { rating: number }) {
         {Array.from({ length: 5 }, (_, i) => (
           <svg
             key={i}
-            className={`w-3.5 h-3.5 ${
+            className={`w-4 h-4 ${
               i < fullStars
                 ? 'text-earth-500'
                 : i === fullStars && hasHalf
@@ -53,112 +65,122 @@ export function ProductCard({ product, className }: ProductCardProps) {
       ? Math.round((1 - priceDiscount / priceSale) * 100)
       : 0
 
+  const croBadge = product.badge ? badgeConfig[product.badge] : null
+
   return (
-    <article
-      className={`group bg-white rounded-[--radius-xl] overflow-hidden card-hover-lift cursor-pointer ${className || ''}`}
-      style={{ boxShadow: 'var(--shadow-card)' }}
-    >
-      {/* Image Container */}
-      <div className="relative aspect-square overflow-hidden bg-cream-dark">
-        {firstImage ? (
-          <Image
-            src={firstImage.url}
-            alt={product.name}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-green-50">
-            <svg
-              className="w-16 h-16 text-green-200"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1}
-                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-              />
-            </svg>
-          </div>
-        )}
-
-        {/* Hover overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-green-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
-
-        {/* Discount Badge */}
-        {discountPercent > 0 && (
-          <div className="absolute top-3 left-3">
-            <Badge variant="sale" className="shadow-sm">-{discountPercent}%</Badge>
-          </div>
-        )}
-
-        {/* Category Badge */}
-        {firstCategory && (
-          <div className="absolute top-3 right-3">
-            <Badge variant="category" className="shadow-sm backdrop-blur-sm bg-cream-dark/90">{firstCategory.name}</Badge>
-          </div>
-        )}
-
-        {/* Quick add button (appears on hover) */}
-        <div className="absolute bottom-3 left-3 right-3 opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
-          <button
-            type="button"
-            className="w-full py-2.5 rounded-[--radius-md] bg-green-700/95 backdrop-blur-sm text-white text-sm font-medium hover:bg-green-800 transition-colors duration-200 shadow-lg"
-          >
-            Adicionar ao Carrinho
-          </button>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-4 lg:p-5 space-y-2.5">
-        {/* Product Name - DM Serif Display for premium feel */}
-        <h3 className="font-display text-base lg:text-lg leading-snug text-green-900 line-clamp-2 min-h-[2.75rem] tracking-tight">
-          {product.name}
-        </h3>
-
-        {/* Star Rating */}
-        <StarRating rating={product.rating} />
-
-        {/* Pricing */}
-        <div className="space-y-1 pt-1">
-          {discountPercent > 0 && (
-            <p className="text-xs text-green-700/40 line-through font-body">
-              De {formatBRL(priceSale)}
-            </p>
+    <Link href={`/produto/${product.slug}`} className="block">
+      <article
+        className={`group bg-white rounded-[--radius-xl] overflow-hidden card-hover-lift cursor-pointer ${className || ''}`}
+        style={{ boxShadow: 'var(--shadow-card)' }}
+      >
+        {/* Image Container */}
+        <div className="relative aspect-square overflow-hidden bg-cream-dark">
+          {firstImage ? (
+            <Image
+              src={firstImage.url}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center bg-green-50">
+              <svg
+                className="w-16 h-16 text-green-200"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1}
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
           )}
-          <div className="flex items-baseline gap-2">
-            <p className="text-xl font-bold text-green-700 font-body tracking-tight">
-              {formatBRL(priceDiscount > 0 ? priceDiscount : priceSale)}
-            </p>
-            {discountPercent > 0 && (
-              <span className="text-xs font-medium text-terracotta">
-                {discountPercent}% OFF
-              </span>
-            )}
+
+          {/* Hover overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-green-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+
+          {/* CRO Badge (top-left) */}
+          {croBadge && (
+            <div className="absolute top-3 left-3 z-10">
+              <Badge variant={croBadge.variant}>{croBadge.label}</Badge>
+            </div>
+          )}
+
+          {/* Discount Badge (top-left, shifted down if CRO badge present) */}
+          {discountPercent > 0 && !croBadge && (
+            <div className="absolute top-3 left-3">
+              <Badge variant="sale" className="shadow-sm">-{discountPercent}%</Badge>
+            </div>
+          )}
+
+          {/* Category Badge */}
+          {firstCategory && (
+            <div className="absolute top-3 right-3">
+              <Badge variant="category" className="shadow-sm backdrop-blur-sm bg-cream-dark/90">{firstCategory.name}</Badge>
+            </div>
+          )}
+
+          {/* Quick add button (appears on hover) */}
+          <div className="absolute bottom-3 left-3 right-3 opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
+            <span
+              className="flex items-center justify-center w-full py-2.5 rounded-[--radius-md] bg-green-700/95 backdrop-blur-sm text-white text-sm font-medium hover:bg-green-800 transition-colors duration-200 shadow-lg"
+            >
+              Ver Produto
+            </span>
           </div>
-          {firstSku?.prices?.[0]?.installments &&
-            firstSku.prices[0].installments.length > 1 && (
-              <p className="text-xs text-green-700/60 font-body">
-                ou {firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].quantity}x de{' '}
-                {formatBRL(firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].value)}{' '}
-                sem juros
+        </div>
+
+        {/* Content */}
+        <div className="p-4 lg:p-5 space-y-2.5">
+          {/* Product Name - DM Serif Display for premium feel */}
+          <h3 className="font-display text-lg lg:text-xl font-semibold leading-snug text-green-900 line-clamp-2 min-h-[2.75rem] tracking-tight">
+            {product.name}
+          </h3>
+
+          {/* Star Rating */}
+          <StarRating rating={product.rating} />
+
+          {/* Pricing */}
+          <div className="space-y-1 pt-1">
+            {discountPercent > 0 && (
+              <p className="text-sm text-green-700/40 line-through font-body">
+                De {formatBRL(priceSale)}
               </p>
             )}
-          <p className="text-[11px] text-green-600 font-medium flex items-center gap-1">
-            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <rect x="2" y="5" width="20" height="14" rx="2" />
-              <path d="M2 10h20" />
-            </svg>
-            5% OFF no PIX
-          </p>
+            <div className="flex items-baseline gap-2">
+              <p className="text-2xl font-bold text-green-700 font-body tracking-tight">
+                {formatBRL(priceDiscount > 0 ? priceDiscount : priceSale)}
+              </p>
+              {discountPercent > 0 && (
+                <span className="text-xs font-medium text-terracotta">
+                  {discountPercent}% OFF
+                </span>
+              )}
+            </div>
+            {firstSku?.prices?.[0]?.installments &&
+              firstSku.prices[0].installments.length > 1 && (
+                <p className="text-sm text-green-700/60 font-body">
+                  ou {firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].quantity}x de{' '}
+                  {formatBRL(firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].value)}{' '}
+                  sem juros
+                </p>
+              )}
+            <p className="text-xs text-green-600 font-medium flex items-center gap-1">
+              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <path d="M2 10h20" />
+              </svg>
+              5% OFF no PIX
+            </p>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </Link>
   )
 }

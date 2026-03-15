@@ -13,6 +13,10 @@ const badgeVariants = cva(
         bestseller: 'bg-earth-600 text-white',
         category: 'bg-cream-dark text-earth-700 border border-earth-300',
         outline: 'border border-green-300 text-green-700 bg-transparent',
+        croBestseller: 'bg-terracotta text-white font-semibold shadow-sm',
+        croChoice: 'bg-earth-500 text-white font-semibold shadow-sm',
+        croNew: 'bg-green-600 text-white font-semibold shadow-sm',
+        croOffer: 'bg-red-600 text-white font-semibold shadow-sm',
       },
     },
     defaultVariants: {

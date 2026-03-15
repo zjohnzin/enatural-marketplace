@@ -1,6 +1,61 @@
 'use client'
 
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { ScrollAnimate } from '@/components/ui/scroll-animate'
+
+// ─── Animated Counter Hook ─────────────────────────────────────
+
+function useCountUp(target: number, duration: number = 2000) {
+  const [value, setValue] = useState(0)
+  const ref = useRef<HTMLSpanElement>(null)
+  const hasAnimated = useRef(false)
+
+  const animate = useCallback(() => {
+    if (hasAnimated.current) return
+    hasAnimated.current = true
+
+    const startTime = performance.now()
+    const isDecimal = target % 1 !== 0
+
+    function step(currentTime: number) {
+      const elapsed = currentTime - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      // Ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3)
+      const current = eased * target
+
+      setValue(isDecimal ? Math.round(current * 10) / 10 : Math.round(current))
+
+      if (progress < 1) {
+        requestAnimationFrame(step)
+      }
+    }
+
+    requestAnimationFrame(step)
+  }, [target, duration])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          animate()
+          observer.unobserve(el)
+        }
+      },
+      { threshold: 0.3 }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [animate])
+
+  return { value, ref }
+}
+
+// ─── Trust Items with Counter Targets ──────────────────────────
 
 const trustItems = [
   {
@@ -21,6 +76,7 @@ const trustItems = [
     ),
     title: 'Entrega para Todo Brasil',
     description: 'Frete gratis acima de R$150',
+    counterTarget: null as number | null,
   },
   {
     icon: (
@@ -38,6 +94,7 @@ const trustItems = [
     ),
     title: '5% OFF no PIX',
     description: 'Economia em todas as compras',
+    counterTarget: null,
   },
   {
     icon: (
@@ -54,6 +111,7 @@ const trustItems = [
     ),
     title: '100% Natural',
     description: 'Sem aditivos artificiais',
+    counterTarget: null,
   },
   {
     icon: (
@@ -70,14 +128,44 @@ const trustItems = [
     ),
     title: 'Compra Segura',
     description: 'Selo SSL + Anti-fraude ativo',
+    counterTarget: null,
   },
 ]
+
+// ─── Social Counters (CRO-01) ──────────────────────────────────
+
+function SocialCounter({
+  target,
+  suffix,
+  label,
+}: {
+  target: number
+  suffix: string
+  label: string
+}) {
+  const { value, ref } = useCountUp(target, 2000)
+  const isDecimal = target % 1 !== 0
+
+  return (
+    <div className="flex flex-col items-center text-center">
+      <span ref={ref} className="text-2xl lg:text-3xl font-bold text-green-700 font-body tabular-nums">
+        {isDecimal ? value.toFixed(1) : value.toLocaleString('pt-BR')}
+        {suffix}
+      </span>
+      <span className="text-sm text-green-800/60 mt-1">{label}</span>
+    </div>
+  )
+}
+
+// ─── TrustBar Component ────────────────────────────────────────
 
 export function TrustBar() {
   return (
     <section className="py-10 lg:py-14 bg-cream" aria-label="Diferenciais GE Naturais">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <h2 className="sr-only">Diferenciais GE Naturais</h2>
+
+        {/* Trust Items Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           {trustItems.map((item, index) => (
             <ScrollAnimate
@@ -93,16 +181,25 @@ export function TrustBar() {
                   {item.icon}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-display text-sm lg:text-base text-green-900 leading-tight">
+                  <h3 className="font-display text-base lg:text-lg font-semibold text-green-900 leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-xs lg:text-sm text-green-700/60 mt-0.5">
+                  <p className="text-sm text-green-700/60 mt-0.5">
                     {item.description}
                   </p>
                 </div>
               </div>
             </ScrollAnimate>
           ))}
+        </div>
+
+        {/* Animated Social Counters (CRO-01) */}
+        <div className="mt-8 pt-8 border-t border-green-100">
+          <div className="grid grid-cols-3 gap-6 max-w-lg mx-auto">
+            <SocialCounter target={8000} suffix="+" label="clientes satisfeitos" />
+            <SocialCounter target={4.8} suffix="/5" label="avaliacao media" />
+            <SocialCounter target={30} suffix="" label="dias de garantia" />
+          </div>
         </div>
       </div>
     </section>

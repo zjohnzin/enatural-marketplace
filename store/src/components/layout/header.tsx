@@ -1,20 +1,138 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import { formatBRL } from '@/lib/utils'
+import { useCart } from '@/components/cart/cart-provider'
+import type { YampiProduct } from '@/lib/yampi'
 
 const navLinks = [
+  { href: '/produtos', label: 'Produtos' },
   { href: '/#purchase-path', label: 'Compra Rapida' },
   { href: '/#produtos', label: 'Mais Vendidos' },
-  { href: '/#kits', label: 'Kits' },
   { href: '/#faq', label: 'Ajuda' },
 ]
+
+// ─── Search Dropdown Component ─────────────────────────────────
+
+function SearchDropdown({
+  products,
+  query,
+  onClose,
+}: {
+  products: YampiProduct[]
+  query: string
+  onClose: () => void
+}) {
+  if (!query.trim() || products.length === 0) return null
+
+  return (
+    <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-[--radius-md] shadow-[--shadow-premium] border border-green-100 z-50 overflow-hidden">
+      {products.slice(0, 5).map((product) => {
+        const firstSku = product.skus?.[0]
+        const firstImage = product.images?.[0]
+        const price = firstSku?.price_discount ?? firstSku?.price_sale ?? 0
+
+        return (
+          <Link
+            key={product.id}
+            href={`/produto/${product.slug}`}
+            className="flex items-center gap-3 px-4 py-3 hover:bg-green-50 transition-colors duration-150"
+            onClick={onClose}
+          >
+            {firstImage && (
+              <div className="w-10 h-10 rounded-[--radius-sm] overflow-hidden bg-cream-dark shrink-0">
+                <Image
+                  src={firstImage.url}
+                  alt={product.name}
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-green-900 truncate">
+                {product.name}
+              </p>
+              <p className="text-sm font-bold text-green-700">
+                {formatBRL(price)}
+              </p>
+            </div>
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
+// ─── Cart Badge Component ──────────────────────────────────────
+
+function CartBadge({ className }: { className?: string }) {
+  const { itemCount, isHydrated } = useCart()
+  const [pulse, setPulse] = useState(false)
+  const prevCount = useRef(itemCount)
+
+  useEffect(() => {
+    if (isHydrated && itemCount !== prevCount.current && itemCount > 0) {
+      setPulse(true)
+      const timer = setTimeout(() => setPulse(false), 600)
+      prevCount.current = itemCount
+      return () => clearTimeout(timer)
+    }
+    prevCount.current = itemCount
+  }, [itemCount, isHydrated])
+
+  return (
+    <Link
+      href="/carrinho"
+      aria-label={`Carrinho de compras${isHydrated && itemCount > 0 ? `, ${itemCount} ${itemCount === 1 ? 'item' : 'itens'}` : ''}`}
+      className={cn(
+        'relative flex items-center justify-center w-10 h-10 rounded-full text-green-700 hover:bg-green-50 hover:text-green-600 transition-all duration-200',
+        className
+      )}
+    >
+      <svg
+        className="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        aria-hidden="true"
+      >
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+        <path d="M3 6h18" />
+        <path d="M16 10a4 4 0 01-8 0" />
+      </svg>
+      {isHydrated && itemCount > 0 && (
+        <span
+          className={cn(
+            'absolute -top-0.5 -right-0.5 w-5 h-5 bg-terracotta text-white text-[10px] font-bold rounded-full flex items-center justify-center',
+            pulse && 'animate-[scaleIn_0.3s_ease-out]'
+          )}
+          suppressHydrationWarning
+          aria-live="polite"
+        >
+          {itemCount}
+        </span>
+      )}
+    </Link>
+  )
+}
+
+// ─── Header Component ──────────────────────────────────────────
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchResults, setSearchResults] = useState<YampiProduct[]>([])
+  const [allProducts, setAllProducts] = useState<YampiProduct[]>([])
+  const [showSearch, setShowSearch] = useState(false)
+  const searchRef = useRef<HTMLDivElement>(null)
+  const mobileSearchRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,6 +140,60 @@ export function Header() {
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Fetch products on mount for search
+  useEffect(() => {
+    fetch('/api/yampi/products')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.data) setAllProducts(data.data)
+      })
+      .catch(() => {
+        // Silently fail -- search won't work but header still renders
+      })
+  }, [])
+
+  // Filter products by search query
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults([])
+      return
+    }
+    const q = searchQuery.toLowerCase()
+    const filtered = allProducts.filter((p) =>
+      p.name.toLowerCase().includes(q)
+    )
+    setSearchResults(filtered)
+  }, [searchQuery, allProducts])
+
+  // Close search on click outside
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(e.target as Node) &&
+        mobileSearchRef.current &&
+        !mobileSearchRef.current.contains(e.target as Node)
+      ) {
+        setSearchQuery('')
+        setShowSearch(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  // Close search on Escape
+  useEffect(() => {
+    function handleEscape(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setSearchQuery('')
+        setShowSearch(false)
+      }
+    }
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
   }, [])
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), [])
@@ -54,12 +226,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Search */}
-          <form
-            className="hidden lg:flex items-center flex-1 max-w-md mx-6"
-            role="search"
-            action="#produtos"
-            method="get"
-          >
+          <div ref={searchRef} className="hidden lg:flex items-center flex-1 max-w-md mx-6 relative">
             <div className="relative w-full group">
               <svg
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-green-400 pointer-events-none transition-colors duration-200 group-focus-within:text-green-600"
@@ -74,16 +241,22 @@ export function Header() {
               </svg>
               <input
                 type="search"
-                name="q"
                 autoComplete="off"
                 inputMode="search"
                 spellCheck="false"
                 placeholder="Buscar suplementos, vitaminas, proteinas..."
                 aria-label="Buscar produtos"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full h-10 pl-10 pr-4 rounded-full border border-green-200 bg-white/90 text-sm text-green-900 placeholder:text-green-400 focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500 transition-all duration-300 hover:border-green-300"
               />
             </div>
-          </form>
+            <SearchDropdown
+              products={searchResults}
+              query={searchQuery}
+              onClose={() => setSearchQuery('')}
+            />
+          </div>
 
           {/* Desktop Navigation */}
           <nav
@@ -137,30 +310,7 @@ export function Header() {
                 <circle cx="12" cy="7" r="4" />
               </svg>
             </button>
-            <Link
-              href="/cart"
-              aria-label="Carrinho de compras"
-              className="relative flex items-center justify-center w-10 h-10 rounded-full text-green-700 hover:bg-green-50 hover:text-green-600 transition-all duration-200"
-            >
-              <svg
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                <path d="M3 6h18" />
-                <path d="M16 10a4 4 0 01-8 0" />
-              </svg>
-              <span
-                className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-terracotta text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-[scaleIn_0.3s_ease-out]"
-                aria-live="polite"
-              >
-                0
-              </span>
-            </Link>
+            <CartBadge />
           </div>
 
           {/* Mobile Actions */}
@@ -168,6 +318,7 @@ export function Header() {
             <button
               type="button"
               aria-label="Buscar produtos"
+              onClick={() => setShowSearch(!showSearch)}
               className="flex items-center justify-center w-11 h-11 rounded-full text-green-700 hover:bg-green-50 transition-colors duration-200"
             >
               <svg
@@ -182,30 +333,7 @@ export function Header() {
                 <path d="m21 21-4.35-4.35" />
               </svg>
             </button>
-            <Link
-              href="/cart"
-              aria-label="Carrinho de compras"
-              className="relative flex items-center justify-center w-11 h-11 rounded-full text-green-700 hover:bg-green-50 transition-colors duration-200"
-            >
-              <svg
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                <path d="M3 6h18" />
-                <path d="M16 10a4 4 0 01-8 0" />
-              </svg>
-              <span
-                className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-terracotta text-white text-[10px] font-bold rounded-full flex items-center justify-center"
-                aria-live="polite"
-              >
-                0
-              </span>
-            </Link>
+            <CartBadge className="w-11 h-11" />
             <button
               type="button"
               aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
@@ -238,6 +366,48 @@ export function Header() {
               </div>
             </button>
           </div>
+        </div>
+
+        {/* Mobile Search Bar (slides down below header) */}
+        <div
+          ref={mobileSearchRef}
+          className={cn(
+            'lg:hidden overflow-hidden transition-all duration-300 relative',
+            showSearch ? 'max-h-20 pb-4' : 'max-h-0'
+          )}
+        >
+          <div className="relative">
+            <svg
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-green-400 pointer-events-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              type="search"
+              autoComplete="off"
+              inputMode="search"
+              spellCheck="false"
+              placeholder="Buscar produtos..."
+              aria-label="Buscar produtos"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full h-10 pl-10 pr-4 rounded-full border border-green-200 bg-white/90 text-sm text-green-900 placeholder:text-green-400 focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500"
+            />
+          </div>
+          <SearchDropdown
+            products={searchResults}
+            query={searchQuery}
+            onClose={() => {
+              setSearchQuery('')
+              setShowSearch(false)
+            }}
+          />
         </div>
       </div>
 
