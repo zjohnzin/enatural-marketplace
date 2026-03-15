@@ -45,12 +45,14 @@ Plans:
   3. User can proceed to Yampi Checkout with pre-populated cart (including coupon if applied) and sees PIX, cartao, boleto as payment options on the Yampi side
   4. On mobile (375px-768px), sticky CTA appears after scrolling past original CTA, free shipping bar shows at top, WhatsApp button is accessible without overlapping other elements, and all touch targets are minimum 44x44px
   5. LCP is under 2.5s on a 4G connection with skeleton loading visible during data fetch
-**Plans**: TBD
+**Plans:** 5 plans
 
 Plans:
-- [ ] 02-01: Product catalog (listing, categories, search) and product detail page (gallery, pricing, kits, benefits, reviews, badges)
-- [ ] 02-02: Cart system (add to cart, mini cart, persistence, checkout redirect, coupon, free shipping bar)
-- [ ] 02-03: Mobile UX, trust/compliance, WhatsApp, CRO store elements, UX polish, Yampi dashboard config
+- [ ] 02-00-PLAN.md -- Wave 0: Test infrastructure (Playwright e2e stubs + cart reducer unit test stubs)
+- [ ] 02-01-PLAN.md -- Cart system foundation (types, reducer, utils, CartProvider, extended mock data with reviews/benefits/badges)
+- [ ] 02-02-PLAN.md -- Product catalog page + product detail page (gallery, kit selector, benefits, reviews, trust badges, related products)
+- [ ] 02-03-PLAN.md -- Cart UI (mini cart drawer, full cart page, coupon, free shipping, toast, checkout redirect, BFF routes)
+- [ ] 02-04-PLAN.md -- Mobile UX polish, trust/compliance (cookie banner, legal pages, footer), WhatsApp, Yampi dashboard docs
 
 ### Phase 3: Tracking Infrastructure
 **Goal**: Every user action in the purchase funnel (view, add to cart, checkout, purchase) is tracked by all ad platforms with LGPD-compliant consent, so ad campaigns can be optimized with reliable conversion data
@@ -89,6 +91,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Yampi SDK | 3/3 | Complete | 2026-03-15 |
-| 2. Core Store + Purchase Funnel | 0/3 | Not started | - |
+| 2. Core Store + Purchase Funnel | 0/5 | Planned | - |
 | 3. Tracking Infrastructure | 0/1 | Not started | - |
 | 4. CRO Landing Pages | 0/1 | Not started | - |
