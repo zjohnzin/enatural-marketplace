@@ -152,63 +152,63 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | TBD | Pending |
-| FOUND-02 | TBD | Pending |
-| FOUND-03 | TBD | Pending |
-| FOUND-04 | TBD | Pending |
-| STORE-01 | TBD | Pending |
-| STORE-02 | TBD | Pending |
-| STORE-03 | TBD | Pending |
-| STORE-04 | TBD | Pending |
-| STORE-05 | TBD | Pending |
-| STORE-06 | TBD | Pending |
-| STORE-07 | TBD | Pending |
-| STORE-08 | TBD | Pending |
-| CART-01 | TBD | Pending |
-| CART-02 | TBD | Pending |
-| CART-03 | TBD | Pending |
-| CART-04 | TBD | Pending |
-| CART-05 | TBD | Pending |
-| CART-06 | TBD | Pending |
-| CART-07 | TBD | Pending |
-| CART-08 | TBD | Pending |
-| MOB-01 | TBD | Pending |
-| MOB-02 | TBD | Pending |
-| MOB-03 | TBD | Pending |
-| MOB-04 | TBD | Pending |
-| MOB-05 | TBD | Pending |
-| MOB-06 | TBD | Pending |
-| CRO-01 | TBD | Pending |
-| CRO-02 | TBD | Pending |
-| CRO-03 | TBD | Pending |
-| CRO-04 | TBD | Pending |
-| CRO-05 | TBD | Pending |
-| CRO-06 | TBD | Pending |
-| TRACK-01 | TBD | Pending |
-| TRACK-02 | TBD | Pending |
-| TRACK-03 | TBD | Pending |
-| TRACK-04 | TBD | Pending |
-| TRACK-05 | TBD | Pending |
-| TRACK-06 | TBD | Pending |
-| TRACK-07 | TBD | Pending |
-| TRUST-01 | TBD | Pending |
-| TRUST-02 | TBD | Pending |
-| TRUST-03 | TBD | Pending |
-| TRUST-04 | TBD | Pending |
-| WHATS-01 | TBD | Pending |
-| WHATS-02 | TBD | Pending |
-| YAMPI-01 | TBD | Pending |
-| YAMPI-02 | TBD | Pending |
-| YAMPI-03 | TBD | Pending |
-| YAMPI-04 | TBD | Pending |
-| UX-01 | TBD | Pending |
-| UX-02 | TBD | Pending |
+| FOUND-01 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Pending |
+| FOUND-04 | Phase 1 | Pending |
+| STORE-01 | Phase 2 | Pending |
+| STORE-02 | Phase 2 | Pending |
+| STORE-03 | Phase 2 | Pending |
+| STORE-04 | Phase 2 | Pending |
+| STORE-05 | Phase 2 | Pending |
+| STORE-06 | Phase 2 | Pending |
+| STORE-07 | Phase 2 | Pending |
+| STORE-08 | Phase 2 | Pending |
+| CART-01 | Phase 2 | Pending |
+| CART-02 | Phase 2 | Pending |
+| CART-03 | Phase 2 | Pending |
+| CART-04 | Phase 2 | Pending |
+| CART-05 | Phase 2 | Pending |
+| CART-06 | Phase 2 | Pending |
+| CART-07 | Phase 2 | Pending |
+| CART-08 | Phase 2 | Pending |
+| MOB-01 | Phase 2 | Pending |
+| MOB-02 | Phase 2 | Pending |
+| MOB-03 | Phase 2 | Pending |
+| MOB-04 | Phase 2 | Pending |
+| MOB-05 | Phase 2 | Pending |
+| MOB-06 | Phase 2 | Pending |
+| CRO-01 | Phase 2 | Pending |
+| CRO-02 | Phase 2 | Pending |
+| CRO-03 | Phase 4 | Pending |
+| CRO-04 | Phase 4 | Pending |
+| CRO-05 | Phase 4 | Pending |
+| CRO-06 | Phase 4 | Pending |
+| TRACK-01 | Phase 3 | Pending |
+| TRACK-02 | Phase 3 | Pending |
+| TRACK-03 | Phase 3 | Pending |
+| TRACK-04 | Phase 3 | Pending |
+| TRACK-05 | Phase 3 | Pending |
+| TRACK-06 | Phase 3 | Pending |
+| TRACK-07 | Phase 3 | Pending |
+| TRUST-01 | Phase 2 | Pending |
+| TRUST-02 | Phase 2 | Pending |
+| TRUST-03 | Phase 2 | Pending |
+| TRUST-04 | Phase 2 | Pending |
+| WHATS-01 | Phase 2 | Pending |
+| WHATS-02 | Phase 2 | Pending |
+| YAMPI-01 | Phase 2 | Pending |
+| YAMPI-02 | Phase 2 | Pending |
+| YAMPI-03 | Phase 2 | Pending |
+| YAMPI-04 | Phase 2 | Pending |
+| UX-01 | Phase 2 | Pending |
+| UX-02 | Phase 2 | Pending |
 
 **Coverage:**
 - v1 requirements: 48 total
-- Mapped to phases: 0
-- Unmapped: 48
+- Mapped to phases: 48
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-14*
-*Last updated: 2026-03-14 after initial definition*
+*Last updated: 2026-03-14 after roadmap creation*
