@@ -3,30 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-15T21:25:32.194Z"
-last_activity: 2026-03-15 -- Completed 01-02-PLAN.md (Design System + Product Display)
+stopped_at: Completed 02-00-PLAN.md
+last_updated: "2026-03-15T22:19:43Z"
+last_activity: 2026-03-15 -- Completed 02-00-PLAN.md (Test Infrastructure Wave 0)
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
----
-
----
-gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-status: executing
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-03-15T07:11:00Z"
-last_activity: 2026-03-15 -- Completed 01-02-PLAN.md (Design System + Product Display)
-progress:
-  total_phases: 4
-  completed_phases: 0
-  total_plans: 3
-  completed_plans: 3
-  percent: 100
+  total_plans: 8
+  completed_plans: 4
+  percent: 50
 ---
 
 # Project State
@@ -36,23 +21,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-14)
 
 **Core value:** Converter trafego pago em vendas de nutraceuticos com a maior taxa de conversao possivel, combinando experiencia visual premium/organica com gatilhos de conversao agressivos
-**Current focus:** Phase 1: Foundation + Yampi SDK
+**Current focus:** Phase 2: Core Store + Purchase Funnel
 
 ## Current Position
 
-Phase: 1 of 4 (Foundation + Yampi SDK)
-Plan: 3 of 3 in current phase (COMPLETE)
+Phase: 2 of 4 (Core Store + Purchase Funnel)
+Plan: 1 of 5 in current phase (02-00 complete, next: 02-01)
 Status: Executing
-Last activity: 2026-03-15 -- Completed 01-02-PLAN.md (Design System + Product Display)
+Last activity: 2026-03-15 -- Completed 02-00-PLAN.md (Test Infrastructure Wave 0)
 
-Progress: [██████████] 100% (Phase 1)
+Progress: [█████░░░░░] 50% (4/8 plans total)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 8min
-- Total execution time: 0.4 hours
+- Total plans completed: 4
+- Average duration: 7min
+- Total execution time: 0.5 hours
 
 **By Phase:**
 
@@ -61,10 +46,11 @@ Progress: [██████████] 100% (Phase 1)
 | Phase 01 P00 | 3min | 2 tasks | 7 files |
 | Phase 01 P01 | 12min | 3 tasks | 17 files |
 | Phase 01 P02 | 9min | 3 tasks | 17 files |
+| Phase 02 P00 | 3min | 2 tasks | 6 files |
 
 **Recent Trend:**
-- Last 5 plans: 3min, 12min, 9min
-- Trend: normal (larger plan = longer duration)
+- Last 5 plans: 3min, 12min, 9min, 3min
+- Trend: normal (test stub plans are fast)
 
 *Updated after each plan completion*
 
@@ -90,6 +76,8 @@ Recent decisions affecting current work:
 - [01-02]: Section headers follow consistent pattern: terracotta kicker + serif heading + muted description + divider
 - [01-02]: Card hover uses translateY(-6px) + premium shadow via card-hover-lift CSS class
 - [01-02]: Hamburger icon animated with 3-span CSS transforms instead of icon swap
+- [02-00]: Used test.fixme() instead of test.skip() to match Phase 1 existing Playwright patterns
+- [02-00]: Cart reducer tests already existed from prior 02-01 TDD session -- no duplicate stubs created
 
 ### Pending Todos
 
@@ -103,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T21:25:32.191Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-core-store-purchase-funnel/02-CONTEXT.md
+Last session: 2026-03-15T22:19:43Z
+Stopped at: Completed 02-00-PLAN.md
+Resume file: .planning/phases/02-core-store-purchase-funnel/02-01-PLAN.md

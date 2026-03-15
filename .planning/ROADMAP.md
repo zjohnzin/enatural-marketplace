@@ -48,7 +48,7 @@ Plans:
 **Plans:** 5 plans
 
 Plans:
-- [ ] 02-00-PLAN.md -- Wave 0: Test infrastructure (Playwright e2e stubs + cart reducer unit test stubs)
+- [x] 02-00-PLAN.md -- Wave 0: Test infrastructure (Playwright e2e stubs + cart reducer unit test stubs)
 - [ ] 02-01-PLAN.md -- Cart system foundation (types, reducer, utils, CartProvider, extended mock data with reviews/benefits/badges)
 - [ ] 02-02-PLAN.md -- Product catalog page + product detail page (gallery, kit selector, benefits, reviews, trust badges, related products)
 - [ ] 02-03-PLAN.md -- Cart UI (mini cart drawer, full cart page, coupon, free shipping, toast, checkout redirect, BFF routes)
@@ -91,6 +91,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Yampi SDK | 3/3 | Complete | 2026-03-15 |
-| 2. Core Store + Purchase Funnel | 0/5 | Planned | - |
+| 2. Core Store + Purchase Funnel | 1/5 | In Progress | - |
 | 3. Tracking Infrastructure | 0/1 | Not started | - |
 | 4. CRO Landing Pages | 0/1 | Not started | - |

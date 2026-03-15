@@ -16,33 +16,33 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Store — Catalog & Navigation
 
-- [ ] **STORE-01**: User can browse product catalog with categories (emagrecimento, testosterona, naturais)
-- [ ] **STORE-02**: User can search for products by name
-- [ ] **STORE-03**: User can view individual product page with full gallery (3-5 photos, zoom on hover/pinch)
-- [ ] **STORE-04**: User can see price De/Por with visible discount percentage
-- [ ] **STORE-05**: User can select kit options with progressive savings (1 pote, 3 potes, 5 potes)
-- [ ] **STORE-06**: User can read product benefits with icons, mechanism of action, ingredients, and nutritional table
-- [ ] **STORE-07**: User can read curated static reviews with photos, names, and results
-- [ ] **STORE-08**: User can see trust badges (SSL, compra segura, garantia 30 dias) above the fold
+- [x] **STORE-01**: User can browse product catalog with categories (emagrecimento, testosterona, naturais)
+- [x] **STORE-02**: User can search for products by name
+- [x] **STORE-03**: User can view individual product page with full gallery (3-5 photos, zoom on hover/pinch)
+- [x] **STORE-04**: User can see price De/Por with visible discount percentage
+- [x] **STORE-05**: User can select kit options with progressive savings (1 pote, 3 potes, 5 potes)
+- [x] **STORE-06**: User can read product benefits with icons, mechanism of action, ingredients, and nutritional table
+- [x] **STORE-07**: User can read curated static reviews with photos, names, and results
+- [x] **STORE-08**: User can see trust badges (SSL, compra segura, garantia 30 dias) above the fold
 
 ### Store — Cart & Checkout
 
-- [ ] **CART-01**: User can add products/kits to cart from product page
-- [ ] **CART-02**: User can view mini cart flyout (preview without leaving page) with items, total, and checkout CTA
-- [ ] **CART-03**: User can see cart badge with item count in header (persistent)
-- [ ] **CART-04**: User sees toast notification when item is added to cart
-- [ ] **CART-05**: Cart state persists in localStorage across page navigation and browser refresh
-- [ ] **CART-06**: User is redirected to Yampi Checkout Transparente with pre-populated cart (PIX com desconto, cartao parcelado, boleto, PIX Parcelado/Pagaleve)
-- [ ] **CART-07**: User can apply discount coupon (integrated with Yampi API)
-- [ ] **CART-08**: User sees free shipping progress bar ("Falta R$XX para FRETE GRATIS") updating in real-time
+- [x] **CART-01**: User can add products/kits to cart from product page
+- [x] **CART-02**: User can view mini cart flyout (preview without leaving page) with items, total, and checkout CTA
+- [x] **CART-03**: User can see cart badge with item count in header (persistent)
+- [x] **CART-04**: User sees toast notification when item is added to cart
+- [x] **CART-05**: Cart state persists in localStorage across page navigation and browser refresh
+- [x] **CART-06**: User is redirected to Yampi Checkout Transparente with pre-populated cart (PIX com desconto, cartao parcelado, boleto, PIX Parcelado/Pagaleve)
+- [x] **CART-07**: User can apply discount coupon (integrated with Yampi API)
+- [x] **CART-08**: User sees free shipping progress bar ("Falta R$XX para FRETE GRATIS") updating in real-time
 
 ### Mobile UX (80%+ do trafego)
 
-- [ ] **MOB-01**: Sticky CTA button ("COMPRAR AGORA") fixed at bottom of screen, appears after scrolling past original CTA
+- [x] **MOB-01**: Sticky CTA button ("COMPRAR AGORA") fixed at bottom of screen, appears after scrolling past original CTA
 - [ ] **MOB-02**: Free shipping progress bar fixed at top while navigating
 - [ ] **MOB-03**: WhatsApp floating button fixed at bottom-right corner
 - [ ] **MOB-04**: Mini cart badge fixed in header
-- [ ] **MOB-05**: All touch targets minimum 44x44px with generous spacing
+- [x] **MOB-05**: All touch targets minimum 44x44px with generous spacing
 - [ ] **MOB-06**: LCP < 2.5s on 4G connection, FID < 100ms (Core Web Vitals)
 
 ### CRO — Loja Principal (trust-first)
@@ -69,9 +69,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Trust & Compliance
 
-- [ ] **TRUST-01**: Cookie banner LGPD with granular consent (analytics vs marketing cookies)
+- [x] **TRUST-01**: Cookie banner LGPD with granular consent (analytics vs marketing cookies)
 - [ ] **TRUST-02**: Privacy policy and terms of use pages (existing, adapted to new structure)
-- [ ] **TRUST-03**: Supplier information visible in footer (razao social, CNPJ, endereco, contato)
+- [x] **TRUST-03**: Supplier information visible in footer (razao social, CNPJ, endereco, contato)
 - [ ] **TRUST-04**: All health claims comply with ANVISA IN 28/2018 positive list only (no "cura", "trata", "previne")
 
 ### WhatsApp
@@ -156,27 +156,27 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FOUND-02 | Phase 1 | Complete |
 | FOUND-03 | Phase 1 | Complete |
 | FOUND-04 | Phase 1 | Complete |
-| STORE-01 | Phase 2 | Pending |
-| STORE-02 | Phase 2 | Pending |
-| STORE-03 | Phase 2 | Pending |
-| STORE-04 | Phase 2 | Pending |
-| STORE-05 | Phase 2 | Pending |
-| STORE-06 | Phase 2 | Pending |
-| STORE-07 | Phase 2 | Pending |
-| STORE-08 | Phase 2 | Pending |
-| CART-01 | Phase 2 | Pending |
-| CART-02 | Phase 2 | Pending |
-| CART-03 | Phase 2 | Pending |
-| CART-04 | Phase 2 | Pending |
-| CART-05 | Phase 2 | Pending |
-| CART-06 | Phase 2 | Pending |
-| CART-07 | Phase 2 | Pending |
-| CART-08 | Phase 2 | Pending |
-| MOB-01 | Phase 2 | Pending |
+| STORE-01 | Phase 2 | Complete |
+| STORE-02 | Phase 2 | Complete |
+| STORE-03 | Phase 2 | Complete |
+| STORE-04 | Phase 2 | Complete |
+| STORE-05 | Phase 2 | Complete |
+| STORE-06 | Phase 2 | Complete |
+| STORE-07 | Phase 2 | Complete |
+| STORE-08 | Phase 2 | Complete |
+| CART-01 | Phase 2 | Complete |
+| CART-02 | Phase 2 | Complete |
+| CART-03 | Phase 2 | Complete |
+| CART-04 | Phase 2 | Complete |
+| CART-05 | Phase 2 | Complete |
+| CART-06 | Phase 2 | Complete |
+| CART-07 | Phase 2 | Complete |
+| CART-08 | Phase 2 | Complete |
+| MOB-01 | Phase 2 | Complete |
 | MOB-02 | Phase 2 | Pending |
 | MOB-03 | Phase 2 | Pending |
 | MOB-04 | Phase 2 | Pending |
-| MOB-05 | Phase 2 | Pending |
+| MOB-05 | Phase 2 | Complete |
 | MOB-06 | Phase 2 | Pending |
 | CRO-01 | Phase 2 | Pending |
 | CRO-02 | Phase 2 | Pending |
@@ -191,9 +191,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRACK-05 | Phase 3 | Pending |
 | TRACK-06 | Phase 3 | Pending |
 | TRACK-07 | Phase 3 | Pending |
-| TRUST-01 | Phase 2 | Pending |
+| TRUST-01 | Phase 2 | Complete |
 | TRUST-02 | Phase 2 | Pending |
-| TRUST-03 | Phase 2 | Pending |
+| TRUST-03 | Phase 2 | Complete |
 | TRUST-04 | Phase 2 | Pending |
 | WHATS-01 | Phase 2 | Pending |
 | WHATS-02 | Phase 2 | Pending |
