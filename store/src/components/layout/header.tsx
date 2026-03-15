@@ -6,6 +6,9 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { formatBRL } from '@/lib/utils'
 import { useCart } from '@/components/cart/cart-provider'
+import { CartDrawer } from '@/components/cart/cart-drawer'
+import { CartToast } from '@/components/cart/cart-toast'
+import { FreeShippingBar } from '@/components/cart/free-shipping-bar'
 import type { YampiProduct } from '@/lib/yampi'
 
 const navLinks = [
@@ -70,7 +73,7 @@ function SearchDropdown({
 
 // ─── Cart Badge Component ──────────────────────────────────────
 
-function CartBadge({ className }: { className?: string }) {
+function CartBadge({ className, onClick }: { className?: string; onClick: () => void }) {
   const { itemCount, isHydrated } = useCart()
   const [pulse, setPulse] = useState(false)
   const prevCount = useRef(itemCount)
@@ -86,8 +89,9 @@ function CartBadge({ className }: { className?: string }) {
   }, [itemCount, isHydrated])
 
   return (
-    <Link
-      href="/carrinho"
+    <button
+      type="button"
+      onClick={onClick}
       aria-label={`Carrinho de compras${isHydrated && itemCount > 0 ? `, ${itemCount} ${itemCount === 1 ? 'item' : 'itens'}` : ''}`}
       className={cn(
         'relative flex items-center justify-center w-10 h-10 rounded-full text-green-700 hover:bg-green-50 hover:text-green-600 transition-all duration-200',
@@ -118,7 +122,7 @@ function CartBadge({ className }: { className?: string }) {
           {itemCount}
         </span>
       )}
-    </Link>
+    </button>
   )
 }
 
@@ -131,8 +135,37 @@ export function Header() {
   const [searchResults, setSearchResults] = useState<YampiProduct[]>([])
   const [allProducts, setAllProducts] = useState<YampiProduct[]>([])
   const [showSearch, setShowSearch] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [toastVisible, setToastVisible] = useState(false)
   const searchRef = useRef<HTMLDivElement>(null)
   const mobileSearchRef = useRef<HTMLDivElement>(null)
+
+  // Watch for item count changes to trigger toast + auto-open drawer
+  const { itemCount, isHydrated } = useCart()
+  const prevItemCount = useRef(itemCount)
+  const isFirstHydration = useRef(true)
+
+  useEffect(() => {
+    // Skip initial hydration (don't trigger toast on page load)
+    if (!isHydrated) return
+    if (isFirstHydration.current) {
+      isFirstHydration.current = false
+      prevItemCount.current = itemCount
+      return
+    }
+
+    // Only trigger when item count increases (item added)
+    if (itemCount > prevItemCount.current) {
+      setToastVisible(true)
+      // Auto-open drawer after 300ms delay
+      const timer = setTimeout(() => setDrawerOpen(true), 300)
+      prevItemCount.current = itemCount
+      return () => clearTimeout(timer)
+    }
+    prevItemCount.current = itemCount
+  }, [itemCount, isHydrated])
+
+  const openDrawer = useCallback(() => setDrawerOpen(true), [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -310,7 +343,7 @@ export function Header() {
                 <circle cx="12" cy="7" r="4" />
               </svg>
             </button>
-            <CartBadge />
+            <CartBadge onClick={openDrawer} />
           </div>
 
           {/* Mobile Actions */}
@@ -333,7 +366,7 @@ export function Header() {
                 <path d="m21 21-4.35-4.35" />
               </svg>
             </button>
-            <CartBadge className="w-11 h-11" />
+            <CartBadge className="w-11 h-11" onClick={openDrawer} />
             <button
               type="button"
               aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
@@ -539,6 +572,15 @@ export function Header() {
           </div>
         </nav>
       </div>
+
+      {/* Cart Drawer (mini cart) */}
+      <CartDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
+
+      {/* Toast notification on add to cart */}
+      <CartToast visible={toastVisible} onDismiss={() => setToastVisible(false)} />
+
+      {/* Free shipping banner (top of page, only when cart has items) */}
+      <FreeShippingBar variant="banner" />
     </header>
   )
 }
