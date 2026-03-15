@@ -12,7 +12,7 @@ Transform the existing static landing page into a headless e-commerce storefront
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation + Yampi SDK** - Next.js project, BFF proxy with caching, Yampi typed SDK, design system migration, responsive layout system
+- [x] **Phase 1: Foundation + Yampi SDK** - Next.js project, BFF proxy with caching, Yampi typed SDK, design system migration, responsive layout system
 - [ ] **Phase 2: Core Store + Purchase Funnel** - Complete storefront: catalog, product pages, cart, checkout redirect, mobile UX, trust elements, WhatsApp, UX polish, Yampi dashboard config
 - [ ] **Phase 3: Tracking Infrastructure** - LGPD consent gate, unified data layer (GTM), all client-side pixels (Meta, GA4, Google Ads, TikTok), UTM passthrough, end-to-end verification
 - [ ] **Phase 4: CRO Landing Pages** - Modular landing page template system for ad traffic with urgency/scarcity triggers (countdown, stock indicator, purchase pop-up)
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 - [x] 01-00-PLAN.md -- Wave 0: Test infrastructure (Playwright config, test skeletons for FOUND-01 through FOUND-04)
 - [x] 01-01-PLAN.md -- Next.js 15 scaffold, typed Yampi SDK with mock data, BFF proxy with caching + rate limiting
-- [ ] 01-02-PLAN.md -- Tailwind v4 design system migration, shadcn/ui customization, responsive layout, homepage with product grid
+- [x] 01-02-PLAN.md -- Tailwind v4 design system migration, shadcn/ui customization, responsive layout, homepage with product grid
 
 ### Phase 2: Core Store + Purchase Funnel
 **Goal**: A user arriving from an ad can browse products, view full product details, add items to cart, and complete purchase through Yampi Checkout -- entirely on mobile with trust signals throughout
@@ -88,7 +88,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Yampi SDK | 2/3 | In Progress | - |
+| 1. Foundation + Yampi SDK | 3/3 | Complete | 2026-03-15 |
 | 2. Core Store + Purchase Funnel | 0/3 | Not started | - |
 | 3. Tracking Infrastructure | 0/1 | Not started | - |
 | 4. CRO Landing Pages | 0/1 | Not started | - |
