@@ -28,11 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Repeated rapid requests to the BFF do not hit Yampi API rate limits (30 req/min) -- cached responses are served
   3. The design system (typography, color palette, component styles) renders consistently at 375px, 640px, 768px, and 1024px breakpoints
   4. Yampi SDK wrapper returns typed responses for products, SKUs, prices, images, categories, and stock endpoints
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 01-01: Next.js project setup, Yampi SDK wrapper, BFF proxy with caching
-- [ ] 01-02: Design system migration (Tailwind theme, component primitives, responsive layout)
+- [ ] 01-01-PLAN.md -- Next.js 15 scaffold, typed Yampi SDK with mock data, BFF proxy with caching + rate limiting
+- [ ] 01-02-PLAN.md -- Tailwind v4 design system migration, shadcn/ui customization, responsive layout, homepage with product grid
 
 ### Phase 2: Core Store + Purchase Funnel
 **Goal**: A user arriving from an ad can browse products, view full product details, add items to cart, and complete purchase through Yampi Checkout -- entirely on mobile with trust signals throughout
