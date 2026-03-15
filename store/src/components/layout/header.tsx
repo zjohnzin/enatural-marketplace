@@ -48,7 +48,7 @@ export function Header() {
               alt="GE Naturais"
               width={584}
               height={417}
-              className="h-[72px] lg:h-[110px] w-auto object-contain"
+              className="h-[52px] lg:h-[80px] w-auto object-contain"
               priority
             />
           </Link>
