@@ -8,9 +8,9 @@ const institutionalLinks = [
 
 const helpLinks = [
   { href: '/#faq', label: 'Central de Ajuda' },
-  { href: '/terms', label: 'Trocas e Devolucoes' },
-  { href: '/privacy', label: 'Politica de Privacidade' },
-  { href: '/terms', label: 'Termos de Uso' },
+  { href: '/termos', label: 'Trocas e Devolucoes' },
+  { href: '/privacidade', label: 'Politica de Privacidade' },
+  { href: '/termos', label: 'Termos de Uso' },
 ]
 
 const categoryLinks = [
@@ -222,9 +222,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Payment Methods + Copyright */}
+          {/* Payment Methods */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-green-800/60">
-            {/* Payment Methods */}
             <div className="flex items-center gap-3 text-green-300">
               <span className="text-xs text-green-400">Pagamentos:</span>
               <div className="flex items-center gap-2">
@@ -238,10 +237,40 @@ export function Footer() {
                 ))}
               </div>
             </div>
+            <div className="flex items-center gap-3 text-xs text-green-400">
+              <Link href="/privacidade" className="hover:text-cream transition-colors">
+                Privacidade
+              </Link>
+              <span>|</span>
+              <Link href="/termos" className="hover:text-cream transition-colors">
+                Termos
+              </Link>
+            </div>
+          </div>
 
-            {/* Copyright */}
-            <p className="text-xs text-green-400/70">
-              &copy; {currentYear} GE Naturais. Todos os direitos reservados. CNPJ: XX.XXX.XXX/0001-XX
+          {/* Business Info (Decreto 7.962/2013 compliance) */}
+          <div className="mt-6 pt-5 border-t border-green-800/40 text-center space-y-1.5">
+            <p className="text-[11px] text-green-400/60 leading-relaxed">
+              Ge Naturais Comercio de Suplementos Ltda | CNPJ: XX.XXX.XXX/XXXX-XX
+            </p>
+            <p className="text-[11px] text-green-400/60 leading-relaxed">
+              Brasilia/DF | WhatsApp:{' '}
+              <a
+                href="https://wa.me/5561982306759"
+                className="hover:text-cream transition-colors"
+              >
+                +55 61 98230-6759
+              </a>{' '}
+              | E-mail:{' '}
+              <a
+                href="mailto:contato@genaturais.com.br"
+                className="hover:text-cream transition-colors"
+              >
+                contato@genaturais.com.br
+              </a>
+            </p>
+            <p className="text-[10px] text-green-400/40">
+              &copy; {currentYear} GE Naturais. Todos os direitos reservados.
             </p>
           </div>
         </div>
