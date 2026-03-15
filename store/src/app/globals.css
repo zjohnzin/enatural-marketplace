@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand Colors - Green Scale */
+  --color-green-50: #EDF7F0;
+  --color-green-100: #D8F3DC;
+  --color-green-200: #B7E4C7;
+  --color-green-300: #95D5B2;
+  --color-green-400: #74C69D;
+  --color-green-500: #52B788;
+  --color-green-600: #3E8A6E;
+  --color-green-700: #2D6A4F;
+  --color-green-800: #234E3E;
+  --color-green-900: #1B4332;
+
+  /* Earth Tones */
+  --color-earth-100: #F0DCC8;
+  --color-earth-300: #D4A574;
+  --color-earth-500: #B8865A;
+  --color-earth-600: #A57548;
+  --color-earth-700: #8B5E3C;
+  --color-earth-800: #6B4226;
+
+  /* Terracotta Accents */
+  --color-terracotta: #C1694F;
+  --color-terracotta-light: #D98A72;
+
+  /* Cream Backgrounds */
+  --color-cream: #FEFDF5;
+  --color-cream-dark: #F5F0E3;
+
+  /* WhatsApp */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #128C7E;
+
+  /* Fonts - referenced via next/font CSS variables */
+  --font-display: var(--font-dm-serif-display), Georgia, serif;
+  --font-body: var(--font-outfit), system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(27, 67, 50, 0.06);
+  --shadow-card-hover: 0 12px 32px rgba(27, 67, 50, 0.12);
+  --shadow-header: 0 1px 4px rgba(27, 67, 50, 0.08);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  /* Custom breakpoints matching current site */
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ─── Base Layer ─────────────────────────────────────────────── */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Shimmer Animation for Skeleton ─────────────────────────── */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ─── Fade In Animation (staggered) ──────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
