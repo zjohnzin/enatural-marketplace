@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-03-PLAN.md
-last_updated: "2026-03-15T22:55:39Z"
-last_activity: 2026-03-15 -- Completed 02-03-PLAN.md (Cart System UI)
+stopped_at: Completed 02-04-PLAN.md (auto tasks; checkpoint:human-verify pending)
+last_updated: "2026-03-15T23:08:02Z"
+last_activity: 2026-03-15 -- Completed 02-04-PLAN.md auto tasks (Mobile UX, Compliance, Yampi Config)
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 9
-  completed_plans: 7
-  percent: 78
+  completed_plans: 8
+  percent: 89
 ---
 
 # Project State
@@ -26,18 +26,18 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 2 of 4 (Core Store + Purchase Funnel)
-Plan: 4 of 5 in current phase (02-03 complete, next: 02-04)
-Status: Executing
-Last activity: 2026-03-15 -- Completed 02-03-PLAN.md (Cart System UI)
+Plan: 5 of 5 in current phase (02-04 auto tasks complete, checkpoint pending)
+Status: Executing (checkpoint:human-verify pending)
+Last activity: 2026-03-15 -- Completed 02-04-PLAN.md auto tasks (Mobile UX, Compliance, Yampi Config)
 
-Progress: [████████░░] 78% (7/9 plans total)
+Progress: [█████████░] 89% (8/9 plans total)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 8min
-- Total execution time: 0.8 hours
+- Total execution time: 0.9 hours
 
 **By Phase:**
 
@@ -50,10 +50,11 @@ Progress: [████████░░] 78% (7/9 plans total)
 | Phase 02 P01 | 10min | 2 tasks | 10 files |
 | Phase 02 P02 | 11min | 2 tasks | 16 files |
 | Phase 02 P03 | 7min | 2 tasks | 12 files |
+| Phase 02 P04 | 8min | 2 tasks | 13 files |
 
 **Recent Trend:**
-- Last 5 plans: 9min, 3min, 10min, 11min, 7min
-- Trend: normal (cart UI components + BFF routes)
+- Last 5 plans: 3min, 10min, 11min, 7min, 8min
+- Trend: normal (mobile UX, compliance, docs)
 
 *Updated after each plan completion*
 
@@ -96,6 +97,11 @@ Recent decisions affecting current work:
 - [02-03]: Coupon validation returns type + amount, client calculates absolute BRL value
 - [02-03]: Cart page layout.tsx for metadata since page.tsx is client component
 - [02-03]: Recommended products shuffled randomly excluding items already in cart
+- [02-04]: ProductPurchaseArea client wrapper lifts kit selection state for sticky CTA (avoids context provider overhead)
+- [02-04]: WhatsApp float moved from homepage-only to layout.tsx for global availability
+- [02-04]: Custom events (sticky-cta-visible/hidden) for cross-component positioning between StickyCta and WhatsAppFloat
+- [02-04]: Cookie banner localStorage key ge-naturais-consent with accepted/rejected + ISO date
+- [02-04]: Touch targets enforced via @media (pointer: coarse) in @layer base (desktop unaffected)
 
 ### Pending Todos
 
@@ -109,6 +115,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T22:55:39Z
-Stopped at: Completed 02-03-PLAN.md
-Resume file: .planning/phases/02-core-store-purchase-funnel/02-04-PLAN.md
+Last session: 2026-03-15T23:08:02Z
+Stopped at: Completed 02-04-PLAN.md auto tasks (checkpoint:human-verify pending)
+Resume file: .planning/phases/02-core-store-purchase-funnel/02-04-PLAN.md (Task 3: checkpoint)

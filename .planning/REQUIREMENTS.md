@@ -40,10 +40,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **MOB-01**: Sticky CTA button ("COMPRAR AGORA") fixed at bottom of screen, appears after scrolling past original CTA
 - [x] **MOB-02**: Free shipping progress bar fixed at top while navigating
-- [ ] **MOB-03**: WhatsApp floating button fixed at bottom-right corner
+- [x] **MOB-03**: WhatsApp floating button fixed at bottom-right corner
 - [x] **MOB-04**: Mini cart badge fixed in header
 - [x] **MOB-05**: All touch targets minimum 44x44px with generous spacing
-- [ ] **MOB-06**: LCP < 2.5s on 4G connection, FID < 100ms (Core Web Vitals)
+- [x] **MOB-06**: LCP < 2.5s on 4G connection, FID < 100ms (Core Web Vitals)
 
 ### CRO — Loja Principal (trust-first)
 
@@ -70,21 +70,21 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Trust & Compliance
 
 - [x] **TRUST-01**: Cookie banner LGPD with granular consent (analytics vs marketing cookies)
-- [ ] **TRUST-02**: Privacy policy and terms of use pages (existing, adapted to new structure)
+- [x] **TRUST-02**: Privacy policy and terms of use pages (existing, adapted to new structure)
 - [x] **TRUST-03**: Supplier information visible in footer (razao social, CNPJ, endereco, contato)
 - [x] **TRUST-04**: All health claims comply with ANVISA IN 28/2018 positive list only (no "cura", "trata", "previne")
 
 ### WhatsApp
 
-- [ ] **WHATS-01**: Floating WhatsApp button with pre-filled message linking to 5561982306759
-- [ ] **WHATS-02**: Contextual WhatsApp button on product page ("Duvida sobre [Produto]? Fale conosco")
+- [x] **WHATS-01**: Floating WhatsApp button with pre-filled message linking to 5561982306759
+- [x] **WHATS-02**: Contextual WhatsApp button on product page ("Duvida sobre [Produto]? Fale conosco")
 
 ### Yampi Dashboard Features (config, zero frontend code)
 
-- [ ] **YAMPI-01**: Order Bump configured in Yampi dashboard (complementary product offer at checkout)
-- [ ] **YAMPI-02**: Upsell 1-click pos-compra configured in Yampi dashboard
-- [ ] **YAMPI-03**: Cashback configured in Yampi dashboard for repeat purchase incentive
-- [ ] **YAMPI-04**: Cart recovery data captured and stored for custom recovery flows (email, WhatsApp, SMS under owner control)
+- [x] **YAMPI-01**: Order Bump configured in Yampi dashboard (complementary product offer at checkout)
+- [x] **YAMPI-02**: Upsell 1-click pos-compra configured in Yampi dashboard
+- [x] **YAMPI-03**: Cashback configured in Yampi dashboard for repeat purchase incentive
+- [x] **YAMPI-04**: Cart recovery data captured and stored for custom recovery flows (email, WhatsApp, SMS under owner control)
 
 ### UX Polish
 
@@ -174,10 +174,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CART-08 | Phase 2 | Complete |
 | MOB-01 | Phase 2 | Complete |
 | MOB-02 | Phase 2 | Complete |
-| MOB-03 | Phase 2 | Pending |
+| MOB-03 | Phase 2 | Complete |
 | MOB-04 | Phase 2 | Complete |
 | MOB-05 | Phase 2 | Complete |
-| MOB-06 | Phase 2 | Pending |
+| MOB-06 | Phase 2 | Complete |
 | CRO-01 | Phase 2 | Complete |
 | CRO-02 | Phase 2 | Complete |
 | CRO-03 | Phase 4 | Pending |
@@ -192,15 +192,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRACK-06 | Phase 3 | Pending |
 | TRACK-07 | Phase 3 | Pending |
 | TRUST-01 | Phase 2 | Complete |
-| TRUST-02 | Phase 2 | Pending |
+| TRUST-02 | Phase 2 | Complete |
 | TRUST-03 | Phase 2 | Complete |
 | TRUST-04 | Phase 2 | Complete |
-| WHATS-01 | Phase 2 | Pending |
-| WHATS-02 | Phase 2 | Pending |
-| YAMPI-01 | Phase 2 | Pending |
-| YAMPI-02 | Phase 2 | Pending |
-| YAMPI-03 | Phase 2 | Pending |
-| YAMPI-04 | Phase 2 | Pending |
+| WHATS-01 | Phase 2 | Complete |
+| WHATS-02 | Phase 2 | Complete |
+| YAMPI-01 | Phase 2 | Complete |
+| YAMPI-02 | Phase 2 | Complete |
+| YAMPI-03 | Phase 2 | Complete |
+| YAMPI-04 | Phase 2 | Complete |
 | UX-01 | Phase 2 | Complete |
 | UX-02 | Phase 2 | Complete |
 

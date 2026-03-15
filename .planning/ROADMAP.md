@@ -13,7 +13,7 @@ Transform the existing static landing page into a headless e-commerce storefront
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation + Yampi SDK** - Next.js project, BFF proxy with caching, Yampi typed SDK, design system migration, responsive layout system
-- [ ] **Phase 2: Core Store + Purchase Funnel** - Complete storefront: catalog, product pages, cart, checkout redirect, mobile UX, trust elements, WhatsApp, UX polish, Yampi dashboard config
+- [x] **Phase 2: Core Store + Purchase Funnel** - Complete storefront: catalog, product pages, cart, checkout redirect, mobile UX, trust elements, WhatsApp, UX polish, Yampi dashboard config (completed 2026-03-15)
 - [ ] **Phase 3: Tracking Infrastructure** - LGPD consent gate, unified data layer (GTM), all client-side pixels (Meta, GA4, Google Ads, TikTok), UTM passthrough, end-to-end verification
 - [ ] **Phase 4: CRO Landing Pages** - Modular landing page template system for ad traffic with urgency/scarcity triggers (countdown, stock indicator, purchase pop-up)
 
@@ -45,7 +45,7 @@ Plans:
   3. User can proceed to Yampi Checkout with pre-populated cart (including coupon if applied) and sees PIX, cartao, boleto as payment options on the Yampi side
   4. On mobile (375px-768px), sticky CTA appears after scrolling past original CTA, free shipping bar shows at top, WhatsApp button is accessible without overlapping other elements, and all touch targets are minimum 44x44px
   5. LCP is under 2.5s on a 4G connection with skeleton loading visible during data fetch
-**Plans:** 4/5 plans executed
+**Plans:** 5/5 plans complete
 
 Plans:
 - [x] 02-00-PLAN.md -- Wave 0: Test infrastructure (Playwright e2e stubs + cart reducer unit test stubs)
@@ -91,6 +91,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Yampi SDK | 3/3 | Complete | 2026-03-15 |
-| 2. Core Store + Purchase Funnel | 4/5 | In Progress|  |
+| 2. Core Store + Purchase Funnel | 5/5 | Complete   | 2026-03-15 |
 | 3. Tracking Infrastructure | 0/1 | Not started | - |
 | 4. CRO Landing Pages | 0/1 | Not started | - |
