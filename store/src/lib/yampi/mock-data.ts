@@ -13,7 +13,6 @@
 import type {
   YampiProduct,
   YampiSku,
-  YampiPrice,
   YampiImage,
   YampiCategory,
   YampiPaginatedResponse,
@@ -60,10 +59,8 @@ function createSkus(
 ): YampiSku[] {
   // 3 potes: 15% off per unit
   const threePrice = Math.round(priceDiscount * 3 * 0.85 * 100) / 100
-  const threePerUnit = Math.round((threePrice / 3) * 100) / 100
   // 5 potes: 25% off per unit
   const fivePrice = Math.round(priceDiscount * 5 * 0.75 * 100) / 100
-  const fivePerUnit = Math.round((fivePrice / 5) * 100) / 100
 
   return [
     {
