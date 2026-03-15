@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 
 const institutionalLinks = [
   { href: '/#sobre', label: 'Sobre a GE Naturais' },
@@ -31,17 +30,26 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-2">
-            <Link href="/" className="inline-flex items-center mb-5" aria-label="GE Naturais">
-              <div className="relative w-[72px] h-[72px]">
-                <Image
-                  src="/images/ge-naturais-logo-white.png"
-                  alt="GE Naturais"
-                  fill
-                  className="object-contain"
-                  sizes="72px"
-                  unoptimized
-                />
+            <Link href="/" className="flex flex-col items-start gap-[2px] no-underline mb-5 group" aria-label="GE Naturais">
+              <div className="flex items-end relative">
+                <span className="font-display text-[3rem] font-bold leading-none text-white tracking-[-0.02em]">
+                  GE
+                </span>
+                <svg
+                  className="w-[22px] h-[22px] text-[#52B788] relative top-[-18px] left-[-4px]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" />
+                </svg>
               </div>
+              <span className="font-display text-[1.2rem] text-white tracking-[0.08em] -mt-1.5">
+                Naturais
+              </span>
+              <span className="font-body text-[0.72rem] text-earth-500 italic tracking-[0.04em]">
+                Para uma vida mais saudável.
+              </span>
             </Link>
             <p className="text-base text-green-200/70 leading-relaxed mb-1">
               Para uma vida mais saudavel, de verdade.

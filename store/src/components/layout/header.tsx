@@ -36,23 +36,21 @@ export function Header() {
       )}
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4">
+        <div className="flex items-center justify-between h-[88px] lg:h-[116px] gap-4">
           {/* Logo */}
           <Link
             href="/"
             className="flex items-center shrink-0 group transition-transform duration-300 hover:scale-[1.03]"
             aria-label="GE Naturais - Pagina Inicial"
           >
-            <div className="relative w-[52px] h-[52px] lg:w-[60px] lg:h-[60px]">
-              <Image
-                src="/images/ge-naturais-logo.webp"
-                alt="GE Naturais"
-                fill
-                className="object-contain"
-                priority
-                sizes="60px"
-              />
-            </div>
+            <Image
+              src="/images/ge-naturais-logo-header-cropped.png"
+              alt="GE Naturais"
+              width={584}
+              height={417}
+              className="h-[72px] lg:h-[110px] w-auto object-contain"
+              priority
+            />
           </Link>
 
           {/* Desktop Search */}
@@ -265,15 +263,13 @@ export function Header() {
       >
         <div className="flex items-center justify-between h-16 px-5 border-b border-green-100">
           <div className="flex items-center">
-            <div className="relative w-[48px] h-[48px]">
-              <Image
-                src="/images/ge-naturais-logo.webp"
-                alt="GE Naturais"
-                fill
-                className="object-contain"
-                sizes="48px"
-              />
-            </div>
+            <Image
+              src="/images/ge-naturais-logo-header-cropped.png"
+              alt="GE Naturais"
+              width={584}
+              height={417}
+              className="h-[44px] w-auto object-contain"
+            />
           </div>
           <button
             type="button"
