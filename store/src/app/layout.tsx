@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
-import { DM_Serif_Display, Outfit } from 'next/font/google'
+import { Fraunces, Outfit } from 'next/font/google'
 import { TopBar } from '@/components/sections/top-bar'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import './globals.css'
 
-const dmSerifDisplay = DM_Serif_Display({
-  weight: '400',
+const fraunces = Fraunces({
   subsets: ['latin'],
-  variable: '--font-dm-serif-display',
+  variable: '--font-fraunces',
   display: 'swap',
 })
 
@@ -32,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${dmSerifDisplay.variable} ${outfit.variable}`}
+      className={`${fraunces.variable} ${outfit.variable}`}
     >
       <body className="font-body antialiased bg-cream text-gray-900">
         <TopBar />

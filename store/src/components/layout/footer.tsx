@@ -31,25 +31,22 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2.5 mb-4" aria-label="GE Naturais">
-              <div className="relative w-10 h-10 overflow-hidden rounded-[--radius-sm]">
+            <Link href="/" className="inline-flex items-center mb-5" aria-label="GE Naturais">
+              <div className="relative w-[72px] h-[72px]">
                 <Image
-                  src="/images/ge-naturais-logo-white.webp"
+                  src="/images/ge-naturais-logo-white.png"
                   alt="GE Naturais"
                   fill
                   className="object-contain"
-                  sizes="40px"
+                  sizes="72px"
+                  unoptimized
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-display text-xl text-cream leading-tight">GE Naturais</span>
-                <span className="text-[10px] text-green-300 tracking-wide">Suplementos Naturais</span>
-              </div>
             </Link>
-            <p className="text-sm text-green-200/70 leading-relaxed mb-1">
+            <p className="text-base text-green-200/70 leading-relaxed mb-1">
               Para uma vida mais saudavel, de verdade.
             </p>
-            <p className="text-sm text-green-200/50 leading-relaxed max-w-xs mb-5">
+            <p className="text-sm lg:text-base text-green-200/50 leading-relaxed max-w-xs mb-5">
               Suplementos naturais com procedencia rastreavel, curadoria rigorosa e entrega para todo o Brasil. Conectamos ciencia e natureza com a sua saude.
             </p>
 
@@ -96,7 +93,7 @@ export function Footer() {
 
           {/* Institucional */}
           <nav aria-label="Institucional">
-            <h3 className="font-display text-base text-cream mb-4 tracking-tight">
+            <h3 className="font-display text-lg text-cream mb-4 tracking-tight">
               Institucional
             </h3>
             <ul className="space-y-2.5">
@@ -104,7 +101,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
+                    className="text-sm lg:text-base text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
                   >
                     {link.label}
                   </Link>
@@ -115,7 +112,7 @@ export function Footer() {
 
           {/* Atendimento */}
           <nav aria-label="Atendimento">
-            <h3 className="font-display text-base text-cream mb-4 tracking-tight">
+            <h3 className="font-display text-lg text-cream mb-4 tracking-tight">
               Atendimento
             </h3>
             <ul className="space-y-2.5">
@@ -123,7 +120,7 @@ export function Footer() {
                 <li key={`${link.label}-${i}`}>
                   <Link
                     href={link.href}
-                    className="text-sm text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
+                    className="text-sm lg:text-base text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
                   >
                     {link.label}
                   </Link>
@@ -134,7 +131,7 @@ export function Footer() {
 
           {/* Categorias */}
           <nav aria-label="Categorias">
-            <h3 className="font-display text-base text-cream mb-4 tracking-tight">
+            <h3 className="font-display text-lg text-cream mb-4 tracking-tight">
               Categorias
             </h3>
             <ul className="space-y-2.5">
@@ -142,7 +139,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
+                    className="text-sm lg:text-base text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
                   >
                     {link.label}
                   </Link>

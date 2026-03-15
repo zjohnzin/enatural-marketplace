@@ -40,26 +40,18 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 group"
+            className="flex items-center shrink-0 group transition-transform duration-300 hover:scale-[1.03]"
             aria-label="GE Naturais - Pagina Inicial"
           >
-            <div className="relative w-10 h-10 lg:w-11 lg:h-11 overflow-hidden rounded-[--radius-sm] transition-transform duration-300 group-hover:scale-105">
+            <div className="relative w-[52px] h-[52px] lg:w-[60px] lg:h-[60px]">
               <Image
                 src="/images/ge-naturais-logo.webp"
                 alt="GE Naturais"
                 fill
                 className="object-contain"
                 priority
-                sizes="44px"
+                sizes="60px"
               />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-display text-lg lg:text-xl text-green-900 tracking-tight leading-tight">
-                GE Naturais
-              </span>
-              <span className="text-[10px] lg:text-xs text-green-600 font-medium tracking-wide leading-none">
-                Suplementos Naturais
-              </span>
             </div>
           </Link>
 
@@ -105,7 +97,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium text-green-800 hover:text-green-600 rounded-[--radius-sm] hover:bg-green-50/80 transition-all duration-200 relative whitespace-nowrap"
+                className="px-3.5 py-2 text-[15px] font-medium text-green-800 hover:text-green-600 rounded-[--radius-sm] hover:bg-green-50/80 transition-all duration-200 relative whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -272,17 +264,16 @@ export function Header() {
         )}
       >
         <div className="flex items-center justify-between h-16 px-5 border-b border-green-100">
-          <div className="flex items-center gap-2">
-            <div className="relative w-8 h-8 overflow-hidden rounded-[--radius-sm]">
+          <div className="flex items-center">
+            <div className="relative w-[48px] h-[48px]">
               <Image
                 src="/images/ge-naturais-logo.webp"
                 alt="GE Naturais"
                 fill
                 className="object-contain"
-                sizes="32px"
+                sizes="48px"
               />
             </div>
-            <span className="font-display text-lg text-green-900">GE Naturais</span>
           </div>
           <button
             type="button"

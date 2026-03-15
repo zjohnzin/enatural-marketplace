@@ -79,7 +79,7 @@ export function HowItWorks() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
             Do clique a sua porta em 3 passos
           </h2>
-          <p className="text-sm sm:text-base text-green-800/60 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
             Comprar suplementos naturais de qualidade nunca foi tao facil. Sem complicacao, sem letra miuda.
           </p>
         </ScrollAnimate>
@@ -110,17 +110,17 @@ export function HowItWorks() {
 
                   {/* Step Number */}
                   <span
-                    className="font-display text-5xl lg:text-6xl text-green-100 leading-none mb-2 select-none"
+                    className="font-display text-5xl lg:text-6xl text-green-300 leading-none mb-2 select-none"
                     aria-hidden="true"
                   >
                     {step.number}
                   </span>
 
-                  <h3 className="font-display text-lg lg:text-xl text-green-900 mb-2 tracking-tight">
+                  <h3 className="font-display text-xl lg:text-2xl font-semibold text-green-900 mb-2 tracking-tight">
                     {step.title}
                   </h3>
 
-                  <p className="text-sm text-green-700/60 leading-relaxed max-w-xs">
+                  <p className="text-sm lg:text-base text-green-700/60 leading-relaxed max-w-xs">
                     {step.description}
                   </p>
                 </div>

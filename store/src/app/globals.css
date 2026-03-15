@@ -34,7 +34,7 @@
   --color-whatsapp-dark: #128C7E;
 
   /* Fonts - referenced via next/font CSS variables */
-  --font-display: var(--font-dm-serif-display), Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-outfit), system-ui, sans-serif;
 
   /* Shadows */
@@ -62,27 +62,31 @@
 /*  Base Layer                                                         */
 /* ------------------------------------------------------------------ */
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  font-family: var(--font-body);
-  background-color: var(--color-cream);
-  color: #1a1a1a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream);
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
 /* ------------------------------------------------------------------ */
 /*  Typography – Editorial Premium                                     */
 /* ------------------------------------------------------------------ */
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  color: var(--color-green-900);
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--color-green-900);
+  }
 }
 
 /* ------------------------------------------------------------------ */
