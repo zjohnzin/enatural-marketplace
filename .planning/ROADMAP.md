@@ -32,7 +32,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 Plans:
 - [x] 01-00-PLAN.md -- Wave 0: Test infrastructure (Playwright config, test skeletons for FOUND-01 through FOUND-04)
-- [ ] 01-01-PLAN.md -- Next.js 15 scaffold, typed Yampi SDK with mock data, BFF proxy with caching + rate limiting
+- [x] 01-01-PLAN.md -- Next.js 15 scaffold, typed Yampi SDK with mock data, BFF proxy with caching + rate limiting
 - [ ] 01-02-PLAN.md -- Tailwind v4 design system migration, shadcn/ui customization, responsive layout, homepage with product grid
 
 ### Phase 2: Core Store + Purchase Funnel
@@ -88,7 +88,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Yampi SDK | 1/3 | In Progress | - |
+| 1. Foundation + Yampi SDK | 2/3 | In Progress | - |
 | 2. Core Store + Purchase Funnel | 0/3 | Not started | - |
 | 3. Tracking Infrastructure | 0/1 | Not started | - |
 | 4. CRO Landing Pages | 0/1 | Not started | - |

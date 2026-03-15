@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-00-PLAN.md
-last_updated: "2026-03-15T05:14:00.000Z"
-last_activity: 2026-03-15 -- Completed 01-00-PLAN.md (test infrastructure)
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-03-15T05:29:00Z"
+last_activity: 2026-03-15 -- Completed 01-01-PLAN.md (Yampi SDK + BFF proxy)
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
-  percent: 33
+  completed_plans: 2
+  percent: 67
 ---
 
 # Project State
@@ -26,28 +26,29 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 1 of 4 (Foundation + Yampi SDK)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: Executing
-Last activity: 2026-03-15 -- Completed 01-00-PLAN.md (test infrastructure)
+Last activity: 2026-03-15 -- Completed 01-01-PLAN.md (Yampi SDK + BFF proxy)
 
-Progress: [███░░░░░░░] 33%
+Progress: [██████░░░░] 67%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 3min
-- Total execution time: 0.05 hours
+- Total plans completed: 2
+- Average duration: 7.5min
+- Total execution time: 0.25 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | Phase 01 P00 | 3min | 2 tasks | 7 files |
+| Phase 01 P01 | 12min | 3 tasks | 17 files |
 
 **Recent Trend:**
-- Last 5 plans: 3min
-- Trend: baseline
+- Last 5 plans: 3min, 12min
+- Trend: normal (larger plan = longer duration)
 
 *Updated after each plan completion*
 
@@ -64,6 +65,10 @@ Recent decisions affecting current work:
 - [01-00]: Used node:test + node:assert/strict for SDK unit tests (no extra dependencies, Node 18+ built-in)
 - [01-00]: Chromium only for Playwright (no webkit/firefox) to keep CI fast
 - [01-00]: webServer config with reuseExistingServer: true for developer convenience
+- [01-01]: Next.js 15.5.12 chosen over 16.x for stability (16.x has breaking sync API removal)
+- [01-01]: 10 mock products instead of minimum 8 for better catalog diversity
+- [01-01]: Build uses next build without --turbopack for production reliability
+- [01-01]: Root .gitignore updated to allow .env.example files to be committed
 
 ### Pending Todos
 
@@ -77,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T05:14:00.000Z
-Stopped at: Completed 01-00-PLAN.md
-Resume file: .planning/phases/01-foundation-yampi-sdk/01-00-SUMMARY.md
+Last session: 2026-03-15T05:29:00Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: .planning/phases/01-foundation-yampi-sdk/01-01-SUMMARY.md
