@@ -86,6 +86,15 @@ export interface YampiCategory {
   children?: YampiCategory[]
 }
 
+// ─── Product Badge (CRO-02) ─────────────────────────────────────
+
+export type ProductBadge =
+  | 'mais-vendido'
+  | 'escolha-1'
+  | 'novo'
+  | 'oferta'
+  | null
+
 // ─── Products ────────────────────────────────────────────────────
 
 export interface YampiProduct {
@@ -103,6 +112,7 @@ export interface YampiProduct {
   seo_keywords: string
   canonical_url: string | null
   rating: number
+  badge?: ProductBadge
   skus?: YampiSku[]
   images?: YampiImage[]
   categories?: YampiCategory[]

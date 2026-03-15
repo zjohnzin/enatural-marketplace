@@ -3,6 +3,7 @@ import { Fraunces, Outfit } from 'next/font/google'
 import { TopBar } from '@/components/sections/top-bar'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
+import { CartProvider } from '@/components/cart/cart-provider'
 import './globals.css'
 
 const fraunces = Fraunces({
@@ -32,12 +33,15 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       className={`${fraunces.variable} ${outfit.variable}`}
+      suppressHydrationWarning
     >
       <body className="font-body antialiased bg-cream text-gray-900">
-        <TopBar />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <CartProvider>
+          <TopBar />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   )
