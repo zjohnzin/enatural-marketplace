@@ -41,13 +41,13 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **MOB-01**: Sticky CTA button ("COMPRAR AGORA") fixed at bottom of screen, appears after scrolling past original CTA
 - [ ] **MOB-02**: Free shipping progress bar fixed at top while navigating
 - [ ] **MOB-03**: WhatsApp floating button fixed at bottom-right corner
-- [ ] **MOB-04**: Mini cart badge fixed in header
+- [x] **MOB-04**: Mini cart badge fixed in header
 - [x] **MOB-05**: All touch targets minimum 44x44px with generous spacing
 - [ ] **MOB-06**: LCP < 2.5s on 4G connection, FID < 100ms (Core Web Vitals)
 
 ### CRO — Loja Principal (trust-first)
 
-- [ ] **CRO-01**: Animated social counters ("+X.000 clientes satisfeitos", "4.8/5 avaliacao") on store and landing pages
+- [x] **CRO-01**: Animated social counters ("+X.000 clientes satisfeitos", "4.8/5 avaliacao") on store and landing pages
 - [x] **CRO-02**: "Mais Vendido" / "Escolha #1" badges on product cards (configurable per product)
 
 ### CRO — Landing Pages (ads-only, urgency/scarcity)
@@ -88,7 +88,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### UX Polish
 
-- [ ] **UX-01**: Skeleton loading (shimmer) on product grids and product page during data fetch
+- [x] **UX-01**: Skeleton loading (shimmer) on product grids and product page during data fetch
 - [x] **UX-02**: Scroll animations (fade-in) respecting prefers-reduced-motion
 
 ## v2 Requirements
@@ -175,10 +175,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MOB-01 | Phase 2 | Complete |
 | MOB-02 | Phase 2 | Pending |
 | MOB-03 | Phase 2 | Pending |
-| MOB-04 | Phase 2 | Pending |
+| MOB-04 | Phase 2 | Complete |
 | MOB-05 | Phase 2 | Complete |
 | MOB-06 | Phase 2 | Pending |
-| CRO-01 | Phase 2 | Pending |
+| CRO-01 | Phase 2 | Complete |
 | CRO-02 | Phase 2 | Complete |
 | CRO-03 | Phase 4 | Pending |
 | CRO-04 | Phase 4 | Pending |
@@ -201,7 +201,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | YAMPI-02 | Phase 2 | Pending |
 | YAMPI-03 | Phase 2 | Pending |
 | YAMPI-04 | Phase 2 | Pending |
-| UX-01 | Phase 2 | Pending |
+| UX-01 | Phase 2 | Complete |
 | UX-02 | Phase 2 | Complete |
 
 **Coverage:**

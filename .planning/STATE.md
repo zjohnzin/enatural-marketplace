@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-15T22:27:17Z"
-last_activity: 2026-03-15 -- Completed 02-01-PLAN.md (Cart Foundation + Extended Product Data)
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-15T22:43:22Z"
+last_activity: 2026-03-15 -- Completed 02-02-PLAN.md (Catalog + Product Detail Pages)
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 8
-  completed_plans: 5
-  percent: 63
+  completed_plans: 6
+  percent: 75
 ---
 
 # Project State
@@ -26,18 +26,18 @@ See: .planning/PROJECT.md (updated 2026-03-14)
 ## Current Position
 
 Phase: 2 of 4 (Core Store + Purchase Funnel)
-Plan: 2 of 5 in current phase (02-01 complete, next: 02-02)
+Plan: 3 of 5 in current phase (02-02 complete, next: 02-03)
 Status: Executing
-Last activity: 2026-03-15 -- Completed 02-01-PLAN.md (Cart Foundation + Extended Product Data)
+Last activity: 2026-03-15 -- Completed 02-02-PLAN.md (Catalog + Product Detail Pages)
 
-Progress: [██████░░░░] 63% (5/8 plans total)
+Progress: [███████░░░] 75% (6/8 plans total)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 7min
-- Total execution time: 0.6 hours
+- Total plans completed: 6
+- Average duration: 8min
+- Total execution time: 0.8 hours
 
 **By Phase:**
 
@@ -48,10 +48,11 @@ Progress: [██████░░░░] 63% (5/8 plans total)
 | Phase 01 P02 | 9min | 3 tasks | 17 files |
 | Phase 02 P00 | 3min | 2 tasks | 6 files |
 | Phase 02 P01 | 10min | 2 tasks | 10 files |
+| Phase 02 P02 | 11min | 2 tasks | 16 files |
 
 **Recent Trend:**
-- Last 5 plans: 3min, 12min, 9min, 3min, 10min
-- Trend: normal (TDD plan with data files)
+- Last 5 plans: 12min, 9min, 3min, 10min, 11min
+- Trend: normal (large page-building plan with many components)
 
 *Updated after each plan completion*
 
@@ -83,6 +84,12 @@ Recent decisions affecting current work:
 - [02-01]: FREE_SHIPPING_THRESHOLD from env var NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD (default 200)
 - [02-01]: Badge distribution: 3 mais-vendido, 2 escolha-1, 1 novo, 1 oferta, 3 null
 - [02-01]: CartProvider wraps entire app in layout.tsx with suppressHydrationWarning on html element
+- [02-02]: Server Component + Client islands architecture for product page (gallery, kit-selector, tabs, FAQ are client)
+- [02-02]: CSS scroll-snap-type for gallery carousel (no third-party library)
+- [02-02]: Desktop zoom via CSS transform scale(2) with transform-origin from mouse position
+- [02-02]: ProductGrid bare prop for catalog page reuse (no section wrapper)
+- [02-02]: Gallery duplicates single image to simulate multiple angles
+- [02-02]: Related products fill from same category first, then other products
 
 ### Pending Todos
 
@@ -96,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T22:27:17Z
-Stopped at: Completed 02-01-PLAN.md
-Resume file: .planning/phases/02-core-store-purchase-funnel/02-02-PLAN.md
+Last session: 2026-03-15T22:43:22Z
+Stopped at: Completed 02-02-PLAN.md
+Resume file: .planning/phases/02-core-store-purchase-funnel/02-03-PLAN.md
