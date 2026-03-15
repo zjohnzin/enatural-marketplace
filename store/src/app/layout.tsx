@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { DM_Serif_Display, Outfit } from 'next/font/google'
+import { TopBar } from '@/components/sections/top-bar'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import './globals.css'
@@ -34,6 +35,7 @@ export default function RootLayout({
       className={`${dmSerifDisplay.variable} ${outfit.variable}`}
     >
       <body className="font-body antialiased bg-cream text-gray-900">
+        <TopBar />
         <Header />
         <main>{children}</main>
         <Footer />
