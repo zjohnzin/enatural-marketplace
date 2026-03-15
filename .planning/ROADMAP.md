@@ -28,9 +28,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Repeated rapid requests to the BFF do not hit Yampi API rate limits (30 req/min) -- cached responses are served
   3. The design system (typography, color palette, component styles) renders consistently at 375px, 640px, 768px, and 1024px breakpoints
   4. Yampi SDK wrapper returns typed responses for products, SKUs, prices, images, categories, and stock endpoints
-**Plans:** 2 plans
+**Plans:** 3 plans
 
 Plans:
+- [ ] 01-00-PLAN.md -- Wave 0: Test infrastructure (Playwright config, test skeletons for FOUND-01 through FOUND-04)
 - [ ] 01-01-PLAN.md -- Next.js 15 scaffold, typed Yampi SDK with mock data, BFF proxy with caching + rate limiting
 - [ ] 01-02-PLAN.md -- Tailwind v4 design system migration, shadcn/ui customization, responsive layout, homepage with product grid
 
@@ -87,7 +88,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + Yampi SDK | 0/2 | Not started | - |
+| 1. Foundation + Yampi SDK | 0/3 | Not started | - |
 | 2. Core Store + Purchase Funnel | 0/3 | Not started | - |
 | 3. Tracking Infrastructure | 0/1 | Not started | - |
 | 4. CRO Landing Pages | 0/1 | Not started | - |
