@@ -2,6 +2,7 @@
 
 import { useState, useCallback, type FormEvent } from 'react'
 import { cn } from '@/lib/utils'
+import { ScrollAnimate } from '@/components/ui/scroll-animate'
 
 export function Newsletter() {
   const [email, setEmail] = useState('')
@@ -41,8 +42,8 @@ export function Newsletter() {
         aria-label="Newsletter"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
-          <div className="max-w-xl mx-auto text-center motion-safe:animate-[fadeInUp_0.5s_ease-out_both]">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-600 mb-4">
+          <ScrollAnimate animation="scale" className="max-w-xl mx-auto text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-600 mb-4 animate-[scaleIn_0.5s_ease-out]">
               <svg
                 className="w-8 h-8"
                 viewBox="0 0 24 24"
@@ -54,13 +55,13 @@ export function Newsletter() {
                 <path d="M20 6L9 17l-5-5" />
               </svg>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl text-green-900 mb-3">
-              Cupom enviado!
+            <h2 className="font-display text-2xl sm:text-3xl text-green-900 mb-3 tracking-tight">
+              Cupom enviado com sucesso!
             </h2>
-            <p className="text-sm sm:text-base text-green-800/70">
-              Confira seu e-mail e use o cupom de 10% OFF na sua proxima compra.
+            <p className="text-sm sm:text-base text-green-800/60 leading-relaxed">
+              Confira seu e-mail e use o cupom de <strong className="text-green-700">10% OFF</strong> na sua proxima compra. A oferta e exclusiva e por tempo limitado.
             </p>
-          </div>
+          </ScrollAnimate>
         </div>
       </section>
     )
@@ -69,116 +70,131 @@ export function Newsletter() {
   return (
     <section
       id="newsletter"
-      className="py-16 lg:py-24 bg-green-50"
+      className="py-16 lg:py-24 bg-green-50 relative overflow-hidden"
       aria-label="Newsletter"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+      {/* Decorative background */}
+      <div className="absolute inset-0 opacity-[0.02]" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231B4332' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+      }} aria-hidden="true" />
+
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-xl mx-auto text-center">
           {/* Kicker */}
-          <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-green-600 mb-2 motion-safe:animate-[fadeInUp_0.5s_ease-out_both]">
-            Cupom &amp; Recompra
-          </span>
+          <ScrollAnimate animation="fade-up">
+            <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-3">
+              Oferta Exclusiva
+            </span>
+          </ScrollAnimate>
 
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-green-900 mb-3 motion-safe:animate-[fadeInUp_0.5s_ease-out_0.05s_both]">
-            Ganhe 10% OFF na proxima compra
-          </h2>
+          <ScrollAnimate animation="fade-up" delay={50}>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
+              Ganhe 10% OFF na sua primeira compra
+            </h2>
+          </ScrollAnimate>
 
-          <p className="text-sm sm:text-base text-green-800/70 mb-5 motion-safe:animate-[fadeInUp_0.5s_ease-out_0.1s_both]">
-            Receba o cupom por e-mail e continue economizando nos produtos que
-            mais combinam com a sua rotina.
-          </p>
+          <ScrollAnimate animation="fade-up" delay={100}>
+            <p className="text-sm sm:text-base text-green-800/60 mb-5 leading-relaxed">
+              Cadastre seu melhor e-mail e receba um cupom exclusivo. Aproveite para conhecer nossos suplementos com desconto especial.
+            </p>
+          </ScrollAnimate>
 
           {/* Social Proof */}
-          <div className="inline-flex items-center gap-2 text-sm text-green-700 mb-6 motion-safe:animate-[fadeInUp_0.5s_ease-out_0.15s_both]">
-            <svg
-              className="w-5 h-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-              <circle cx="8.5" cy="7" r="4" />
-              <path d="M20 8v6M23 11h-6" />
-            </svg>
-            Junte-se a 12.000+ amantes de produtos naturais
-          </div>
+          <ScrollAnimate animation="fade-up" delay={150}>
+            <div className="inline-flex items-center gap-2 text-sm text-green-700 mb-7 bg-white/60 px-4 py-2 rounded-full">
+              <div className="flex -space-x-2">
+                {['MH', 'CE', 'AB'].map((initials, i) => (
+                  <div
+                    key={initials}
+                    className="w-7 h-7 rounded-full bg-green-700 text-white text-[10px] font-bold flex items-center justify-center border-2 border-green-50"
+                    style={{ zIndex: 3 - i }}
+                  >
+                    {initials}
+                  </div>
+                ))}
+              </div>
+              <span className="text-sm font-medium">
+                12.000+ clientes ja receberam
+              </span>
+            </div>
+          </ScrollAnimate>
 
           {/* Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-col gap-3 motion-safe:animate-[fadeInUp_0.5s_ease-out_0.2s_both]"
-          >
-            <div className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="email"
-                name="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                  if (status === 'error') setStatus('idle')
-                }}
-                autoComplete="email"
-                spellCheck="false"
-                placeholder="Seu melhor e-mail"
-                aria-label="Endereco de e-mail"
-                required
-                className={cn(
-                  'flex-1 h-12 px-4 rounded-[--radius-md] border text-sm',
-                  'bg-white text-green-900 placeholder:text-green-400',
-                  'focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500',
-                  'transition-all duration-200',
-                  status === 'error'
-                    ? 'border-red-300'
-                    : 'border-green-200'
-                )}
-              />
-              <button
-                type="submit"
-                className={cn(
-                  'h-12 px-6 rounded-[--radius-md] font-medium text-sm text-white',
-                  'bg-terracotta hover:bg-terracotta-light',
-                  'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2',
-                  'min-w-[44px] cursor-pointer'
-                )}
-              >
-                Quero meu cupom
-              </button>
-            </div>
-
-            {/* Consent */}
-            <label className="flex items-start gap-2 text-left text-xs sm:text-sm text-green-700 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={consent}
-                onChange={(e) => {
-                  setConsent(e.target.checked)
-                  if (status === 'error') setStatus('idle')
-                }}
-                required
-                className="mt-0.5 w-4 h-4 rounded border-green-300 text-green-600 focus:ring-green-500 shrink-0"
-              />
-              <span>
-                Li e aceito a{' '}
-                <a
-                  href="/privacy"
-                  className="underline hover:text-green-900 transition-colors"
+          <ScrollAnimate animation="fade-up" delay={200}>
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col gap-3"
+            >
+              <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  name="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (status === 'error') setStatus('idle')
+                  }}
+                  autoComplete="email"
+                  spellCheck="false"
+                  placeholder="Seu melhor e-mail"
+                  aria-label="Endereco de e-mail"
+                  required
+                  className={cn(
+                    'flex-1 h-12 px-5 rounded-[--radius-md] border text-sm',
+                    'bg-white text-green-900 placeholder:text-green-400',
+                    'focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500',
+                    'transition-all duration-300',
+                    status === 'error'
+                      ? 'border-red-300'
+                      : 'border-green-200'
+                  )}
+                />
+                <button
+                  type="submit"
+                  className={cn(
+                    'h-12 px-7 rounded-[--radius-md] font-medium text-sm text-white',
+                    'bg-terracotta hover:bg-terracotta-light',
+                    'transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2',
+                    'min-w-[44px] cursor-pointer'
+                  )}
                 >
-                  Politica de Privacidade
-                </a>{' '}
-                para receber novidades da GE Naturais.
-              </span>
-            </label>
+                  Quero meu cupom de 10% OFF
+                </button>
+              </div>
 
-            {/* Error Message */}
-            {status === 'error' && errorMsg && (
-              <p className="text-sm text-red-600" role="alert">
-                {errorMsg}
-              </p>
-            )}
-          </form>
+              {/* Consent */}
+              <label className="flex items-start gap-2 text-left text-xs sm:text-sm text-green-700/70 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => {
+                    setConsent(e.target.checked)
+                    if (status === 'error') setStatus('idle')
+                  }}
+                  required
+                  className="mt-0.5 w-4 h-4 rounded border-green-300 text-green-600 focus:ring-green-500 shrink-0"
+                />
+                <span>
+                  Li e aceito a{' '}
+                  <a
+                    href="/privacy"
+                    className="underline hover:text-green-900 transition-colors"
+                  >
+                    Politica de Privacidade
+                  </a>{' '}
+                  para receber novidades e ofertas exclusivas da GE Naturais.
+                </span>
+              </label>
+
+              {/* Error Message */}
+              {status === 'error' && errorMsg && (
+                <p className="text-sm text-red-600" role="alert">
+                  {errorMsg}
+                </p>
+              )}
+            </form>
+          </ScrollAnimate>
         </div>
       </div>
     </section>

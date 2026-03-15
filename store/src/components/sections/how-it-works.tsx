@@ -1,16 +1,20 @@
+'use client'
+
+import { ScrollAnimate } from '@/components/ui/scroll-animate'
+
 const steps = [
   {
     number: '01',
-    title: 'Escolha por objetivo ou filtro',
+    title: 'Escolha pelo seu objetivo',
     description:
-      'Use os atalhos de compra para chegar mais rapido aos itens ideais para sua rotina.',
+      'Use os filtros inteligentes para encontrar exatamente o que seu corpo precisa: energia, imunidade, emagrecimento ou relaxamento.',
     icon: (
       <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
-        className="w-6 h-6"
+        className="w-7 h-7"
         aria-hidden="true"
       >
         <circle cx="11" cy="11" r="8" />
@@ -20,40 +24,40 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Adicione ao carrinho ou monte um kit',
+    title: 'Monte seu pedido com economia',
     description:
-      'Compare precos, descontos e kits prontos para aumentar valor sem perder simplicidade.',
+      'Compare precos, aproveite kits com ate 25% OFF e garanta 5% de desconto extra no PIX. Sua saude e seu bolso agradecem.',
     icon: (
       <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
-        className="w-6 h-6"
+        className="w-7 h-7"
         aria-hidden="true"
       >
-        <rect x="1" y="3" width="15" height="13" />
-        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-        <circle cx="5.5" cy="18.5" r="2.5" />
-        <circle cx="18.5" cy="18.5" r="2.5" />
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+        <path d="M3 6h18" />
+        <path d="M16 10a4 4 0 01-8 0" />
       </svg>
     ),
   },
   {
     number: '03',
-    title: 'Receba com confianca',
+    title: 'Receba com total confianca',
     description:
-      'Aproveite pagamento seguro, suporte rapido e entrega para todo o Brasil.',
+      'Pagamento seguro, rastreio em tempo real e suporte humanizado no WhatsApp. Satisfacao garantida ou devolucao em 7 dias.',
     icon: (
       <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"
-        className="w-6 h-6"
+        className="w-7 h-7"
         aria-hidden="true"
       >
-        <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" />
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="M9 12l2 2 4-4" />
       </svg>
     ),
   },
@@ -68,55 +72,59 @@ export function HowItWorks() {
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="text-center mb-12 motion-safe:animate-[fadeInUp_0.5s_ease-out_both]">
-          <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-green-600 mb-2">
-            Compra Sem Complicacao
+        <ScrollAnimate animation="fade-up" className="text-center mb-14">
+          <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-3">
+            Simples e Seguro
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-green-900 mb-3">
-            Seu pedido em 3 passos
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
+            Do clique a sua porta em 3 passos
           </h2>
-          <p className="text-sm sm:text-base text-green-800/70 max-w-2xl mx-auto">
-            Um fluxo simples para descobrir, adicionar e receber seus produtos
-            favoritos.
+          <p className="text-sm sm:text-base text-green-800/60 max-w-2xl mx-auto leading-relaxed">
+            Comprar suplementos naturais de qualidade nunca foi tao facil. Sem complicacao, sem letra miuda.
           </p>
-        </div>
+        </ScrollAnimate>
 
         {/* Steps */}
         <div className="relative">
           {/* Connecting Line (desktop only) */}
           <div
-            className="hidden lg:block absolute top-[60px] left-[16.67%] right-[16.67%] h-px bg-green-200"
+            className="hidden lg:block absolute top-[52px] left-[20%] right-[20%] h-px"
+            style={{
+              background: 'linear-gradient(90deg, transparent, var(--color-green-200), var(--color-green-300), var(--color-green-200), transparent)',
+            }}
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8">
             {steps.map((step, index) => (
-              <div
+              <ScrollAnimate
                 key={step.number}
-                className="relative flex flex-col items-center text-center motion-safe:animate-[fadeInUp_0.5s_ease-out_both]"
-                style={{ animationDelay: `${index * 150}ms` }}
+                animation="fade-up"
+                delay={index * 150}
               >
-                {/* Icon Circle */}
-                <div className="relative z-10 flex items-center justify-center w-[72px] h-[72px] rounded-full bg-green-50 text-green-700 mb-4 ring-4 ring-white">
-                  {step.icon}
+                <div className="relative flex flex-col items-center text-center">
+                  {/* Icon Circle */}
+                  <div className="relative z-10 flex items-center justify-center w-[80px] h-[80px] rounded-full bg-green-50 text-green-700 mb-5 ring-4 ring-white shadow-sm transition-all duration-300 hover:shadow-md hover:bg-green-100 hover:scale-105">
+                    {step.icon}
+                  </div>
+
+                  {/* Step Number */}
+                  <span
+                    className="font-display text-5xl lg:text-6xl text-green-100 leading-none mb-2 select-none"
+                    aria-hidden="true"
+                  >
+                    {step.number}
+                  </span>
+
+                  <h3 className="font-display text-lg lg:text-xl text-green-900 mb-2 tracking-tight">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-sm text-green-700/60 leading-relaxed max-w-xs">
+                    {step.description}
+                  </p>
                 </div>
-
-                {/* Step Number */}
-                <span
-                  className="font-display text-4xl lg:text-5xl text-green-100 leading-none mb-2 select-none"
-                  aria-hidden="true"
-                >
-                  {step.number}
-                </span>
-
-                <h3 className="font-display text-base lg:text-lg text-green-900 mb-2">
-                  {step.title}
-                </h3>
-
-                <p className="text-sm text-green-700/70 leading-relaxed max-w-xs">
-                  {step.description}
-                </p>
-              </div>
+              </ScrollAnimate>
             ))}
           </div>
         </div>

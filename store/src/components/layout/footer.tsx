@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const institutionalLinks = [
   { href: '/#sobre', label: 'Sobre a GE Naturais' },
@@ -14,10 +15,10 @@ const helpLinks = [
 ]
 
 const categoryLinks = [
-  { href: '/#purchase-path', label: 'Alimentos Naturais' },
-  { href: '/#purchase-path', label: 'Suplementos' },
-  { href: '/#purchase-path', label: 'Cosmeticos Naturais' },
-  { href: '/#purchase-path', label: 'Oleos Essenciais' },
+  { href: '/#purchase-path', label: 'Suplementos Naturais' },
+  { href: '/#purchase-path', label: 'Vitaminas e Minerais' },
+  { href: '/#purchase-path', label: 'Emagrecedores' },
+  { href: '/#purchase-path', label: 'Energia e Vitalidade' },
 ]
 
 export function Footer() {
@@ -30,26 +31,26 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2 mb-3" aria-label="GE Naturais">
-              <div className="flex items-center gap-1">
-                <span className="font-display text-xl text-cream">GE</span>
-                <svg
-                  className="w-4 h-4 text-green-400"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" />
-                </svg>
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-4" aria-label="GE Naturais">
+              <div className="relative w-10 h-10 overflow-hidden rounded-[--radius-sm]">
+                <Image
+                  src="/images/ge-naturais-logo-white.webp"
+                  alt="GE Naturais"
+                  fill
+                  className="object-contain"
+                  sizes="40px"
+                />
               </div>
-              <span className="font-display text-xl text-cream">Naturais</span>
+              <div className="flex flex-col">
+                <span className="font-display text-xl text-cream leading-tight">GE Naturais</span>
+                <span className="text-[10px] text-green-300 tracking-wide">Suplementos Naturais</span>
+              </div>
             </Link>
-            <p className="text-sm text-green-200/80 leading-relaxed mb-1">
-              Para uma vida mais saudavel.
+            <p className="text-sm text-green-200/70 leading-relaxed mb-1">
+              Para uma vida mais saudavel, de verdade.
             </p>
-            <p className="text-sm text-green-200 leading-relaxed max-w-xs mb-5">
-              Seu marketplace de produtos naturais, organicos e artesanais.
-              Conectamos quem produz com amor a quem consome com consciencia.
+            <p className="text-sm text-green-200/50 leading-relaxed max-w-xs mb-5">
+              Suplementos naturais com procedencia rastreavel, curadoria rigorosa e entrega para todo o Brasil. Conectamos ciencia e natureza com a sua saude.
             </p>
 
             {/* Social Media */}
@@ -59,7 +60,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800 text-green-200 hover:bg-green-700 hover:text-cream transition-colors duration-200"
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800 text-green-200 hover:bg-green-700 hover:text-cream hover:scale-110 transition-all duration-300"
               >
                 <svg
                   className="w-5 h-5"
@@ -79,7 +80,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800 text-green-200 hover:bg-green-700 hover:text-cream transition-colors duration-200"
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800 text-green-200 hover:bg-green-700 hover:text-cream hover:scale-110 transition-all duration-300"
               >
                 <svg
                   className="w-5 h-5"
@@ -95,7 +96,7 @@ export function Footer() {
 
           {/* Institucional */}
           <nav aria-label="Institucional">
-            <h3 className="font-display text-base text-cream mb-4">
+            <h3 className="font-display text-base text-cream mb-4 tracking-tight">
               Institucional
             </h3>
             <ul className="space-y-2.5">
@@ -103,7 +104,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-green-200 hover:text-cream transition-colors duration-200"
+                    className="text-sm text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
                   >
                     {link.label}
                   </Link>
@@ -114,7 +115,7 @@ export function Footer() {
 
           {/* Atendimento */}
           <nav aria-label="Atendimento">
-            <h3 className="font-display text-base text-cream mb-4">
+            <h3 className="font-display text-base text-cream mb-4 tracking-tight">
               Atendimento
             </h3>
             <ul className="space-y-2.5">
@@ -122,7 +123,7 @@ export function Footer() {
                 <li key={`${link.label}-${i}`}>
                   <Link
                     href={link.href}
-                    className="text-sm text-green-200 hover:text-cream transition-colors duration-200"
+                    className="text-sm text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
                   >
                     {link.label}
                   </Link>
@@ -133,7 +134,7 @@ export function Footer() {
 
           {/* Categorias */}
           <nav aria-label="Categorias">
-            <h3 className="font-display text-base text-cream mb-4">
+            <h3 className="font-display text-base text-cream mb-4 tracking-tight">
               Categorias
             </h3>
             <ul className="space-y-2.5">
@@ -141,7 +142,7 @@ export function Footer() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-green-200 hover:text-cream transition-colors duration-200"
+                    className="text-sm text-green-200/70 hover:text-cream hover:translate-x-1 inline-block transition-all duration-200"
                   >
                     {link.label}
                   </Link>
@@ -152,93 +153,90 @@ export function Footer() {
         </div>
 
         {/* Security Seals */}
-        <div className="mt-10 pt-8 border-t border-green-800" aria-label="Selos de seguranca e certificacao">
+        <div className="mt-10 pt-8 border-t border-green-800/60" aria-label="Selos de seguranca e certificacao">
           <div className="flex flex-wrap items-center justify-center gap-6 lg:gap-10 mb-8">
             {/* Site Seguro */}
-            <div className="flex items-center gap-2.5 text-green-300">
-              <svg
-                className="w-6 h-6 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0110 0v4" />
-              </svg>
+            <div className="flex items-center gap-2.5 text-green-300 group">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800/60 text-green-300 group-hover:bg-green-800 group-hover:text-cream transition-all duration-300">
+                <svg
+                  className="w-5 h-5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0110 0v4" />
+                </svg>
+              </div>
               <div>
                 <span className="block text-xs font-medium text-green-200">Site Seguro</span>
-                <span className="block text-xs text-green-400">SSL 256-bit</span>
+                <span className="block text-[11px] text-green-400">Certificado SSL 256-bit</span>
               </div>
             </div>
 
             {/* Pagamento Protegido */}
-            <div className="flex items-center gap-2.5 text-green-300">
-              <svg
-                className="w-6 h-6 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
+            <div className="flex items-center gap-2.5 text-green-300 group">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800/60 text-green-300 group-hover:bg-green-800 group-hover:text-cream transition-all duration-300">
+                <svg
+                  className="w-5 h-5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
               <div>
-                <span className="block text-xs font-medium text-green-200">Pagamento Protegido</span>
-                <span className="block text-xs text-green-400">Anti-fraude</span>
+                <span className="block text-xs font-medium text-green-200">Compra Protegida</span>
+                <span className="block text-[11px] text-green-400">Anti-fraude ativo</span>
               </div>
             </div>
 
             {/* Dados Criptografados */}
-            <div className="flex items-center gap-2.5 text-green-300">
-              <svg
-                className="w-6 h-6 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="3" />
-                <path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14" />
-                <path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07" />
-              </svg>
+            <div className="flex items-center gap-2.5 text-green-300 group">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800/60 text-green-300 group-hover:bg-green-800 group-hover:text-cream transition-all duration-300">
+                <svg
+                  className="w-5 h-5 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </div>
               <div>
-                <span className="block text-xs font-medium text-green-200">Dados Criptografados</span>
-                <span className="block text-xs text-green-400">LGPD Compliant</span>
+                <span className="block text-xs font-medium text-green-200">LGPD Compliant</span>
+                <span className="block text-[11px] text-green-400">Dados criptografados</span>
               </div>
             </div>
           </div>
 
           {/* Payment Methods + Copyright */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-green-800">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-green-800/60">
             {/* Payment Methods */}
             <div className="flex items-center gap-3 text-green-300">
               <span className="text-xs text-green-400">Pagamentos:</span>
               <div className="flex items-center gap-2">
-                <span className="px-2 py-1 bg-green-800 rounded text-xs font-medium text-green-200">
-                  PIX
-                </span>
-                <span className="px-2 py-1 bg-green-800 rounded text-xs font-medium text-green-200">
-                  Visa
-                </span>
-                <span className="px-2 py-1 bg-green-800 rounded text-xs font-medium text-green-200">
-                  Mastercard
-                </span>
-                <span className="px-2 py-1 bg-green-800 rounded text-xs font-medium text-green-200">
-                  Elo
-                </span>
-                <span className="px-2 py-1 bg-green-800 rounded text-xs font-medium text-green-200">
-                  Boleto
-                </span>
+                {['PIX', 'Visa', 'Master', 'Elo', 'Boleto'].map((method) => (
+                  <span
+                    key={method}
+                    className="px-2.5 py-1 bg-green-800/50 rounded-[--radius-sm] text-[11px] font-medium text-green-200 hover:bg-green-800 transition-colors duration-200"
+                  >
+                    {method}
+                  </span>
+                ))}
               </div>
             </div>
 
             {/* Copyright */}
-            <p className="text-xs text-green-400">
-              &copy; {currentYear} GE Naturais. Todos os direitos reservados.
+            <p className="text-xs text-green-400/70">
+              &copy; {currentYear} GE Naturais. Todos os direitos reservados. CNPJ: XX.XXX.XXX/0001-XX
             </p>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { formatBRL } from '@/lib/utils'
 import type { YampiProduct } from '@/lib/yampi'
@@ -7,6 +6,7 @@ import type { YampiProduct } from '@/lib/yampi'
 interface ProductCardProps {
   product: YampiProduct
   className?: string
+  index?: number
 }
 
 function StarRating({ rating }: { rating: number }) {
@@ -14,7 +14,7 @@ function StarRating({ rating }: { rating: number }) {
   const hasHalf = rating - fullStars >= 0.5
 
   return (
-    <div className="flex items-center gap-1" aria-label={`${rating} de 5 estrelas`}>
+    <div className="flex items-center gap-1.5" aria-label={`${rating} de 5 estrelas`}>
       <div className="flex items-center gap-px">
         {Array.from({ length: 5 }, (_, i) => (
           <svg
@@ -24,7 +24,7 @@ function StarRating({ rating }: { rating: number }) {
                 ? 'text-earth-500'
                 : i === fullStars && hasHalf
                   ? 'text-earth-300'
-                  : 'text-gray-200'
+                  : 'text-green-100'
             }`}
             fill="currentColor"
             viewBox="0 0 20 20"
@@ -34,7 +34,7 @@ function StarRating({ rating }: { rating: number }) {
           </svg>
         ))}
       </div>
-      <span className="text-xs text-gray-500 font-body ml-0.5">
+      <span className="text-xs text-green-700/60 font-body">
         {rating.toFixed(1)}
       </span>
     </div>
@@ -54,21 +54,19 @@ export function ProductCard({ product, className }: ProductCardProps) {
       : 0
 
   return (
-    <Card
-      className={className}
-      style={{
-        animationFillMode: 'both',
-      }}
+    <article
+      className={`group bg-white rounded-[--radius-xl] overflow-hidden card-hover-lift cursor-pointer ${className || ''}`}
+      style={{ boxShadow: 'var(--shadow-card)' }}
     >
       {/* Image Container */}
-      <div className="relative aspect-square overflow-hidden bg-cream-dark group">
+      <div className="relative aspect-square overflow-hidden bg-cream-dark">
         {firstImage ? (
           <Image
             src={firstImage.url}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-green-50">
@@ -89,25 +87,38 @@ export function ProductCard({ product, className }: ProductCardProps) {
           </div>
         )}
 
+        {/* Hover overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-green-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+
         {/* Discount Badge */}
         {discountPercent > 0 && (
           <div className="absolute top-3 left-3">
-            <Badge variant="sale">-{discountPercent}%</Badge>
+            <Badge variant="sale" className="shadow-sm">-{discountPercent}%</Badge>
           </div>
         )}
 
         {/* Category Badge */}
         {firstCategory && (
           <div className="absolute top-3 right-3">
-            <Badge variant="category">{firstCategory.name}</Badge>
+            <Badge variant="category" className="shadow-sm backdrop-blur-sm bg-cream-dark/90">{firstCategory.name}</Badge>
           </div>
         )}
+
+        {/* Quick add button (appears on hover) */}
+        <div className="absolute bottom-3 left-3 right-3 opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
+          <button
+            type="button"
+            className="w-full py-2.5 rounded-[--radius-md] bg-green-700/95 backdrop-blur-sm text-white text-sm font-medium hover:bg-green-800 transition-colors duration-200 shadow-lg"
+          >
+            Adicionar ao Carrinho
+          </button>
+        </div>
       </div>
 
       {/* Content */}
-      <CardContent className="p-4 space-y-2.5">
-        {/* Product Name */}
-        <h3 className="font-display text-base leading-snug text-green-900 line-clamp-2 min-h-[2.5rem]">
+      <div className="p-4 lg:p-5 space-y-2.5">
+        {/* Product Name - DM Serif Display for premium feel */}
+        <h3 className="font-display text-base lg:text-lg leading-snug text-green-900 line-clamp-2 min-h-[2.75rem] tracking-tight">
           {product.name}
         </h3>
 
@@ -115,25 +126,39 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <StarRating rating={product.rating} />
 
         {/* Pricing */}
-        <div className="space-y-0.5 pt-1">
+        <div className="space-y-1 pt-1">
           {discountPercent > 0 && (
-            <p className="text-xs text-gray-400 line-through font-body">
+            <p className="text-xs text-green-700/40 line-through font-body">
               De {formatBRL(priceSale)}
             </p>
           )}
-          <p className="text-lg font-bold text-green-700 font-body">
-            {formatBRL(priceDiscount > 0 ? priceDiscount : priceSale)}
-          </p>
+          <div className="flex items-baseline gap-2">
+            <p className="text-xl font-bold text-green-700 font-body tracking-tight">
+              {formatBRL(priceDiscount > 0 ? priceDiscount : priceSale)}
+            </p>
+            {discountPercent > 0 && (
+              <span className="text-xs font-medium text-terracotta">
+                {discountPercent}% OFF
+              </span>
+            )}
+          </div>
           {firstSku?.prices?.[0]?.installments &&
             firstSku.prices[0].installments.length > 1 && (
-              <p className="text-xs text-gray-500 font-body">
+              <p className="text-xs text-green-700/60 font-body">
                 ou {firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].quantity}x de{' '}
                 {formatBRL(firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].value)}{' '}
                 sem juros
               </p>
             )}
+          <p className="text-[11px] text-green-600 font-medium flex items-center gap-1">
+            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M2 10h20" />
+            </svg>
+            5% OFF no PIX
+          </p>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   )
 }

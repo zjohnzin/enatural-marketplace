@@ -41,6 +41,7 @@
   --shadow-card: 0 2px 8px rgba(27, 67, 50, 0.06);
   --shadow-card-hover: 0 12px 32px rgba(27, 67, 50, 0.12);
   --shadow-header: 0 1px 4px rgba(27, 67, 50, 0.08);
+  --shadow-premium: 0 20px 40px rgba(27, 67, 50, 0.10), 0 4px 12px rgba(27, 67, 50, 0.06);
 
   /* Radii */
   --radius-sm: 8px;
@@ -57,7 +58,9 @@
   --breakpoint-xl: 1280px;
 }
 
-/* ─── Base Layer ─────────────────────────────────────────────── */
+/* ------------------------------------------------------------------ */
+/*  Base Layer                                                         */
+/* ------------------------------------------------------------------ */
 
 html {
   scroll-behavior: smooth;
@@ -71,7 +74,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Shimmer Animation for Skeleton ─────────────────────────── */
+/* ------------------------------------------------------------------ */
+/*  Typography – Editorial Premium                                     */
+/* ------------------------------------------------------------------ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--color-green-900);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Shimmer Animation for Skeleton                                     */
+/* ------------------------------------------------------------------ */
 
 @keyframes shimmer {
   0% {
@@ -82,12 +98,14 @@ body {
   }
 }
 
-/* ─── Fade In Animation (staggered) ──────────────────────────── */
+/* ------------------------------------------------------------------ */
+/*  Fade In Up Animation (staggered)                                   */
+/* ------------------------------------------------------------------ */
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -95,7 +113,71 @@ body {
   }
 }
 
-/* ─── WhatsApp Pulse Animation ──────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 8px rgba(82, 183, 136, 0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  WhatsApp Pulse Animation                                           */
+/* ------------------------------------------------------------------ */
 
 @keyframes pulse-whatsapp {
   0%, 100% {
@@ -106,7 +188,84 @@ body {
   }
 }
 
-/* ─── Scrollbar Hidden Utility ──────────────────────────────── */
+/* ------------------------------------------------------------------ */
+/*  Scroll-Triggered Animations (IntersectionObserver)                 */
+/* ------------------------------------------------------------------ */
+
+.scroll-fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1),
+              transform var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-fade-up.scroll-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-fade-in {
+  opacity: 0;
+  transition: opacity var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-fade-in.scroll-visible {
+  opacity: 1;
+}
+
+.scroll-slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1),
+              transform var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-slide-left.scroll-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1),
+              transform var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-slide-right.scroll-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1),
+              transform var(--scroll-duration, 600ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-scale.scroll-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card Hover Micro-Interactions                                      */
+/* ------------------------------------------------------------------ */
+
+.card-hover-lift {
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-premium);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Scrollbar Hidden Utility                                           */
+/* ------------------------------------------------------------------ */
 
 .scrollbar-none {
   -ms-overflow-style: none;
@@ -117,6 +276,36 @@ body {
   display: none;
 }
 
+/* ------------------------------------------------------------------ */
+/*  Section Decorative Divider                                         */
+/* ------------------------------------------------------------------ */
+
+.section-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-green-300),
+    transparent
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced Motion                                                     */
+/* ------------------------------------------------------------------ */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -124,5 +313,14 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .scroll-fade-up,
+  .scroll-fade-in,
+  .scroll-slide-left,
+  .scroll-slide-right,
+  .scroll-scale {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

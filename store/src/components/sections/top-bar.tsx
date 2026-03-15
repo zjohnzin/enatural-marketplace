@@ -5,20 +5,23 @@ export function TopBar() {
         <div className="flex items-center justify-center gap-6 sm:gap-10 overflow-x-auto scrollbar-none text-xs sm:text-sm whitespace-nowrap">
           <span className="flex items-center gap-1.5 shrink-0">
             <svg
-              className="w-4 h-4 shrink-0"
+              className="w-4 h-4 shrink-0 text-green-400"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               aria-hidden="true"
             >
-              <path d="M5 12h14M12 5l7 7-7 7" />
+              <rect x="1" y="3" width="15" height="13" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
             </svg>
-            Frete gratis acima de R$150
+            <strong className="font-medium">Frete gratis</strong> acima de R$150
           </span>
-          <span className="flex items-center gap-1.5 shrink-0">
+          <span className="hidden xs:flex items-center gap-1.5 shrink-0">
             <svg
-              className="w-4 h-4 shrink-0"
+              className="w-4 h-4 shrink-0 text-green-400"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -28,21 +31,21 @@ export function TopBar() {
               <rect x="2" y="5" width="20" height="14" rx="2" />
               <path d="M2 10h20" />
             </svg>
-            5% OFF no PIX
+            <strong className="font-medium">5% OFF</strong> no PIX
           </span>
           <span className="flex items-center gap-1.5 shrink-0">
             <svg
-              className="w-4 h-4 shrink-0"
+              className="w-4 h-4 shrink-0 text-green-400"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               aria-hidden="true"
             >
-              <path d="M12 22c4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 4 8 8 12z" />
-              <circle cx="12" cy="10" r="3" />
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
             </svg>
-            100% Produtos Naturais
+            <strong className="font-medium">Compra 100% segura</strong>
           </span>
         </div>
       </div>

@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ProductCard } from '@/components/product/product-card'
 import type { YampiProduct } from '@/lib/yampi'
@@ -13,7 +16,7 @@ function ProductCardSkeleton() {
       {/* Image placeholder */}
       <Skeleton className="aspect-square w-full rounded-none" />
       {/* Content */}
-      <div className="p-4 space-y-3">
+      <div className="p-4 lg:p-5 space-y-3">
         <Skeleton className="h-5 w-3/4" />
         <Skeleton className="h-4 w-1/2" />
         <div className="space-y-1.5 pt-1">
@@ -26,35 +29,106 @@ function ProductCardSkeleton() {
   )
 }
 
+function StaggeredCard({ children, index }: { children: React.ReactNode; index: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    if (prefersReducedMotion) {
+      el.style.opacity = '1'
+      el.style.transform = 'none'
+      return
+    }
+
+    // Set initial state
+    el.style.opacity = '0'
+    el.style.transform = 'translateY(32px)'
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            el.style.transition = 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1)'
+            el.style.opacity = '1'
+            el.style.transform = 'translateY(0)'
+          }, index * 100) // Stagger by 100ms per card
+          observer.unobserve(el)
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [index])
+
+  return <div ref={ref}>{children}</div>
+}
+
 export function ProductGrid({ products, loading = false }: ProductGridProps) {
   return (
-    <section id="produtos" className="py-12 lg:py-16">
+    <section id="produtos" className="py-16 lg:py-24">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="text-center mb-10">
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-green-900 mb-3">
-            Nossos Produtos
+        <div className="text-center mb-12">
+          <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-3">
+            Selecao Premium
+          </span>
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-4 tracking-tight">
+            Os mais desejados da semana
           </h2>
-          <div className="w-16 h-0.5 bg-green-500 mx-auto rounded-full" />
+          <p className="text-sm sm:text-base text-green-800/60 max-w-xl mx-auto leading-relaxed mb-5">
+            Suplementos naturais escolhidos a dedo, com avaliacao real e resultados comprovados por milhares de clientes.
+          </p>
+          <div className="section-divider">
+            <svg
+              className="w-5 h-5 text-green-400"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" />
+            </svg>
+          </div>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
           {loading
             ? Array.from({ length: 8 }, (_, i) => (
                 <ProductCardSkeleton key={i} />
               ))
             : products.map((product, index) => (
-                <div
-                  key={product.id}
-                  className="motion-safe:animate-[fadeInUp_0.4s_ease-out_both]"
-                  style={{
-                    animationDelay: `${index * 80}ms`,
-                  }}
-                >
-                  <ProductCard product={product} />
-                </div>
+                <StaggeredCard key={product.id} index={index}>
+                  <ProductCard product={product} index={index} />
+                </StaggeredCard>
               ))}
+        </div>
+
+        {/* CTA below grid */}
+        <div className="text-center mt-10">
+          <a
+            href="#purchase-path"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-[--radius-md] bg-green-700 text-white font-medium text-sm hover:bg-green-800 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 min-h-[48px]"
+          >
+            Ver Todos os Produtos
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
