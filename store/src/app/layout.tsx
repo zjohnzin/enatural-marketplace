@@ -4,6 +4,8 @@ import { TopBar } from '@/components/sections/top-bar'
 import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { CartProvider } from '@/components/cart/cart-provider'
+import { WhatsAppFloat } from '@/components/sections/whatsapp-float'
+import { CookieBanner } from '@/components/sections/cookie-banner'
 import './globals.css'
 
 const fraunces = Fraunces({
@@ -41,6 +43,8 @@ export default function RootLayout({
           <Header />
           <main>{children}</main>
           <Footer />
+          <WhatsAppFloat />
+          <CookieBanner />
         </CartProvider>
       </body>
     </html>

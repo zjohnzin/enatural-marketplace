@@ -5,7 +5,7 @@ import { getProductDetails } from '@/data/product-details'
 import { getProductReviews } from '@/data/reviews'
 import { formatBRL } from '@/lib/utils'
 import { ProductGallery } from '@/components/product/product-gallery'
-import { KitSelector } from '@/components/product/kit-selector'
+import { ProductPurchaseArea } from '@/components/product/product-purchase-area'
 import { TrustBadges } from '@/components/product/trust-badges'
 import { ProductBenefits } from '@/components/product/product-benefits'
 import { ProductReviews } from '@/components/product/product-reviews'
@@ -195,10 +195,10 @@ export default async function ProductPage({
               </div>
             </div>
 
-            {/* Section 3+4: Kit Selector + CTA */}
+            {/* Section 3+4: Kit Selector + CTA + Sticky CTA */}
             {product.skus && product.skus.length >= 3 && (
               <div className="mb-4">
-                <KitSelector
+                <ProductPurchaseArea
                   skus={product.skus}
                   productName={product.name}
                   productSlug={product.slug}
@@ -210,6 +210,19 @@ export default async function ProductPage({
 
             {/* Section 5: Trust Badges */}
             <TrustBadges showFreeShipping={showFreeShipping} />
+
+            {/* WhatsApp Contextual Button */}
+            <a
+              href={`https://wa.me/5561982306759?text=Ola! Tenho uma duvida sobre o produto ${encodeURIComponent(product.name)}. Pode me ajudar?`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 w-full flex items-center justify-center gap-2 py-3 min-h-[44px] border border-[#25D366]/30 text-[#128C7E] rounded-[--radius-md] text-sm font-medium hover:bg-[#25D366]/5 transition-colors duration-200"
+            >
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+              </svg>
+              Duvida sobre {product.name}? Fale conosco
+            </a>
           </div>
         </div>
 

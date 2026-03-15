@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 import { formatBRL } from '@/lib/utils'
 import { useCart } from '@/components/cart/cart-provider'
@@ -13,6 +13,8 @@ interface KitSelectorProps {
   productSlug: string
   productImage: string
   productId: number
+  onKitChange?: (index: number) => void
+  externalBuyTrigger?: number
 }
 
 const kitLabels: Record<number, { label: string; kitSize: 1 | 3 | 5 }> = {
@@ -27,6 +29,8 @@ export function KitSelector({
   productSlug,
   productImage,
   productId,
+  onKitChange,
+  externalBuyTrigger,
 }: KitSelectorProps) {
   const [selectedIndex, setSelectedIndex] = useState(1) // 3-potes default
   const { dispatch } = useCart()
@@ -60,6 +64,21 @@ export function KitSelector({
     setTimeout(() => setAdding(false), 1000)
   }, [skus, selectedIndex, dispatch, productId, productName, productSlug, productImage])
 
+  // Handle external buy trigger from sticky CTA
+  useEffect(() => {
+    if (externalBuyTrigger && externalBuyTrigger > 0) {
+      handleAddToCart()
+    }
+  }, [externalBuyTrigger, handleAddToCart])
+
+  const handleSelectKit = useCallback(
+    (index: number) => {
+      setSelectedIndex(index)
+      onKitChange?.(index)
+    },
+    [onKitChange]
+  )
+
   if (skus.length < 3) return null
 
   return (
@@ -85,7 +104,7 @@ export function KitSelector({
             <button
               key={sku.id}
               type="button"
-              onClick={() => setSelectedIndex(index)}
+              onClick={() => handleSelectKit(index)}
               className={cn(
                 'relative flex flex-col items-center p-3 sm:p-4 rounded-[--radius-lg] border-2 transition-all duration-200 text-center min-h-[140px]',
                 isSelected

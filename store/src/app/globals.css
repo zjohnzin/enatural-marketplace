@@ -307,6 +307,35 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Z-Index Hierarchy                                                  */
+/*  whatsapp-float: 35                                                 */
+/*  free-shipping-banner: 40                                           */
+/*  sticky-cta: 45                                                     */
+/*  header: 50                                                         */
+/*  cookie-banner: 50                                                  */
+/*  cart-drawer-overlay: 55                                            */
+/*  cart-drawer: 60                                                    */
+/*  toast: 70                                                          */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/*  Mobile Touch Targets (MOB-05)                                      */
+/*  All interactive elements on touch devices >= 44x44px               */
+/* ------------------------------------------------------------------ */
+
+@media (pointer: coarse) {
+  @layer base {
+    button,
+    a,
+    input[type="submit"],
+    [role="button"] {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /*  Reduced Motion                                                     */
 /* ------------------------------------------------------------------ */
 

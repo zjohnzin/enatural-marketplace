@@ -7,7 +7,6 @@ import { Testimonials } from '@/components/sections/testimonials'
 import { HowItWorks } from '@/components/sections/how-it-works'
 import { Newsletter } from '@/components/sections/newsletter'
 import { FAQSection } from '@/components/sections/faq-section'
-import { WhatsAppFloat } from '@/components/sections/whatsapp-float'
 
 export default async function Home() {
   const products = await getProducts()
@@ -22,7 +21,6 @@ export default async function Home() {
       <HowItWorks />
       <Newsletter />
       <FAQSection />
-      <WhatsAppFloat />
     </>
   )
 }
