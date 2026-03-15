@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation & Yampi Integration
 
-- [ ] **FOUND-01**: BFF (Backend-for-Frontend) proxy layer that caches Yampi API responses and respects 30 req/min rate limit
-- [ ] **FOUND-02**: Custom Yampi API typed wrapper (SDK) for products, SKUs, prices, images, kits, categories, stock, shipping
-- [ ] **FOUND-03**: Design system migrated from current brand (DM Serif Display + Outfit, green/terracotta/creme palette, BEM conventions adapted to new stack)
-- [ ] **FOUND-04**: Responsive layout system mobile-first (breakpoints: 375px, 640px, 768px, 1024px)
+- [x] **FOUND-01**: BFF (Backend-for-Frontend) proxy layer that caches Yampi API responses and respects 30 req/min rate limit
+- [x] **FOUND-02**: Custom Yampi API typed wrapper (SDK) for products, SKUs, prices, images, kits, categories, stock, shipping
+- [x] **FOUND-03**: Design system migrated from current brand (DM Serif Display + Outfit, green/terracotta/creme palette, BEM conventions adapted to new stack)
+- [x] **FOUND-04**: Responsive layout system mobile-first (breakpoints: 375px, 640px, 768px, 1024px)
 
 ### Store — Catalog & Navigation
 
@@ -152,10 +152,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
-| FOUND-03 | Phase 1 | Pending |
-| FOUND-04 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
+| FOUND-02 | Phase 1 | Complete |
+| FOUND-03 | Phase 1 | Complete |
+| FOUND-04 | Phase 1 | Complete |
 | STORE-01 | Phase 2 | Pending |
 | STORE-02 | Phase 2 | Pending |
 | STORE-03 | Phase 2 | Pending |
