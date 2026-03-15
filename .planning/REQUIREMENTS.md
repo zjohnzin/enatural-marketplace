@@ -48,7 +48,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### CRO — Loja Principal (trust-first)
 
 - [ ] **CRO-01**: Animated social counters ("+X.000 clientes satisfeitos", "4.8/5 avaliacao") on store and landing pages
-- [ ] **CRO-02**: "Mais Vendido" / "Escolha #1" badges on product cards (configurable per product)
+- [x] **CRO-02**: "Mais Vendido" / "Escolha #1" badges on product cards (configurable per product)
 
 ### CRO — Landing Pages (ads-only, urgency/scarcity)
 
@@ -72,7 +72,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **TRUST-01**: Cookie banner LGPD with granular consent (analytics vs marketing cookies)
 - [ ] **TRUST-02**: Privacy policy and terms of use pages (existing, adapted to new structure)
 - [x] **TRUST-03**: Supplier information visible in footer (razao social, CNPJ, endereco, contato)
-- [ ] **TRUST-04**: All health claims comply with ANVISA IN 28/2018 positive list only (no "cura", "trata", "previne")
+- [x] **TRUST-04**: All health claims comply with ANVISA IN 28/2018 positive list only (no "cura", "trata", "previne")
 
 ### WhatsApp
 
@@ -89,7 +89,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### UX Polish
 
 - [ ] **UX-01**: Skeleton loading (shimmer) on product grids and product page during data fetch
-- [ ] **UX-02**: Scroll animations (fade-in) respecting prefers-reduced-motion
+- [x] **UX-02**: Scroll animations (fade-in) respecting prefers-reduced-motion
 
 ## v2 Requirements
 
@@ -179,7 +179,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MOB-05 | Phase 2 | Complete |
 | MOB-06 | Phase 2 | Pending |
 | CRO-01 | Phase 2 | Pending |
-| CRO-02 | Phase 2 | Pending |
+| CRO-02 | Phase 2 | Complete |
 | CRO-03 | Phase 4 | Pending |
 | CRO-04 | Phase 4 | Pending |
 | CRO-05 | Phase 4 | Pending |
@@ -194,7 +194,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRUST-01 | Phase 2 | Complete |
 | TRUST-02 | Phase 2 | Pending |
 | TRUST-03 | Phase 2 | Complete |
-| TRUST-04 | Phase 2 | Pending |
+| TRUST-04 | Phase 2 | Complete |
 | WHATS-01 | Phase 2 | Pending |
 | WHATS-02 | Phase 2 | Pending |
 | YAMPI-01 | Phase 2 | Pending |
@@ -202,7 +202,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | YAMPI-03 | Phase 2 | Pending |
 | YAMPI-04 | Phase 2 | Pending |
 | UX-01 | Phase 2 | Pending |
-| UX-02 | Phase 2 | Pending |
+| UX-02 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 48 total
