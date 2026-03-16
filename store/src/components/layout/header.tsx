@@ -406,8 +406,8 @@ export function Header() {
         <div
           ref={mobileSearchRef}
           className={cn(
-            'lg:hidden overflow-hidden transition-all duration-300 relative',
-            showSearch ? 'max-h-20 pb-4' : 'max-h-0'
+            'lg:hidden transition-all duration-300 relative',
+            showSearch ? 'max-h-20 pb-4 overflow-visible' : 'max-h-0 overflow-hidden'
           )}
         >
           <div className="relative">

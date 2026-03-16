@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Politica de Privacidade | Ge Naturais',
+  title: 'Política de Privacidade | GE Naturais',
   description:
     'Saiba como a GE Naturais trata e protege seus dados pessoais, em conformidade com a LGPD.',
   robots: 'noindex',
@@ -18,10 +18,10 @@ export default function PrivacidadePage() {
             Legal
           </span>
           <h1 className="font-display text-3xl sm:text-4xl text-green-900 tracking-tight mb-3">
-            Politica de Privacidade
+            Política de Privacidade
           </h1>
           <p className="text-sm text-green-700/60">
-            Ultima atualizacao: marco de 2026
+            Última atualização: março de 2026
           </p>
           <div className="section-divider mt-6">
             <svg
@@ -38,9 +38,9 @@ export default function PrivacidadePage() {
         {/* Content */}
         <div className="space-y-8 text-green-900/80 leading-relaxed">
           <p>
-            A <strong className="text-green-900">GE Naturais</strong> (&quot;nos&quot;, &quot;nosso&quot;) esta
-            comprometida com a privacidade e a protecao dos seus dados pessoais,
-            em conformidade com a Lei Geral de Protecao de Dados (Lei n. 13.709/2018 -- LGPD).
+            A <strong className="text-green-900">GE Naturais</strong> (&quot;nós&quot;, &quot;nosso&quot;) está
+            comprometida com a privacidade e a proteção dos seus dados pessoais,
+            em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
           </p>
 
           <section>
@@ -53,17 +53,17 @@ export default function PrivacidadePage() {
             <ul className="list-disc pl-6 space-y-2">
               <li>
                 <strong>Dados fornecidos voluntariamente:</strong> nome, e-mail e
-                conteudo da mensagem quando voce entra em contato conosco ou se
+                conteúdo da mensagem quando você entra em contato conosco ou se
                 cadastra para receber novidades.
               </li>
               <li>
-                <strong>Dados de navegacao:</strong> endereco IP, tipo de
-                dispositivo, paginas visitadas e interacoes basicas com o site,
+                <strong>Dados de navegação:</strong> endereço IP, tipo de
+                dispositivo, páginas visitadas e interações básicas com o site,
                 inclusive por cookies essenciais.
               </li>
               <li>
-                <strong>Dados de preferencia:</strong> respostas ao banner de
-                cookies e interesses demonstrados por interacoes no catalogo.
+                <strong>Dados de preferência:</strong> respostas ao banner de
+                cookies e interesses demonstrados por interações no catálogo.
               </li>
             </ul>
           </section>
@@ -75,20 +75,20 @@ export default function PrivacidadePage() {
             <p className="mb-3">Utilizamos seus dados para:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                Responder solicitacoes enviadas por canais de contato e
+                Responder solicitações enviadas por canais de contato e
                 atendimento;
               </li>
               <li>
-                Enviar comunicacoes de marketing e novidades, somente com seu
+                Enviar comunicações de marketing e novidades, somente com seu
                 consentimento;
               </li>
               <li>
-                Melhorar a experiencia de navegacao, desempenho e usabilidade do
+                Melhorar a experiência de navegação, desempenho e usabilidade do
                 site;
               </li>
-              <li>Cumprir obrigacoes legais e regulatorias aplicaveis;</li>
+              <li>Cumprir obrigações legais e regulatórias aplicáveis;</li>
               <li>
-                Prevenir abusos e reforcar a seguranca da navegacao.
+                Prevenir abusos e reforçar a segurança da navegação.
               </li>
             </ul>
           </section>
@@ -98,10 +98,10 @@ export default function PrivacidadePage() {
               3. Base legal
             </h2>
             <p>
-              O tratamento dos seus dados e fundamentado em: (a) consentimento --
-              envio de newsletter e cookies opcionais; (b) interesse legitimo --
-              seguranca, prevencao de abusos e melhoria da navegacao; (c)
-              cumprimento de obrigacao legal, quando aplicavel.
+              O tratamento dos seus dados é fundamentado em: (a) consentimento —
+              envio de newsletter e cookies opcionais; (b) interesse legítimo —
+              segurança, prevenção de abusos e melhoria da navegação; (c)
+              cumprimento de obrigação legal, quando aplicável.
             </p>
           </section>
 
@@ -112,21 +112,21 @@ export default function PrivacidadePage() {
             <p className="mb-3">Seus dados podem ser compartilhados com:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                Provedores de hospedagem e infraestrutura necessarios para manter
-                o site disponivel;
+                Provedores de hospedagem e infraestrutura necessários para manter
+                o site disponível;
               </li>
               <li>
-                Ferramentas de analise e desempenho, quando ativadas com seu
+                Ferramentas de análise e desempenho, quando ativadas com seu
                 consentimento;
               </li>
               <li>
-                Plataformas de contato, quando voce escolhe iniciar atendimento
+                Plataformas de contato, quando você escolhe iniciar atendimento
                 por canais externos como WhatsApp;
               </li>
               <li>Autoridades governamentais, quando exigido por lei.</li>
             </ul>
             <p className="mt-3 font-medium text-green-900">
-              Nao vendemos seus dados pessoais a terceiros.
+              Não vendemos seus dados pessoais a terceiros.
             </p>
           </section>
 
@@ -135,9 +135,9 @@ export default function PrivacidadePage() {
               5. Cookies
             </h2>
             <p>
-              Utilizamos cookies essenciais para funcionamento basico do site e,
+              Utilizamos cookies essenciais para funcionamento básico do site e,
               quando autorizado, cookies de desempenho para entender como a
-              navegacao acontece. Voce pode gerenciar suas preferencias pelo
+              navegação acontece. Você pode gerenciar suas preferências pelo
               banner exibido em sua primeira visita ou limpando os dados do
               navegador.
             </p>
@@ -145,14 +145,14 @@ export default function PrivacidadePage() {
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              6. Retencao de dados
+              6. Retenção de dados
             </h2>
             <p>
-              Mantemos seus dados pelo tempo necessario para cumprir as
+              Mantemos seus dados pelo tempo necessário para cumprir as
               finalidades descritas ou conforme exigido por lei. Dados de
-              marketing sao removidos ou anonimizados quando voce solicita
-              descadastro. Logs tecnicos e preferencias de navegacao sao mantidos
-              apenas pelo periodo razoavel para operacao e seguranca do site.
+              marketing são removidos ou anonimizados quando você solicita
+              descadastro. Logs técnicos e preferências de navegação são mantidos
+              apenas pelo período razoável para operação e segurança do site.
             </p>
           </section>
 
@@ -160,16 +160,16 @@ export default function PrivacidadePage() {
             <h2 className="font-display text-xl text-green-900 mb-3">
               7. Seus direitos (LGPD, Art. 18)
             </h2>
-            <p className="mb-3">Voce tem direito a:</p>
+            <p className="mb-3">Você tem direito a:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Confirmar a existencia de tratamento dos seus dados;</li>
+              <li>Confirmar a existência de tratamento dos seus dados;</li>
               <li>Acessar seus dados;</li>
               <li>
                 Corrigir dados incompletos, inexatos ou desatualizados;
               </li>
               <li>
-                Solicitar anonimizacao, bloqueio ou eliminacao de dados
-                desnecessarios;
+                Solicitar anonimização, bloqueio ou eliminação de dados
+                desnecessários;
               </li>
               <li>Solicitar a portabilidade dos dados;</li>
               <li>Revogar o consentimento a qualquer momento;</li>
@@ -182,7 +182,7 @@ export default function PrivacidadePage() {
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              8. Encarregado de Protecao de Dados (DPO)
+              8. Encarregado de Proteção de Dados (DPO)
             </h2>
             <p>
               Nosso DPO pode ser contactado pelo e-mail:{' '}
@@ -198,13 +198,13 @@ export default function PrivacidadePage() {
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              9. Alteracoes nesta politica
+              9. Alterações nesta política
             </h2>
             <p>
-              Podemos atualizar esta politica periodicamente. Em caso de
-              alteracoes materiais, notificaremos por e-mail ou via banner no
-              site. O uso continuado da plataforma apos as alteracoes implica
-              aceitacao da nova versao.
+              Podemos atualizar esta política periodicamente. Em caso de
+              alterações materiais, notificaremos por e-mail ou via banner no
+              site. O uso continuado da plataforma após as alterações implica
+              aceitação da nova versão.
             </p>
           </section>
 
@@ -213,7 +213,7 @@ export default function PrivacidadePage() {
               10. Contato
             </h2>
             <p>
-              GE Naturais --{' '}
+              GE Naturais —{' '}
               <a
                 href="mailto:privacidade@genaturais.com.br"
                 className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"
