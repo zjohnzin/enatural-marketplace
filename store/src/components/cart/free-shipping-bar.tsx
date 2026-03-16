@@ -28,22 +28,15 @@ export function FreeShippingBar({ variant }: FreeShippingBarProps) {
 
   if (variant === 'banner') {
     return (
-      <div className="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
-        <div className="bg-green-700 text-white text-center py-1.5 px-4">
-          <p className="text-xs font-medium">
+      <div className="sticky top-[88px] lg:top-[116px] left-0 right-0 z-40 transition-all duration-300">
+        <div className="bg-green-700 text-white text-center py-1 px-4">
+          <p className="text-xs font-medium leading-tight">
             {isFree ? (
               <>Parabens! Voce ganhou <strong>FRETE GRATIS!</strong></>
             ) : (
               <>Falta <strong>{formatBRL(remaining)}</strong> para <strong>FRETE GRATIS!</strong></>
             )}
           </p>
-          {/* Slim progress bar */}
-          <div className="mt-1 mx-auto max-w-xs h-1 rounded-full bg-green-900/30 overflow-hidden">
-            <div
-              className="h-full bg-white rounded-full transition-all duration-500 ease-out"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
         </div>
       </div>
     )

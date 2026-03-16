@@ -1,10 +1,35 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 export function WhatsAppFloat() {
   const [shiftUp, setShiftUp] = useState(false)
   const [showTooltip, setShowTooltip] = useState(false)
+  const pathname = usePathname()
+
+  // Detect product page and extract product name from the h1
+  const [productName, setProductName] = useState<string | null>(null)
+  const isProductPage = pathname.startsWith('/produto/')
+
+  useEffect(() => {
+    if (!isProductPage) {
+      setProductName(null)
+      return
+    }
+    // Read product name from page h1
+    const h1 = document.querySelector('article h1')
+    if (h1?.textContent) {
+      setProductName(h1.textContent.trim())
+    }
+  }, [pathname, isProductPage])
+
+  // Build WhatsApp message based on context
+  const waMessage = productName
+    ? `Ola! Tenho uma duvida sobre o produto ${productName}. Pode me ajudar?`
+    : 'Ola! Gostaria de saber mais sobre os produtos GE Naturais.'
+
+  const waUrl = `https://wa.me/5561982306759?text=${encodeURIComponent(waMessage)}`
 
   // Listen for sticky CTA visibility to shift position
   useEffect(() => {
@@ -43,7 +68,7 @@ export function WhatsAppFloat() {
 
     const hideTimer = setTimeout(() => {
       setShowTooltip(false)
-    }, 10000) // hide after 10s total (5s show + 5s visible)
+    }, 10000)
 
     return () => {
       clearTimeout(showTimer)
@@ -66,18 +91,18 @@ export function WhatsAppFloat() {
         aria-hidden={!showTooltip}
       >
         <div className="bg-green-900 text-white text-sm px-3 py-1.5 rounded-[--radius-md] shadow-lg">
-          Precisa de ajuda?
+          {productName ? `Duvida sobre ${productName}?` : 'Precisa de ajuda?'}
           <div className="absolute top-full right-5 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-green-900" />
         </div>
       </div>
 
       {/* WhatsApp button */}
       <a
-        href="https://wa.me/5561982306759?text=Ola! Gostaria de saber mais sobre os produtos Ge Naturais."
+        href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Precisa de ajuda? Fale conosco no WhatsApp!"
-        title="Precisa de ajuda? Fale conosco!"
+        aria-label={productName ? `Duvida sobre ${productName}? Fale conosco no WhatsApp!` : 'Precisa de ajuda? Fale conosco no WhatsApp!'}
+        title={productName ? `Duvida sobre ${productName}?` : 'Precisa de ajuda? Fale conosco!'}
         className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 motion-safe:animate-[pulse-whatsapp_2s_ease-in-out_3]"
       >
         <svg

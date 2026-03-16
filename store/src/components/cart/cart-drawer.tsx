@@ -70,8 +70,8 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
         aria-modal="true"
         aria-label="Carrinho de compras"
         className={`
-          fixed top-0 right-0 bottom-0 z-[60]
-          w-full sm:w-[420px] bg-cream
+          fixed top-0 right-0 z-[60]
+          w-full sm:w-[420px] h-[100dvh] bg-cream
           shadow-[-8px_0_24px_rgba(0,0,0,0.12)]
           transition-transform duration-300 ease-in-out
           flex flex-col

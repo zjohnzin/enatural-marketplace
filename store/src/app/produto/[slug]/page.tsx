@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import { getProduct, getProducts, type YampiProduct } from '@/lib/yampi'
 import { getProductDetails } from '@/data/product-details'
 import { getProductReviews } from '@/data/reviews'
-import { formatBRL } from '@/lib/utils'
 import { ProductGallery } from '@/components/product/product-gallery'
 import { ProductPurchaseArea } from '@/components/product/product-purchase-area'
 import { TrustBadges } from '@/components/product/trust-badges'
@@ -95,15 +94,6 @@ export default async function ProductPage({
     )
   }
 
-  // Price info
-  const firstSku = product.skus?.[0]
-  const priceSale = firstSku?.price_sale ?? 0
-  const priceDiscount = firstSku?.price_discount ?? 0
-  const discountPercent =
-    priceSale > 0 && priceDiscount > 0 && priceDiscount < priceSale
-      ? Math.round((1 - priceDiscount / priceSale) * 100)
-      : 0
-
   // Free shipping check
   const threeKitPrice = product.skus?.[1]?.price_discount ?? 0
   const freeShippingThreshold = Number(
@@ -168,34 +158,9 @@ export default async function ProductPage({
                 </span>
               </div>
 
-              {/* Price De/Por */}
-              <div className="space-y-1">
-                {discountPercent > 0 && (
-                  <p className="text-sm text-green-700/40 line-through">
-                    De {formatBRL(priceSale)}
-                  </p>
-                )}
-                <div className="flex items-baseline gap-3">
-                  <span className="text-3xl font-bold text-green-700 font-body tracking-tight">
-                    {formatBRL(priceDiscount > 0 ? priceDiscount : priceSale)}
-                  </span>
-                  {discountPercent > 0 && (
-                    <span className="text-sm font-semibold text-white bg-terracotta px-2 py-0.5 rounded-full">
-                      {discountPercent}% OFF
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-green-600 font-medium flex items-center gap-1">
-                  <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <rect x="2" y="5" width="20" height="14" rx="2" />
-                    <path d="M2 10h20" />
-                  </svg>
-                  5% OFF no PIX
-                </p>
-              </div>
             </div>
 
-            {/* Section 3+4: Kit Selector + CTA + Sticky CTA */}
+            {/* Section 3+4: Price + Kit Selector + CTA + Sticky CTA */}
             {product.skus && product.skus.length >= 3 && (
               <div className="mb-4">
                 <ProductPurchaseArea

@@ -64,8 +64,8 @@ export function Footer() {
                 href="https://www.instagram.com/enatural_br/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800 text-green-200 hover:bg-green-700 hover:text-cream hover:scale-110 transition-all duration-300"
+                aria-label="Siga a GE Naturais no Instagram"
+                className="flex items-center justify-center w-12 h-12 sm:w-10 sm:h-10 rounded-full bg-green-800 text-green-200 hover:bg-green-700 hover:text-cream hover:scale-110 transition-all duration-300"
               >
                 <svg
                   className="w-5 h-5"

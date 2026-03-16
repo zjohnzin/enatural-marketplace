@@ -65,35 +65,53 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
     <div>
       {/* Controls Row */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-8">
-        {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 w-full sm:w-auto">
-          <button
-            type="button"
-            onClick={() => setActiveCategory(null)}
-            className={cn(
-              'px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 min-h-[36px]',
-              activeCategory === null
-                ? 'bg-green-700 text-white shadow-sm'
-                : 'bg-white text-green-800 border border-green-200 hover:border-green-400 hover:bg-green-50'
-            )}
+        {/* Category Filter — Dropdown on mobile, tabs on sm+ */}
+        <div className="w-full sm:w-auto">
+          {/* Mobile: Select dropdown */}
+          <select
+            value={activeCategory ?? ''}
+            onChange={(e) => setActiveCategory(e.target.value ? Number(e.target.value) : null)}
+            aria-label="Filtrar por categoria"
+            className="sm:hidden w-full h-10 px-4 rounded-full border border-green-200 bg-white text-sm text-green-800 focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500 transition-all duration-200 appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232D6A4F%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M6%209l6%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:12px] bg-[right_12px_center] bg-no-repeat"
           >
-            Todos
-          </button>
-          {categories.map((cat) => (
+            <option value="">Todas as categorias</option>
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>
+                {cat.name}
+              </option>
+            ))}
+          </select>
+
+          {/* Desktop: Pill tabs */}
+          <div className="hidden sm:flex items-center gap-2">
             <button
-              key={cat.id}
               type="button"
-              onClick={() => setActiveCategory(cat.id)}
+              onClick={() => setActiveCategory(null)}
               className={cn(
                 'px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 min-h-[36px]',
-                activeCategory === cat.id
+                activeCategory === null
                   ? 'bg-green-700 text-white shadow-sm'
                   : 'bg-white text-green-800 border border-green-200 hover:border-green-400 hover:bg-green-50'
               )}
             >
-              {cat.name}
+              Todos
             </button>
-          ))}
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
+                className={cn(
+                  'px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200 min-h-[36px]',
+                  activeCategory === cat.id
+                    ? 'bg-green-700 text-white shadow-sm'
+                    : 'bg-white text-green-800 border border-green-200 hover:border-green-400 hover:bg-green-50'
+                )}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Spacer */}
