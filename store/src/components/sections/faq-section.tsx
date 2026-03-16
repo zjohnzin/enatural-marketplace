@@ -59,7 +59,7 @@ export function FAQSection() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
             Tudo o que voce precisa saber antes de comprar
           </h2>
-          <p className="text-sm sm:text-base text-green-800/60 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
             Respondemos as duvidas mais comuns sobre frete, pagamento, qualidade e devolucao para que voce compre com total tranquilidade.
           </p>
         </ScrollAnimate>
@@ -85,7 +85,7 @@ export function FAQSection() {
                     onClick={() => toggleItem(index)}
                     className={cn(
                       'flex items-center justify-between w-full px-5 py-4 lg:px-6 lg:py-5 text-left min-h-[44px]',
-                      'text-sm sm:text-base font-medium text-green-900',
+                      'text-base sm:text-lg font-medium text-green-900',
                       'hover:bg-green-50/50 transition-colors duration-200',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-green-500'
                     )}
@@ -124,7 +124,7 @@ export function FAQSection() {
                     aria-labelledby={`faq-question-${index}`}
                   >
                     <div className="px-5 pb-4 lg:px-6 lg:pb-5">
-                      <p className="text-sm sm:text-base text-green-800/70 leading-relaxed">
+                      <p className="text-base text-green-800/70 leading-relaxed">
                         {item.answer}
                       </p>
                     </div>
@@ -144,7 +144,7 @@ export function FAQSection() {
             href="https://wa.me/5561982306759"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[--radius-md] bg-green-700 text-white text-sm font-medium hover:bg-green-800 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 min-h-[44px]"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-[--radius-md] bg-green-700 text-white text-base font-medium hover:bg-green-800 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 min-h-[44px]"
           >
             <svg
               className="w-5 h-5"

@@ -81,7 +81,7 @@ export function PurchasePath() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
             Encontre o caminho mais rapido ate seu produto ideal
           </h2>
-          <p className="text-sm sm:text-base text-green-800/60 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
             Filtre por objetivo, dieta ou faixa de preco. Cada atalho foi pensado para reduzir sua indecisao e acelerar a compra.
           </p>
         </ScrollAnimate>
@@ -121,10 +121,10 @@ export function PurchasePath() {
                       {card.eyebrow}
                     </span>
                   </div>
-                  <strong className="block font-display text-base lg:text-lg text-green-900 mb-2 tracking-tight">
+                  <strong className="block font-display text-lg lg:text-xl font-semibold text-green-900 mb-2 tracking-tight">
                     {card.title}
                   </strong>
-                  <span className="text-sm text-green-700/60 leading-relaxed block">
+                  <span className="text-sm lg:text-base text-green-700/60 leading-relaxed block">
                     {card.description}
                   </span>
                 </Component>

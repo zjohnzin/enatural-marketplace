@@ -74,7 +74,7 @@ export function Testimonials() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
             Quem experimenta, recomenda e volta
           </h2>
-          <p className="text-sm sm:text-base text-green-800/60 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
             Historias reais de clientes que transformaram sua rotina de bem-estar com os suplementos GE Naturais.
           </p>
         </ScrollAnimate>
@@ -100,7 +100,7 @@ export function Testimonials() {
 
                 <StarRating count={testimonial.stars} />
 
-                <blockquote className="mt-3 mb-5 text-sm sm:text-base text-green-900/90 leading-relaxed relative z-10">
+                <blockquote className="mt-3 mb-5 text-base text-green-900/90 leading-relaxed relative z-10">
                   &ldquo;{testimonial.quote}&rdquo;
                 </blockquote>
 

@@ -94,7 +94,7 @@ export function Newsletter() {
           </ScrollAnimate>
 
           <ScrollAnimate animation="fade-up" delay={100}>
-            <p className="text-sm sm:text-base text-green-800/60 mb-5 leading-relaxed">
+            <p className="text-base sm:text-lg text-green-800/60 mb-5 leading-relaxed">
               Cadastre seu melhor e-mail e receba um cupom exclusivo. Aproveite para conhecer nossos suplementos com desconto especial.
             </p>
           </ScrollAnimate>
