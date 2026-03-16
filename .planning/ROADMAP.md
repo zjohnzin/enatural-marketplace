@@ -51,8 +51,8 @@ Plans:
 - [x] 02-00-PLAN.md -- Wave 0: Test infrastructure (Playwright e2e stubs + cart reducer unit test stubs)
 - [x] 02-01-PLAN.md -- Cart system foundation (types, reducer, utils, CartProvider, extended mock data with reviews/benefits/badges)
 - [x] 02-02-PLAN.md -- Product catalog page + product detail page (gallery, kit selector, benefits, reviews, trust badges, related products)
-- [ ] 02-03-PLAN.md -- Cart UI (mini cart drawer, full cart page, coupon, free shipping, toast, checkout redirect, BFF routes)
-- [ ] 02-04-PLAN.md -- Mobile UX polish, trust/compliance (cookie banner, legal pages, footer), WhatsApp, Yampi dashboard docs
+- [x] 02-03-PLAN.md -- Cart UI (mini cart drawer, full cart page, coupon, free shipping, toast, checkout redirect, BFF routes)
+- [x] 02-04-PLAN.md -- Mobile UX polish, trust/compliance (cookie banner, legal pages, footer), WhatsApp, Yampi dashboard docs
 
 ### Phase 3: Tracking Infrastructure
 **Goal**: Every user action in the purchase funnel (view, add to cart, checkout, purchase) is tracked by all ad platforms with LGPD-compliant consent, so ad campaigns can be optimized with reliable conversion data

@@ -72,7 +72,7 @@ Each task was committed atomically:
 1. **Task 1: Create Playwright e2e test stubs** - `4a53037` (test)
 2. **Task 2: Cart reducer unit test stubs** - Already existed (commits `3c50e7d` and `9ff5471` from prior session)
 
-**Plan metadata:** [pending final commit]
+**Plan metadata:** `6c26137` (docs: complete plan)
 
 ## Files Created/Modified
 - `store/tests/catalog.spec.ts` - STORE-01 browse catalog, STORE-02 search (2 stubs)
