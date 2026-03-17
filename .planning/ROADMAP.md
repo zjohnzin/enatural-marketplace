@@ -14,8 +14,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation + Yampi SDK** - Next.js project, BFF proxy with caching, Yampi typed SDK, design system migration, responsive layout system
 - [x] **Phase 2: Core Store + Purchase Funnel** - Complete storefront: catalog, product pages, cart, checkout redirect, mobile UX, trust elements, WhatsApp, UX polish, Yampi dashboard config (completed 2026-03-15)
-- [ ] **Phase 3: Tracking Infrastructure** - LGPD consent gate, unified data layer (GTM), all client-side pixels (Meta, GA4, Google Ads, TikTok), UTM passthrough, end-to-end verification
-- [ ] **Phase 4: CRO Landing Pages** - Modular landing page template system for ad traffic with urgency/scarcity triggers (countdown, stock indicator, purchase pop-up)
+- [ ] **Phase 3: Yampi Real Integration** - Connect real Yampi API, gradually replace mock data with real products/prices/stock/categories, real checkout redirect, BFF proxy with live data
+- [ ] **Phase 4: Tracking Infrastructure** - LGPD consent gate, unified data layer (GTM), all client-side pixels (Meta, GA4, Google Ads, TikTok), UTM passthrough, end-to-end verification (deferred — ad platform accounts not yet created)
+- [ ] **Phase 5: CRO Landing Pages** - Modular landing page template system for ad traffic with urgency/scarcity triggers (countdown, stock indicator, purchase pop-up)
 
 ## Phase Details
 
@@ -54,9 +55,24 @@ Plans:
 - [x] 02-03-PLAN.md -- Cart UI (mini cart drawer, full cart page, coupon, free shipping, toast, checkout redirect, BFF routes)
 - [x] 02-04-PLAN.md -- Mobile UX polish, trust/compliance (cookie banner, legal pages, footer), WhatsApp, Yampi dashboard docs
 
-### Phase 3: Tracking Infrastructure
-**Goal**: Every user action in the purchase funnel (view, add to cart, checkout, purchase) is tracked by all ad platforms with LGPD-compliant consent, so ad campaigns can be optimized with reliable conversion data
+### Phase 3: Yampi Real Integration
+**Goal**: The store fetches real product data from Yampi API (products, prices, stock, categories, images) through the BFF proxy, replacing all mock data gradually, and checkout redirects to Yampi with real cart data
 **Depends on**: Phase 2
+**Requirements**: YAMPI-01, YAMPI-02, YAMPI-03, STORE-01
+**Success Criteria** (what must be TRUE):
+  1. Product catalog page displays real products from Yampi API with correct names, prices, images, and categories
+  2. Product detail pages show real Yampi data (description, SKUs, stock availability, pricing tiers)
+  3. Cart and checkout redirect work with real Yampi product IDs and SKUs
+  4. BFF proxy caches Yampi responses and respects rate limits (30 req/min) under normal traffic
+  5. Graceful fallback when Yampi API is unavailable (error states, not broken pages)
+**Plans**: TBD
+
+Plans:
+- (to be planned via /gsd:plan-phase 3)
+
+### Phase 4: Tracking Infrastructure
+**Goal**: Every user action in the purchase funnel (view, add to cart, checkout, purchase) is tracked by all ad platforms with LGPD-compliant consent, so ad campaigns can be optimized with reliable conversion data
+**Depends on**: Phase 3
 **Requirements**: TRACK-01, TRACK-02, TRACK-03, TRACK-04, TRACK-05, TRACK-06, TRACK-07
 **Success Criteria** (what must be TRUE):
   1. No tracking pixels fire until user explicitly accepts cookies via the LGPD consent banner -- rejecting blocks all marketing/analytics scripts
@@ -64,14 +80,14 @@ Plans:
   3. Adding to cart fires AddToCart across all platforms; initiating checkout fires InitiateCheckout (Meta) and begin_checkout (GA4/Google Ads) -- all events visible in respective platform debug tools
   4. UTM parameters from the original ad click are captured, persisted in sessionStorage, and passed through to Yampi Checkout so purchase attribution traces back to the campaign
   5. All pixel events flow through a single unified data layer (GTM) -- no direct pixel calls from application code
-**Plans**: TBD
+**Plans**: TBD (deferred — ad platform accounts not yet created)
 
 Plans:
-- [ ] 03-01: LGPD consent gate, GTM data layer, all client-side pixels (Meta, GA4, Google Ads, TikTok), UTM capture and passthrough
+- [ ] 04-01: LGPD consent gate, GTM data layer, all client-side pixels (Meta, GA4, Google Ads, TikTok), UTM capture and passthrough
 
-### Phase 4: CRO Landing Pages
+### Phase 5: CRO Landing Pages
 **Goal**: Each ad campaign can direct traffic to a dedicated, high-conversion landing page with urgency/scarcity triggers, built from reusable modular sections that can be A/B tested
-**Depends on**: Phase 3
+**Depends on**: Phase 4
 **Requirements**: CRO-03, CRO-04, CRO-05, CRO-06
 **Success Criteria** (what must be TRUE):
   1. A landing page for a specific product can be assembled from modular sections (hero, benefits, social proof, offer with CTA, FAQ) without touching shared store code
@@ -81,16 +97,17 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 04-01: Landing page template system with modular sections, urgency/scarcity CRO components (countdown, stock meter, purchase pop-up)
+- [ ] 05-01: Landing page template system with modular sections, urgency/scarcity CRO components (countdown, stock meter, purchase pop-up)
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + Yampi SDK | 3/3 | Complete | 2026-03-15 |
-| 2. Core Store + Purchase Funnel | 5/5 | Complete   | 2026-03-15 |
-| 3. Tracking Infrastructure | 0/1 | Not started | - |
-| 4. CRO Landing Pages | 0/1 | Not started | - |
+| 2. Core Store + Purchase Funnel | 5/5 | Complete | 2026-03-15 |
+| 3. Yampi Real Integration | 0/? | Not started | - |
+| 4. Tracking Infrastructure | 0/? | Deferred | - |
+| 5. CRO Landing Pages | 0/? | Deferred | - |

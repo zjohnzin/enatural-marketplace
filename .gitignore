@@ -5,14 +5,16 @@
 .claude/
 .mcp.json
 
-# Subpastas de projetos
-Projetos/
+# Legacy vanilla site
+_legacy/
 
 # System files
 Thumbs.db
 .DS_Store
 desktop.ini
-nul
+
+# Playwright MCP
+.playwright-mcp/
 
 # Logs
 *.log
@@ -28,6 +30,12 @@ node_modules/
 # IDE
 .vscode/
 .idea/
+
+# Python virtual env
+store/.venv/
+
+# Test results
+store/test-results/
 
 # Dev artifacts
 docs/browser-validation.spec.js

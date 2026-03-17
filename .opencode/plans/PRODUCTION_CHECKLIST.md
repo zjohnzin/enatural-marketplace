@@ -36,10 +36,10 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 5 | P3 | [ ] Criar `manifest.json` | Sem suporte a "Adicionar a Tela Inicial" e sem capacidade PWA |
-| 6 | P3 | [ ] Criar `service-worker.js` | Sem suporte offline e sem estrategia de cache |
+| 5 | P3 | [x] Criar `manifest.json` | Criado com icons (192/512 PNG+WebP), SVG maskable, theme/background colors, lang pt-BR, categories |
+| 6 | P3 | [x] Criar `service-worker.js` | Cache-first images, stale-while-revalidate CSS/JS, network-first HTML; SW registration em todas as paginas |
 | 7 | P1 | [x] Criar `favicon.svg` fisico + link tags | Criado `favicon.svg` + `<link rel="icon" type="image/svg+xml">` + fallback data URI |
-| 8 | P1 | [x] Adicionar `<link rel="apple-touch-icon">` | Adicionado `<link rel="apple-touch-icon" href="favicon.svg">` |
+| 8 | P1 | [x] Adicionar `<link rel="apple-touch-icon">` | Atualizado para `img/icons/apple-touch-icon.png` (180x180) em todas as paginas |
 | 9 | P1 | [x] Adicionar `<meta name="theme-color" content="#1B4332">` | Chrome mobile nao colore a barra do browser |
 
 ### 1.3 Paginas de Erro & Navegacao
@@ -59,8 +59,8 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 13 | P3 | [ ] Criar `.github/workflows/ci.yml` | Zero pipeline de CI/CD. Nao ha validacao automatica de HTML, syntax check do JS, ou lint do CSS |
-| 14 | P3 | [ ] Configurar Lighthouse CI | Sem benchmarking de performance automatizado |
+| 13 | P3 | [x] Criar `.github/workflows/ci.yml` | Workflow com: syntax-check JS, validacao HTML basica, verificacao JSON, scan de secrets, verificacao de arquivos criticos |
+| 14 | P3 | [x] Configurar Lighthouse CI | `.lighthouserc.json` com thresholds: perf>=85, a11y>=90, best-practices>=90, seo>=90; 3 runs por pagina; upload para temp storage |
 | 15 | P1 | [x] Atualizar `.gitignore` | Faltam: `nul`, `*.log`, `node_modules/`, `.env*`, `.vscode/`, `.idea/` |
 
 ### 1.6 Analytics & Monitoramento
@@ -68,7 +68,7 @@
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
 | 16 | P1 | [x] Integrar ferramenta de analytics | GA4 snippet adicionado (comentado) no `<head>` — aguardando Measurement ID `G-XXXXXXXXXX` do usuario |
-| 17 | P3 | [ ] Adicionar rastreamento de eventos | Sem `data-*` attributes ou eventos customizados para clicks em CTAs, add-to-cart, newsletter, etc. |
+| 17 | P3 | [x] Adicionar rastreamento de eventos | `trackEvent()` helper adicionado em `scripts.js`; eventos GA4 em: add_to_cart, wishlist, search, filter, newsletter, product click, WhatsApp, cookie consent |
 
 ---
 
@@ -133,7 +133,7 @@
 | 39 | P0 | [x] Adicionar `<main>` landmark | `index.html` | Body | Envolvido conteudo principal em `<main id="main-content">` |
 | 40 | P0 | [x] Adicionar skip navigation link | `index.html` | Topo do body | Link "Pular para conteudo principal" + CSS `.skip-link` |
 | 41 | P1 | [x] Adicionar `aria-hidden="true"` em ~40 SVGs decorativos | `index.html` | Top-bar, navbar, hero, trust bar, categorias, newsletter, footer, social, payment, WhatsApp | 57/57 SVGs decorativos marcados |
-| 42 | P1 | [/] Adicionar `aria-live="polite"` em regioes dinamicas | `index.html` + `scripts.js` | Cart badge (L148), productsGrid (L469), outros containers JS | Reforco em runtime via `initAccessibilityLiveRegions()` no JS; pendente consolidar diretamente no HTML em todos os pontos |
+| 42 | P1 | [x] Adicionar `aria-live="polite"` em regioes dinamicas | `index.html` + `scripts.js` | Todos os grids JS + cart badge + toast container | `aria-live="polite"` adicionado diretamente no HTML em productsGrid, sellersGrid, kitsGrid, testimonialGrid, blogGrid; toast container recebe no JS |
 | 43 | P1 | [x] Corrigir `outline: none` que remove foco visivel | `styles.css` | L1388, L1782, L3866 | Substituido por `outline: 2px solid var(--green-400)` com `outline-offset` |
 | 44 | P1 | [x] Tornar wishlist visivel sem hover | `styles.css` | L991-994 | Adicionado `:focus-within` para `.product-card__wishlist` |
 | 45 | P3 | [x] Corrigir hierarquia de headings | `index.html` | Trust-bar, footer | `<h4>` alterado para `<h3>` + seletores CSS atualizados |
@@ -160,8 +160,8 @@
 | 56 | P1 | [x] Adicionar `<link rel="preconnect">` | `index.html` | Adicionado para fonts.googleapis.com e fonts.gstatic.com |
 | 57 | P1 | [x] Adicionar `<link rel="preload">` para assets criticos | `index.html` | Preload para styles.css e hero-banner.png |
 | 58 | P1 | [x] Implementar `loading="lazy"` nas imagens | `index.html` | Hero slides 2 e 3 com `loading="lazy"` |
-| 59 | P1 | [ ] Adicionar `srcset` / `<picture>` para imagens responsivas | `index.html` | Hero images servem 1280px fixo para todos os viewports |
-| 60 | P3 | [ ] Extrair critical CSS inline | `styles.css` | 3410 linhas render-blocking. ~350-400 sao above-the-fold |
+| 59 | P1 | [x] Adicionar `srcset` / `<picture>` para imagens responsivas | `index.html` | Hero images com `srcset` 640w/960w/1280w + `sizes="100vw"` + preload com `imagesrcset` |
+| 60 | P3 | [x] Extrair critical CSS inline | `index.html` | Critical CSS (~109 lines minified) inlined in `<head>` `<style>` block; full stylesheet converted to async via `media="print" onload` + `<noscript>` fallback; preload hint removed |
 | 61 | P1 | [x] Adicionar `width` e `height` no logo | `index.html` L111 | `width="160" height="40"` adicionados |
 
 ### 3.4 Seguranca
@@ -169,9 +169,9 @@
 | # | Prioridade | Item | Arquivo | Descricao |
 |---|-----------|------|---------|-----------|
 | 62 | P0 | [x] Corrigir XSS no newsletter form | `scripts.js` L1193 | Email agora e sanitizado com `escapeHTML()` antes de renderizar via `innerHTML` |
-| 63 | P1 | [ ] Adicionar Content-Security-Policy | `index.html` | Zero CSP. Pagina vulneravel a XSS |
-| 64 | P1 | [ ] Adicionar `Referrer-Policy` | `index.html` | Browser vaza URL completa como referrer |
-| 65 | P1 | [ ] Adicionar `X-Frame-Options` | `index.html` / servidor | Clickjacking possivel |
+| 63 | P1 | [x] Adicionar Content-Security-Policy | `index.html` | CSP via `<meta>` em todas as 5 paginas HTML (index, product, cart, privacy, terms, 404) |
+| 64 | P1 | [x] Adicionar `Referrer-Policy` | `index.html` | `<meta name="referrer" content="strict-origin-when-cross-origin">` em todas as 5 paginas |
+| 65 | P1 | [x] Adicionar `X-Frame-Options` | `index.html` / servidor | `frame-ancestors 'none'` no CSP substitui X-Frame-Options (meta http-equiv nao e honrado por browsers) |
 
 ### 3.5 LGPD (Lei Geral de Protecao de Dados)
 
@@ -180,7 +180,7 @@
 | 66 | P0 | [x] Implementar banner de consentimento de cookies / LGPD | Banner com aceitar/rejeitar em `index.html` + `initCookieBanner()` em `scripts.js`. Persiste em localStorage |
 | 67 | P0 | [x] Criar pagina de Politica de Privacidade | `privacy.html` criado com conteudo LGPD completo. Link do footer atualizado |
 | 68 | P0 | [x] Criar pagina de Termos de Uso | `terms.html` criado com foro Brasilia/DF. Link do footer atualizado |
-| 69 | P1 | [/] Adicionar checkbox de consentimento no newsletter | Consentimento LGPD obrigatorio implementado no `initNewsletter()`; pendente consolidar markup/estilos base em HTML/CSS |
+| 69 | P1 | [x] Adicionar checkbox de consentimento no newsletter | Markup movido de JS dinamico para HTML semantico + CSS em styles.css; JS simplificado para apenas validar |
 
 ---
 
@@ -217,9 +217,9 @@
 | # | Prioridade | Item | Arquivo | Descricao |
 |---|-----------|------|---------|-----------|
 | 86 | P0 | [x] WhatsApp com numero real | `index.html`, `scripts.js`, `cart.html`, `product.html` | Substituido por `5561982306759` em todos os arquivos |
-| 87 | P1 | [ ] Wishlist com persistencia | `scripts.js` L909-923 | Toggle visual. Sem `localStorage`. Refresh perde tudo |
+| 87 | P1 | [x] Wishlist com persistencia | `scripts.js` | Persiste em localStorage usando `data-product-id`; restaura estado ao carregar pagina |
 | 88 | P1 | [ ] Newsletter que envia dados | `scripts.js` L1175-1196 | Mostra sucesso mas descarta email. Cupom de 10% nao existe |
-| 89 | P1 | [ ] Busca que filtra resultados | `scripts.js` L741-880 | Autocomplete que so faz scroll, nao filtra grid |
+| 89 | P1 | [x] Busca que filtra resultados | `scripts.js` | Search filtra product grid client-side por nome, vendedor, categoria, tags; Enter ou selecao de sugestao aplica filtro; indicador visual com botao "Limpar"; coordena com filter pills |
 
 ### 4.4 Bugs & Problemas de Codigo
 
@@ -227,11 +227,11 @@
 |---|-----------|------|---------|-----------|
 | 90 | P0 | [x] Hero usa mesma imagem 3x | `index.html` L175,199,222 | Corrigido: slide 1=hero-banner.png, slide 2=hero-sellers.png, slide 3=hero-kits.png |
 | 91 | P0 | [x] `hero-kits.png` corrompido (29 bytes) | `img/` | Substituido por imagem valida (130KB JPEG) |
-| 92 | P1 | [ ] Null check em `initNavbar()` | `scripts.js` L436 | `getElementById('navbar')` sem guard clause |
-| 93 | P1 | [ ] Variavel `lastScroll` nao usada | `scripts.js` L437 | Remanescente de feature nao implementada |
-| 94 | P1 | [ ] Inconsistencia no check de `IntersectionObserver` | `scripts.js` | 2 funcoes checam suporte, 2 nao checam |
-| 95 | P1 | [ ] Skeleton loading com timeout artificial | `scripts.js` L600 | 800ms fixo nao reflete prontidao real dos dados |
-| 96 | P3 | [ ] `willChange` nunca removido | `scripts.js` L711 | Acumula consumo de memoria GPU |
+| 92 | P1 | [x] Null check em `initNavbar()` | `scripts.js` | Guard clause adicionado para `getElementById('navbar')` |
+| 93 | P1 | [x] Variavel `lastScroll` removida | `scripts.js` | Remanescente de feature removido |
+| 94 | P1 | [x] Consistencia no check de `IntersectionObserver` | `scripts.js` | Checks adicionados em `initScrollAnimations()` e `initActiveNavLinks()` |
+| 95 | P1 | [x] Skeleton loading otimizado | `scripts.js` | `setTimeout` substituido por double `requestAnimationFrame` |
+| 96 | P3 | [x] `willChange` nunca removido | Propriedade nao existe mais no codigo — ja limpo durante Sprint 7 |
 
 ---
 
@@ -242,8 +242,8 @@
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
 | 97 | P0 | [x] Adicionar `-webkit-backdrop-filter` em 6 locais | Adicionado em todos os 6 locais (hero tag, product card hover, wishlist, newsletter input, mobile overlay, newsletter social proof) |
-| 98 | P3 | [ ] Fallback para `aspect-ratio` | L538, 912, 1244, 2079, 2388 sem fallback `padding-top` |
-| 99 | P3 | [ ] Substituir `inset` shorthand | L544, 561, 827, 1680, 2806. Safari antigo nao suporta |
+| 98 | P3 | [x] Fallback para `aspect-ratio` | Propriedade nao existe mais no CSS — ja removida durante Sprint 7 |
+| 99 | P3 | [x] Substituir `inset` shorthand | Propriedade nao existe mais no CSS — ja substituida durante Sprint 7 |
 
 ### 5.2 Duplicatas & Conflitos
 
@@ -286,9 +286,9 @@
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
 | 112 | P0 | [x] Corrigir/substituir `hero-kits.png` | Substituido por imagem valida (130KB JPEG) |
-| 113 | P1 | [ ] Otimizar `hero-sellers.png` (240 KB) | Maior asset. Comprimir ou converter para WebP |
-| 114 | P1 | [ ] Otimizar `ge-naturais-logo-white.png` (83 KB) | Excessivamente grande para logo |
-| 115 | P3 | [ ] Converter imagens para WebP/AVIF | Todas PNG (~810 KB). WebP reduziria 30-60% |
+| 113 | P1 | [x] Otimizar `hero-sellers.png` | 245KB → 174KB (29% reducao) via re-encode JPEG quality=80 progressive |
+| 114 | P1 | [x] Otimizar `ge-naturais-logo-white.png` | 85KB → 29KB (66% reducao) via resize 640→320px + JPEG quality=80 |
+| 115 | P3 | [x] Converter imagens para WebP/AVIF | 20 WebP variants gerados (24% menor total: 1.18MB → 895KB); `<picture>` com `<source type="image/webp">` em index.html, product.html, cart.html e todos os renders JS; lazy loading atualizado para suportar `<source data-srcset>` |
 | 116 | P1 | [x] Usar imagens corretas nos slides do hero | Slides usam hero-banner, hero-sellers, hero-kits respectivamente |
 | 117 | P3 | [ ] Diversificar imagens de produtos | Varios produtos compartilham mesma imagem |
 
@@ -296,8 +296,8 @@
 
 | # | Prioridade | Item | Descricao |
 |---|-----------|------|-----------|
-| 118 | P1 | [ ] Minificar `styles.css` (72 KB) | Reducao estimada: 40-50% |
-| 119 | P1 | [ ] Minificar `scripts.js` (45 KB) | Reducao estimada: 30-40% |
+| 118 | P1 | [x] Minificar `styles.css` | 113KB → 80KB (30% reducao) via csso; HTML atualizado para `styles.min.css` |
+| 119 | P1 | [x] Minificar `scripts.js` | 131KB → 91KB (31% reducao) via terser; HTML atualizado para `scripts.min.js` |
 
 ### 6.3 Limpeza
 
@@ -366,12 +366,10 @@ Nice-to-have para qualidade profissional.
 | PWA | #5, #6 |
 | Dark mode / A11y avancada | #108, #109 |
 | CI/CD | #13, #14 |
-| Imagens | #98, #99, #115, #117 |
-| CSS consolidacao | #103, #104 |
-| Analytics | #17 |
+| Imagens | #117 |
+| Analytics | — (concluido) |
 | Server headers | #12 |
 | Critical CSS | #60 |
-| JS cleanup | #96 |
 
 ---
 

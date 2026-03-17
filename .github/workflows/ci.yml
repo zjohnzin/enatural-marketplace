@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax-check JavaScript
+        run: node --check scripts.js
+
+      - name: Validate HTML (basic)
+        run: |
+          # Check for common HTML issues
+          echo "Checking for unclosed tags and basic structure..."
+          for file in index.html product.html cart.html privacy.html terms.html 404.html; do
+            if [ -f "$file" ]; then
+              echo "  ✓ $file exists"
+              # Verify DOCTYPE
+              head -1 "$file" | grep -qi "doctype" || echo "  ⚠ $file missing DOCTYPE"
+              # Verify lang attribute
+              grep -q 'lang="pt-BR"' "$file" || echo "  ⚠ $file missing lang=pt-BR"
+            else
+              echo "  ✗ $file NOT FOUND"
+              exit 1
+            fi
+          done
+
+      - name: Validate JSON files
+        run: |
+          for file in manifest.json; do
+            if [ -f "$file" ]; then
+              node -e "JSON.parse(require('fs').readFileSync('$file','utf8')); console.log('  ✓ $file is valid JSON')"
+            fi
+          done
+
+      - name: Check for secrets in code
+        run: |
+          echo "Scanning for potential secrets..."
+          # Check for hardcoded API keys, tokens, passwords
+          if grep -rn "sk_live\|sk_test\|AKIA\|password\s*=\s*['\"]" \
+            --include="*.js" --include="*.html" --include="*.css" --include="*.json" \
+            --exclude-dir=node_modules --exclude-dir=.git .; then
+            echo "⚠ Potential secrets found!"
+            exit 1
+          fi
+          echo "  ✓ No secrets detected"
+
+      - name: Verify critical files exist
+        run: |
+          for file in index.html styles.min.css scripts.min.js manifest.json \
+                      service-worker.js favicon.svg robots.txt sitemap.xml; do
+            [ -f "$file" ] && echo "  ✓ $file" || { echo "  ✗ $file MISSING"; exit 1; }
+          done
+
+  lighthouse:
+    name: Lighthouse CI
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli
+
+      - name: Run Lighthouse CI
+        run: lhci autorun
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+
+      - name: Upload Lighthouse results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-results
+          path: .lighthouseci/
+          retention-days: 30

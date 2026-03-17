@@ -1,0 +1,28 @@
+{
+  "name": "ge-naturais-backend",
+  "version": "1.0.0",
+  "description": "Backend API for GE Naturais Marketplace - Yampi + Appmax + Supabase",
+  "main": "api/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check api/index.js && node --check lib/yampi-client.js && node --check lib/appmax-client.js && node --check lib/supabase.js && node --check lib/auth-middleware.js && node --check lib/webhook-validator.js && node --check lib/validators.js",
+    "lint": "npm run check"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "@supabase/supabase-js": "^2.39.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "jsonwebtoken": "^9.0.2",
+    "joi": "^17.11.0"
+  },
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  },
+  "private": true,
+  "license": "UNLICENSED"
+}
