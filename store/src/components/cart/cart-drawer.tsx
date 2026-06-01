@@ -81,7 +81,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-green-100 shrink-0">
           <h2 className="text-lg font-display font-semibold text-green-900">
-            Seu Carrinho
+            O Seu Carrinho
             {itemCount > 0 && (
               <span className="ml-2 text-sm font-body font-normal text-green-600">
                 ({itemCount} {itemCount === 1 ? 'item' : 'itens'})
@@ -112,10 +112,10 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               </svg>
             </div>
             <h3 className="text-lg font-display font-semibold text-green-900 mb-2">
-              Seu carrinho esta vazio
+              O seu carrinho está vazio
             </h3>
             <p className="text-sm text-green-600 mb-6">
-              Descubra nossos produtos naturais e comece a cuidar da sua saude.
+              Descubra os nossos produtos naturais e comece a cuidar da sua saúde.
             </p>
             <Link
               href="/produtos"
@@ -158,7 +158,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
-                    Redirecionando...
+                    A redirecionar...
                   </>
                 ) : (
                   'Finalizar Compra'
@@ -171,7 +171,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 onClick={onClose}
                 className="w-full text-center text-sm text-green-600 hover:text-green-700 underline transition-colors duration-150 py-1"
               >
-                Continuar Comprando
+                Continuar a comprar
               </button>
             </div>
           </>

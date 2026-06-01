@@ -2,7 +2,7 @@
 
 /**
  * FreeShippingBar -- Progress bar showing how close the customer is
- * to free shipping.
+ * to free shipping (portes grátis).
  *
  * Two variants:
  *   - 'drawer' (inside mini cart): full progress bar with text
@@ -32,9 +32,9 @@ export function FreeShippingBar({ variant }: FreeShippingBarProps) {
         <div className="bg-green-700 text-white text-center py-1 px-4">
           <p className="text-xs font-medium leading-tight">
             {isFree ? (
-              <>Parabens! Voce ganhou <strong>FRETE GRATIS!</strong></>
+              <>Parabéns! Ganhou <strong>PORTES GRÁTIS!</strong></>
             ) : (
-              <>Falta <strong>{formatBRL(remaining)}</strong> para <strong>FRETE GRATIS!</strong></>
+              <>Faltam <strong>{formatBRL(remaining)}</strong> para <strong>PORTES GRÁTIS!</strong></>
             )}
           </p>
         </div>
@@ -48,12 +48,12 @@ export function FreeShippingBar({ variant }: FreeShippingBarProps) {
       <p className="text-sm text-green-800 text-center mb-2">
         {isFree ? (
           <span className="font-semibold text-green-700">
-            Parabens! Voce ganhou FRETE GRATIS!
+            Parabéns! Ganhou PORTES GRÁTIS!
           </span>
         ) : (
           <>
-            Falta <strong className="text-green-700">{formatBRL(remaining)}</strong> para{' '}
-            <strong className="text-green-700">FRETE GRATIS!</strong>
+            Faltam <strong className="text-green-700">{formatBRL(remaining)}</strong> para{' '}
+            <strong className="text-green-700">PORTES GRÁTIS!</strong>
           </>
         )}
       </p>

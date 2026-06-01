@@ -176,7 +176,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
                 <rect x="2" y="5" width="20" height="14" rx="2" />
                 <path d="M2 10h20" />
               </svg>
-              5% OFF no PIX
+              5% de desconto em pagamento imediato
             </p>
           </div>
         </div>

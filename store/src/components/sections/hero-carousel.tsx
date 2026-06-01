@@ -22,7 +22,7 @@ interface HeroSlide {
 
 const slides: HeroSlide[] = [
   {
-    tag: 'Suplementacao Natural de Verdade',
+    tag: 'Suplementação Natural a Sério',
     tagIcon: (
       <svg
         width="14"
@@ -34,28 +34,28 @@ const slides: HeroSlide[] = [
         <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" />
       </svg>
     ),
-    title: 'Sua saude merece o que a natureza tem de melhor',
+    title: 'A sua saúde merece o que a natureza tem de melhor',
     subtitle:
-      'Descubra suplementos com procedencia rastreavel, formulacoes de alta concentracao e resultados que voce sente no corpo. Frete gratis acima de R$150 e 5% OFF no PIX.',
+      'Descubra suplementos com proveniência rastreável, formulações de alta concentração e resultados que sente no corpo. Portes grátis acima de R$150 e 5% de desconto no pagamento.',
     ctas: [
       { label: 'Ver Mais Vendidos', href: '#produtos', variant: 'primary' },
       {
-        label: 'Montar Meu Kit com Desconto',
+        label: 'Montar o Meu Kit com Desconto',
         href: '#kits',
         variant: 'secondary',
       },
     ],
     benefits: [
-      'Frete gratis acima de R$150',
-      '5% OFF no PIX',
-      'Devolucao garantida em 7 dias',
+      'Portes grátis acima de R$150',
+      '5% de desconto no pagamento',
+      'Devolução garantida em 7 dias',
     ],
     image: '/images/hero/hero-slide-1.png',
     gradient: 'from-green-800 to-green-900',
     headingLevel: 'h1',
   },
   {
-    tag: 'Curadoria com Ciencia e Transparencia',
+    tag: 'Curadoria com Ciência e Transparência',
     tagIcon: (
       <svg
         width="14"
@@ -67,12 +67,12 @@ const slides: HeroSlide[] = [
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       </svg>
     ),
-    title: 'Cada produto selecionado por especialistas que voce pode confiar',
+    title: 'Cada produto selecionado por especialistas em quem pode confiar',
     subtitle:
-      'Mais de 12.000 clientes satisfeitos comprovam: aqui voce encontra suplementos com avaliacao real, certificacao de origem e entrega rapida para todo o Brasil.',
+      'Mais de 12.000 clientes satisfeitos comprovam: aqui encontra suplementos com avaliação real, certificação de origem e entrega rápida para todo o país.',
     ctas: [
       {
-        label: 'Explorar Catalogo Completo',
+        label: 'Explorar Catálogo Completo',
         href: '#produtos',
         variant: 'primary',
       },
@@ -94,9 +94,9 @@ const slides: HeroSlide[] = [
         <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" />
       </svg>
     ),
-    title: 'Kits prontos com ate 25% OFF para quem quer resultados de verdade',
+    title: 'Kits prontos com até 25% de desconto para quem quer resultados a sério',
     subtitle:
-      'Combine os suplementos favoritos da GE Naturais em ofertas exclusivas. Mais economia, menos indecisao, resultados mais rapidos.',
+      'Combine os suplementos favoritos da GE Naturais em ofertas exclusivas. Mais poupança, menos indecisão, resultados mais rápidos.',
     ctas: [
       { label: 'Ver Kits Promocionais', href: '#kits', variant: 'primary' },
     ],

@@ -49,7 +49,7 @@ export function CookieBanner() {
       <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
         <div className="flex-1 min-w-0">
           <p className="text-sm text-green-900 leading-relaxed">
-            Usamos cookies para melhorar sua experiencia.{' '}
+            Utilizamos cookies para melhorar a sua experiência.{' '}
             <Link
               href="/privacidade"
               className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"

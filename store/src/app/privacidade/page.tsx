@@ -4,7 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Política de Privacidade | GE Naturais',
   description:
-    'Saiba como a GE Naturais trata e protege seus dados pessoais, em conformidade com a LGPD.',
+    'Saiba como a GE Naturais trata e protege os seus dados pessoais, em conformidade com o RGPD.',
   robots: 'noindex',
 }
 
@@ -40,21 +40,21 @@ export default function PrivacidadePage() {
           <p>
             A <strong className="text-green-900">GE Naturais</strong> (&quot;nós&quot;, &quot;nosso&quot;) está
             comprometida com a privacidade e a proteção dos seus dados pessoais,
-            em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
+            em conformidade com o Regulamento Geral sobre a Proteção de Dados (Regulamento (UE) 2016/679 — RGPD).
           </p>
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              1. Dados que coletamos
+              1. Dados que recolhemos
             </h2>
             <p className="mb-3">
-              Coletamos os seguintes tipos de dados ao utilizar nossa plataforma:
+              Recolhemos os seguintes tipos de dados ao utilizar a nossa plataforma:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
                 <strong>Dados fornecidos voluntariamente:</strong> nome, e-mail e
-                conteúdo da mensagem quando você entra em contato conosco ou se
-                cadastra para receber novidades.
+                conteúdo da mensagem quando entra em contacto connosco ou se
+                regista para receber novidades.
               </li>
               <li>
                 <strong>Dados de navegação:</strong> endereço IP, tipo de
@@ -72,21 +72,21 @@ export default function PrivacidadePage() {
             <h2 className="font-display text-xl text-green-900 mb-3">
               2. Finalidade do tratamento
             </h2>
-            <p className="mb-3">Utilizamos seus dados para:</p>
+            <p className="mb-3">Utilizamos os seus dados para:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                Responder solicitações enviadas por canais de contato e
+                Responder a solicitações enviadas por canais de contacto e
                 atendimento;
               </li>
               <li>
-                Enviar comunicações de marketing e novidades, somente com seu
+                Enviar comunicações de marketing e novidades, apenas com o seu
                 consentimento;
               </li>
               <li>
                 Melhorar a experiência de navegação, desempenho e usabilidade do
                 site;
               </li>
-              <li>Cumprir obrigações legais e regulatórias aplicáveis;</li>
+              <li>Cumprir obrigações legais e regulamentares aplicáveis;</li>
               <li>
                 Prevenir abusos e reforçar a segurança da navegação.
               </li>
@@ -98,7 +98,7 @@ export default function PrivacidadePage() {
               3. Base legal
             </h2>
             <p>
-              O tratamento dos seus dados é fundamentado em: (a) consentimento —
+              O tratamento dos seus dados fundamenta-se em: (a) consentimento —
               envio de newsletter e cookies opcionais; (b) interesse legítimo —
               segurança, prevenção de abusos e melhoria da navegação; (c)
               cumprimento de obrigação legal, quando aplicável.
@@ -107,26 +107,26 @@ export default function PrivacidadePage() {
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              4. Compartilhamento de dados
+              4. Partilha de dados
             </h2>
-            <p className="mb-3">Seus dados podem ser compartilhados com:</p>
+            <p className="mb-3">Os seus dados podem ser partilhados com:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                Provedores de hospedagem e infraestrutura necessários para manter
+                Fornecedores de alojamento e infraestrutura necessários para manter
                 o site disponível;
               </li>
               <li>
-                Ferramentas de análise e desempenho, quando ativadas com seu
+                Ferramentas de análise e desempenho, quando ativadas com o seu
                 consentimento;
               </li>
               <li>
-                Plataformas de contato, quando você escolhe iniciar atendimento
-                por canais externos como WhatsApp;
+                Plataformas de contacto, quando opta por iniciar atendimento
+                por canais externos como o WhatsApp;
               </li>
               <li>Autoridades governamentais, quando exigido por lei.</li>
             </ul>
             <p className="mt-3 font-medium text-green-900">
-              Não vendemos seus dados pessoais a terceiros.
+              Não vendemos os seus dados pessoais a terceiros.
             </p>
           </section>
 
@@ -135,10 +135,10 @@ export default function PrivacidadePage() {
               5. Cookies
             </h2>
             <p>
-              Utilizamos cookies essenciais para funcionamento básico do site e,
-              quando autorizado, cookies de desempenho para entender como a
-              navegação acontece. Você pode gerenciar suas preferências pelo
-              banner exibido em sua primeira visita ou limpando os dados do
+              Utilizamos cookies essenciais para o funcionamento básico do site e,
+              quando autorizado, cookies de desempenho para perceber como a
+              navegação acontece. Pode gerir as suas preferências através do
+              banner apresentado na sua primeira visita ou ao limpar os dados do
               navegador.
             </p>
           </section>
@@ -148,35 +148,40 @@ export default function PrivacidadePage() {
               6. Retenção de dados
             </h2>
             <p>
-              Mantemos seus dados pelo tempo necessário para cumprir as
-              finalidades descritas ou conforme exigido por lei. Dados de
-              marketing são removidos ou anonimizados quando você solicita
-              descadastro. Logs técnicos e preferências de navegação são mantidos
-              apenas pelo período razoável para operação e segurança do site.
+              Mantemos os seus dados pelo tempo necessário para cumprir as
+              finalidades descritas ou conforme exigido por lei. Os dados de
+              marketing são removidos ou anonimizados quando solicita o
+              cancelamento da subscrição. Os registos técnicos e as preferências de
+              navegação são mantidos apenas pelo período razoável para a operação e
+              a segurança do site.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              7. Seus direitos (LGPD, Art. 18)
+              7. Os seus direitos (RGPD, Artigos 15.º a 22.º)
             </h2>
-            <p className="mb-3">Você tem direito a:</p>
+            <p className="mb-3">Tem direito a:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>Confirmar a existência de tratamento dos seus dados;</li>
-              <li>Acessar seus dados;</li>
+              <li>Aceder aos seus dados;</li>
               <li>
-                Corrigir dados incompletos, inexatos ou desatualizados;
+                Retificar dados incompletos, inexatos ou desatualizados;
               </li>
               <li>
-                Solicitar anonimização, bloqueio ou eliminação de dados
+                Solicitar a limitação do tratamento ou o apagamento de dados
                 desnecessários;
               </li>
               <li>Solicitar a portabilidade dos dados;</li>
-              <li>Revogar o consentimento a qualquer momento;</li>
-              <li>Opor-se ao tratamento que viole a LGPD.</li>
+              <li>Retirar o consentimento a qualquer momento;</li>
+              <li>Opor-se ao tratamento que viole o RGPD.</li>
+              <li>
+                Apresentar reclamação à autoridade de controlo, a CNPD (Comissão
+                Nacional de Proteção de Dados).
+              </li>
             </ul>
             <p className="mt-3">
-              Para exercer seus direitos, entre em contato pelo e-mail abaixo.
+              Para exercer os seus direitos, entre em contacto pelo e-mail abaixo.
             </p>
           </section>
 
@@ -185,12 +190,12 @@ export default function PrivacidadePage() {
               8. Encarregado de Proteção de Dados (DPO)
             </h2>
             <p>
-              Nosso DPO pode ser contactado pelo e-mail:{' '}
+              O nosso DPO pode ser contactado pelo e-mail:{' '}
               <a
-                href="mailto:privacidade@genaturais.com.br"
+                href="mailto:privacidade@realdesign.tech"
                 className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"
               >
-                privacidade@genaturais.com.br
+                privacidade@realdesign.tech
               </a>
               .
             </p>
@@ -202,31 +207,31 @@ export default function PrivacidadePage() {
             </h2>
             <p>
               Podemos atualizar esta política periodicamente. Em caso de
-              alterações materiais, notificaremos por e-mail ou via banner no
-              site. O uso continuado da plataforma após as alterações implica
-              aceitação da nova versão.
+              alterações substanciais, notificaremos por e-mail ou através de
+              banner no site. A utilização continuada da plataforma após as
+              alterações implica a aceitação da nova versão.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              10. Contato
+              10. Contacto
             </h2>
             <p>
               GE Naturais —{' '}
               <a
-                href="mailto:privacidade@genaturais.com.br"
+                href="mailto:privacidade@realdesign.tech"
                 className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"
               >
-                privacidade@genaturais.com.br
+                privacidade@realdesign.tech
               </a>
               <br />
               WhatsApp:{' '}
               <a
-                href="https://wa.me/5561982306759"
+                href="https://wa.me/351926585686"
                 className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"
               >
-                +55 61 98230-6759
+                +351 926 585 686
               </a>
             </p>
           </section>

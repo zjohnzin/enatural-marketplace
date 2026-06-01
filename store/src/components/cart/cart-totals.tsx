@@ -27,16 +27,16 @@ export function CartTotals() {
       {/* Coupon discount (only when applied) */}
       {state.couponCode && state.couponDiscount > 0 && (
         <div className="flex justify-between text-green-600">
-          <span>Desconto cupom</span>
+          <span>Desconto cupão</span>
           <span className="text-green-600">-{formatBRL(state.couponDiscount)}</span>
         </div>
       )}
 
       {/* Shipping */}
       <div className="flex justify-between text-green-700">
-        <span>Frete</span>
+        <span>Portes de envio</span>
         <span className={isFreeShipping ? 'font-semibold text-green-600' : ''}>
-          {isFreeShipping ? 'Gratis' : 'Calculado no checkout'}
+          {isFreeShipping ? 'Grátis' : 'Calculado no checkout'}
         </span>
       </div>
 

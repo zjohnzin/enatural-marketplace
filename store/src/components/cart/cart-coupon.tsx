@@ -3,7 +3,7 @@
 /**
  * CartCoupon -- Collapsible coupon input with validation.
  *
- * Collapsed: "Tem cupom?" link
+ * Collapsed: "Tem cupão?" link
  * Expanded: Input + "Aplicar" button
  * When coupon applied: Shows code + "Remover" link
  *
@@ -57,10 +57,10 @@ export function CartCoupon({ defaultExpanded = false }: CartCouponProps) {
         setCode('')
         setError('')
       } else {
-        setError(data.error || 'Cupom invalido')
+        setError(data.error || 'Cupão inválido')
       }
     } catch {
-      setError('Erro ao validar cupom. Tente novamente.')
+      setError('Erro ao validar cupão. Tente novamente.')
     } finally {
       setLoading(false)
     }
@@ -81,7 +81,7 @@ export function CartCoupon({ defaultExpanded = false }: CartCouponProps) {
             <path d="M20 6L9 17l-5-5" />
           </svg>
           <span className="text-sm font-medium text-green-700">
-            Cupom: <strong>{state.couponCode}</strong>
+            Cupão: <strong>{state.couponCode}</strong>
           </span>
         </div>
         <button
@@ -103,7 +103,7 @@ export function CartCoupon({ defaultExpanded = false }: CartCouponProps) {
         onClick={() => setExpanded(true)}
         className="text-sm text-green-600 hover:text-green-700 underline transition-colors duration-150 py-1"
       >
-        Tem cupom?
+        Tem cupão?
       </button>
     )
   }
@@ -122,8 +122,8 @@ export function CartCoupon({ defaultExpanded = false }: CartCouponProps) {
           onKeyDown={(e) => {
             if (e.key === 'Enter') handleApply()
           }}
-          placeholder="Digite seu cupom"
-          aria-label="Codigo do cupom"
+          placeholder="Introduza o seu cupão"
+          aria-label="Código do cupão"
           className="flex-1 h-10 px-3 text-sm border border-green-200 rounded-[--radius-sm] bg-white text-green-900 placeholder:text-green-400 focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500 transition-all duration-200"
           disabled={loading}
         />
@@ -133,7 +133,7 @@ export function CartCoupon({ defaultExpanded = false }: CartCouponProps) {
           disabled={loading || !code.trim()}
           className="h-10 px-4 text-sm font-medium bg-green-700 text-white rounded-[--radius-sm] hover:bg-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 whitespace-nowrap"
         >
-          {loading ? 'Validando...' : 'Aplicar'}
+          {loading ? 'A validar...' : 'Aplicar'}
         </button>
       </div>
       {error && (

@@ -6,32 +6,32 @@ import { ScrollAnimate } from '@/components/ui/scroll-animate'
 const testimonials = [
   {
     name: 'Maria Helena S.',
-    location: 'Sao Paulo, SP',
-    quote: 'Depois de testar varias marcas, encontrei na GE Naturais produtos que realmente fazem diferenca. O Morosil ja esta no segundo pote!',
+    location: 'Lisboa',
+    quote: 'Depois de experimentar várias marcas, encontrei na GE Naturais produtos que realmente fazem a diferença. O Morosil já vai no segundo frasco!',
     stars: 5,
     verified: true,
     product: 'Morosil',
   },
   {
     name: 'Carlos Eduardo M.',
-    location: 'Brasilia, DF',
-    quote: 'Atendimento impecavel no WhatsApp, produto chegou antes do prazo e muito bem embalado. Ja recomendei para toda a familia.',
+    location: 'Porto',
+    quote: 'Apoio ao cliente impecável no WhatsApp, o produto chegou antes do prazo e muito bem embalado. Já recomendei a toda a família.',
     stars: 5,
     verified: true,
     product: 'Vitamina D3+K2',
   },
   {
     name: 'Ana Beatriz O.',
-    location: 'Curitiba, PR',
-    quote: 'Qualidade incomparavel. A Maca Peruana deles e a melhor que ja experimentei. Sinto a diferenca na disposicao todos os dias.',
+    location: 'Braga',
+    quote: 'Qualidade incomparável. A Maca Peruana deles é a melhor que já experimentei. Sinto a diferença na disposição todos os dias.',
     stars: 5,
     verified: true,
     product: 'Maca Peruana',
   },
   {
     name: 'Pedro Henrique C.',
-    location: 'Rio de Janeiro, RJ',
-    quote: 'O desconto no PIX e real e o frete gratis compensa montar kits. Economizei quase R$80 na ultima compra.',
+    location: 'Coimbra',
+    quote: 'O desconto no pagamento é real e os portes grátis compensam montar kits. Poupei quase R$80 na última compra.',
     stars: 5,
     verified: true,
     product: 'Kit Imunidade',
@@ -75,7 +75,7 @@ export function Testimonials() {
             Quem experimenta, recomenda e volta
           </h2>
           <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
-            Historias reais de clientes que transformaram sua rotina de bem-estar com os suplementos GE Naturais.
+            Histórias reais de clientes que transformaram a sua rotina de bem-estar com os suplementos GE Naturais.
           </p>
         </ScrollAnimate>
 

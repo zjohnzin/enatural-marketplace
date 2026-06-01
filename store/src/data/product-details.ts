@@ -34,7 +34,7 @@ export interface ProductDetails {
 // ─── ANVISA Disclaimer (common) ─────────────────────────────────
 
 const ANVISA_DISCLAIMER =
-  'Este produto nao e um medicamento. Nao substitui orientacao medica profissional. Mantenha fora do alcance de criancas. Gestantes, nutrizes e criancas somente devem consumir este produto sob orientacao de medico ou nutricionista.'
+  'Este produto não é um medicamento. Não substitui orientação médica profissional. Mantenha fora do alcance das crianças. Grávidas, lactantes e crianças só devem consumir este produto sob orientação de médico ou nutricionista.'
 
 // ─── Product Detail Data ────────────────────────────────────────
 
@@ -48,7 +48,7 @@ const productDetailsMap: Record<number, ProductDetails> = {
       {
         icon: 'flame',
         title: 'Queima Localizada',
-        description: 'Auxilia na reducao da gordura abdominal e circunferencia da cintura',
+        description: 'Auxilia na redução da gordura abdominal e circunferência da cintura',
       },
       {
         icon: 'shield',
@@ -58,12 +58,12 @@ const productDetailsMap: Record<number, ProductDetails> = {
       {
         icon: 'zap',
         title: 'Metabolismo Acelerado',
-        description: 'Estimula a termogenese e o gasto energetico',
+        description: 'Estimula a termogénese e o gasto energético',
       },
       {
         icon: 'heart',
-        title: 'Saude Cardiovascular',
-        description: 'Auxilia no controle dos niveis de colesterol e triglicerideos',
+        title: 'Saúde Cardiovascular',
+        description: 'Auxilia no controlo dos níveis de colesterol e triglicéridos',
       },
       {
         icon: 'leaf',
@@ -72,37 +72,37 @@ const productDetailsMap: Record<number, ProductDetails> = {
       },
     ],
     ingredients:
-      '<strong>Extrato seco de Citrus sinensis (Laranja Moro) 500mg</strong>, celulose microcristalina (estabilizante), estearato de magnesio (lubrificante). Capsula de gelatina. <em>Contem gluten: nao. Contem lactose: nao.</em>',
+      '<strong>Extrato seco de Citrus sinensis (Laranja Moro) 500mg</strong>, celulose microcristalina (estabilizante), estearato de magnésio (lubrificante). Cápsula de gelatina. <em>Contém glúten: não. Contém lactose: não.</em>',
     modoDeUso:
-      'Tomar 1 capsula ao dia, preferencialmente 30 minutos antes do almoco, com um copo de agua (200ml). Para melhores resultados, associar a uma dieta equilibrada e pratica regular de atividade fisica.',
+      'Tomar 1 cápsula ao dia, preferencialmente 30 minutos antes do almoço, com um copo de água (200ml). Para melhores resultados, associar a uma dieta equilibrada e prática regular de atividade física.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 1 capsula (500mg)</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 1 cápsula (500mg)</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>0 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>0 kcal</td><td>0% VD*</td></tr>
     <tr><td>Extrato de Laranja Moro</td><td>500mg</td><td>**</td></tr>
     <tr><td>Antocianinas</td><td>15mg</td><td>**</td></tr>
     <tr><td>Flavonoides</td><td>25mg</td><td>**</td></tr>
-    <tr><td>Acido Ascorbico (Vitamina C)</td><td>10mg</td><td>22% VD*</td></tr>
+    <tr><td>Ácido Ascórbico (Vitamina C)</td><td>10mg</td><td>22% VD*</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
         question: 'Em quanto tempo vejo resultados com o Morosil?',
-        answer: 'Estudos clinicos mostram resultados significativos a partir de 12 semanas de uso continuo, com reducao mensuravel de gordura abdominal. Resultados individuais podem variar.',
+        answer: 'Estudos clínicos mostram resultados significativos a partir de 12 semanas de uso contínuo, com redução mensurável de gordura abdominal. Os resultados individuais podem variar.',
       },
       {
         question: 'Posso tomar com outros suplementos?',
-        answer: 'Sim, o Morosil e compativel com a maioria dos suplementos. Recomendamos consultar um profissional de saude para orientacao personalizada.',
+        answer: 'Sim, o Morosil é compatível com a maioria dos suplementos. Recomendamos consultar um profissional de saúde para orientação personalizada.',
       },
       {
         question: 'Tem efeitos colaterais?',
-        answer: 'O Morosil e um extrato natural e geralmente bem tolerado. Nao ha efeitos colaterais significativos relatados em estudos clinicos.',
+        answer: 'O Morosil é um extrato natural e geralmente bem tolerado. Não há efeitos colaterais significativos relatados em estudos clínicos.',
       },
       {
-        question: 'Qual a diferenca entre Morosil e outras laranjeiras?',
-        answer: 'A Laranja Moro e cultivada exclusivamente na regiao do Monte Etna, na Sicilia. O solo vulcanico e o clima unico conferem concentracoes superiores de antocianinas e flavonoides.',
+        question: 'Qual a diferença entre Morosil e outras laranjeiras?',
+        answer: 'A Laranja Moro é cultivada exclusivamente na região do Monte Etna, na Sicília. O solo vulcânico e o clima único conferem concentrações superiores de antocianinas e flavonoides.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -116,60 +116,60 @@ const productDetailsMap: Record<number, ProductDetails> = {
     benefits: [
       {
         icon: 'zap',
-        title: 'Controle Glicemico',
-        description: 'Auxilia na regulacao dos niveis de glicose no sangue',
+        title: 'Controlo Glicémico',
+        description: 'Auxilia na regulação dos níveis de glicose no sangue',
       },
       {
         icon: 'flame',
-        title: 'Metabolismo de Lipideos',
-        description: 'Contribui para o metabolismo de gorduras e carboidratos',
+        title: 'Metabolismo de Lípidos',
+        description: 'Contribui para o metabolismo de gorduras e hidratos de carbono',
       },
       {
         icon: 'shield',
-        title: 'Anti-inflamatorio Natural',
-        description: 'Propriedades anti-inflamatorias comprovadas em estudos',
+        title: 'Anti-inflamatório Natural',
+        description: 'Propriedades anti-inflamatórias comprovadas em estudos',
       },
       {
         icon: 'heart',
-        title: 'Saude Intestinal',
-        description: 'Auxilia no equilibrio da microbiota intestinal',
+        title: 'Saúde Intestinal',
+        description: 'Auxilia no equilíbrio da microbiota intestinal',
       },
       {
         icon: 'leaf',
-        title: 'Formula Vegana',
-        description: 'Capsula vegetal HPMC, sem componentes de origem animal',
+        title: 'Fórmula Vegana',
+        description: 'Cápsula vegetal HPMC, sem componentes de origem animal',
       },
       {
         icon: 'droplets',
         title: 'Alta Biodisponibilidade',
-        description: 'Cloridrato de berberina com absorcao otimizada',
+        description: 'Cloridrato de berberina com absorção otimizada',
       },
     ],
     ingredients:
-      '<strong>Cloridrato de Berberina (Berberis aristata) 500mg</strong>, celulose microcristalina (estabilizante), dioxido de silicio (antiumectante). Capsula vegetal (HPMC). <em>Sem gluten. Sem lactose. Vegano.</em>',
+      '<strong>Cloridrato de Berberina (Berberis aristata) 500mg</strong>, celulose microcristalina (estabilizante), dióxido de silício (antiaglomerante). Cápsula vegetal (HPMC). <em>Sem glúten. Sem lactose. Vegano.</em>',
     modoDeUso:
-      'Tomar 1 capsula antes das principais refeicoes (almoco e jantar), totalizando 2 capsulas ao dia, com um copo de agua (200ml). Nao exceder a dose recomendada.',
+      'Tomar 1 cápsula antes das principais refeições (almoço e jantar), totalizando 2 cápsulas ao dia, com um copo de água (200ml). Não exceder a dose recomendada.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 2 capsulas (1000mg)</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 2 cápsulas (1000mg)</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>0 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>0 kcal</td><td>0% VD*</td></tr>
     <tr><td>Berberina HCL</td><td>1000mg</td><td>**</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
         question: 'A Berberina realmente funciona para emagrecer?',
-        answer: 'A Berberina tem sido extensivamente estudada por sua capacidade de auxiliar no metabolismo de carboidratos e lipideos. Combinada com alimentacao equilibrada e exercicios, pode contribuir significativamente para o gerenciamento de peso.',
+        answer: 'A Berberina tem sido extensivamente estudada pela sua capacidade de auxiliar no metabolismo de hidratos de carbono e lípidos. Combinada com alimentação equilibrada e exercício, pode contribuir significativamente para a gestão de peso.',
       },
       {
         question: 'Pode ser tomada com metformina?',
-        answer: 'A Berberina pode interagir com medicamentos para diabetes. Consulte seu medico antes de associar com qualquer medicamento.',
+        answer: 'A Berberina pode interagir com medicamentos para a diabetes. Consulte o seu médico antes de associar com qualquer medicamento.',
       },
       {
-        question: 'Qual o melhor horario para tomar?',
-        answer: 'O ideal e tomar 30 minutos antes das principais refeicoes (almoco e jantar) para maximizar o efeito no metabolismo pos-prandial.',
+        question: 'Qual o melhor horário para tomar?',
+        answer: 'O ideal é tomar 30 minutos antes das principais refeições (almoço e jantar) para maximizar o efeito no metabolismo pós-prandial.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -183,59 +183,59 @@ const productDetailsMap: Record<number, ProductDetails> = {
     benefits: [
       {
         icon: 'flame',
-        title: 'Termogenese Potente',
-        description: 'Combinacao de 5 ativos que aceleram a queima calorica',
+        title: 'Termogénese Potente',
+        description: 'Combinação de 5 ativos que aceleram a queima calórica',
       },
       {
         icon: 'zap',
         title: 'Energia para Treino',
-        description: 'Cha verde e gengibre aumentam disposicao e performance',
+        description: 'Chá verde e gengibre aumentam a disposição e o desempenho',
       },
       {
         icon: 'shield',
-        title: 'Controle do Apetite',
-        description: 'Spirulina e cromo auxiliam na reducao da vontade por doces',
+        title: 'Controlo do Apetite',
+        description: 'Spirulina e crómio auxiliam na redução da vontade de doces',
       },
       {
         icon: 'droplets',
         title: 'Detox Natural',
-        description: 'Spirulina auxilia na desintoxicacao do organismo',
+        description: 'Spirulina auxilia na desintoxicação do organismo',
       },
       {
         icon: 'leaf',
-        title: 'Formula Completa',
-        description: '5 ingredientes naturais em sinergia para resultados rapidos',
+        title: 'Fórmula Completa',
+        description: '5 ingredientes naturais em sinergia para resultados rápidos',
       },
     ],
     ingredients:
-      '<strong>Extrato de Cha Verde (Camellia sinensis) 300mg</strong>, Gengibre (Zingiber officinale) 150mg, Canela (Cinnamomum cassia) 100mg, Spirulina 100mg, Picolinato de Cromo 35mcg. <em>Sem gluten. Sem lactose.</em>',
+      '<strong>Extrato de Chá Verde (Camellia sinensis) 300mg</strong>, Gengibre (Zingiber officinale) 150mg, Canela (Cinnamomum cassia) 100mg, Spirulina 100mg, Picolinato de Crómio 35mcg. <em>Sem glúten. Sem lactose.</em>',
     modoDeUso:
-      'Tomar 2 capsulas 30 minutos antes do treino ou atividade fisica, com um copo de agua (200ml). Em dias sem treino, tomar 2 capsulas antes do almoco. Nao consumir apos as 16h para nao afetar o sono.',
+      'Tomar 2 cápsulas 30 minutos antes do treino ou atividade física, com um copo de água (200ml). Em dias sem treino, tomar 2 cápsulas antes do almoço. Não consumir após as 16h para não afetar o sono.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 2 capsulas (685mg)</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 2 cápsulas (685mg)</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>0 kcal</td><td>0% VD*</td></tr>
-    <tr><td>Extrato de Cha Verde</td><td>300mg</td><td>**</td></tr>
+    <tr><td>Valor Energético</td><td>0 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Extrato de Chá Verde</td><td>300mg</td><td>**</td></tr>
     <tr><td>Gengibre</td><td>150mg</td><td>**</td></tr>
     <tr><td>Canela</td><td>100mg</td><td>**</td></tr>
     <tr><td>Spirulina</td><td>100mg</td><td>**</td></tr>
-    <tr><td>Picolinato de Cromo</td><td>35mcg</td><td>100% VD*</td></tr>
+    <tr><td>Picolinato de Crómio</td><td>35mcg</td><td>100% VD*</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
-        question: 'Posso tomar o Seca Barriga sem fazer exercicio?',
-        answer: 'Sim, o composto auxilia no metabolismo mesmo em repouso. Porem, os resultados sao potencializados com atividade fisica regular.',
+        question: 'Posso tomar o Seca Barriga sem fazer exercício?',
+        answer: 'Sim, o composto auxilia no metabolismo mesmo em repouso. Porém, os resultados são potenciados com atividade física regular.',
       },
       {
-        question: 'Tem cafeina? Pode causar insonia?',
-        answer: 'O Cha Verde contem cafeina natural. Por isso recomendamos nao consumir apos as 16h para nao interferir na qualidade do sono.',
+        question: 'Tem cafeína? Pode causar insónia?',
+        answer: 'O Chá Verde contém cafeína natural. Por isso recomendamos não consumir após as 16h para não interferir na qualidade do sono.',
       },
       {
         question: 'Em quanto tempo verei resultados?',
-        answer: 'Muitos usuarios relatam aumento de disposicao ja na primeira semana. Resultados na composicao corporal sao mais visiveis a partir de 4-6 semanas de uso continuo.',
+        answer: 'Muitos utilizadores relatam aumento de disposição já na primeira semana. Os resultados na composição corporal são mais visíveis a partir de 4-6 semanas de uso contínuo.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -250,59 +250,59 @@ const productDetailsMap: Record<number, ProductDetails> = {
       {
         icon: 'zap',
         title: 'Vitalidade Masculina',
-        description: 'Auxilia na disposicao, energia e vitalidade do homem',
+        description: 'Auxilia na disposição, energia e vitalidade do homem',
       },
       {
         icon: 'flame',
-        title: 'Performance Fisica',
-        description: '40% de saponinas para maximo potencial no treino',
+        title: 'Desempenho Físico',
+        description: '40% de saponinas para máximo potencial no treino',
       },
       {
         icon: 'shield',
-        title: 'Saude Hormonal',
-        description: 'Contribui para o equilibrio hormonal masculino natural',
+        title: 'Saúde Hormonal',
+        description: 'Contribui para o equilíbrio hormonal masculino natural',
       },
       {
         icon: 'heart',
         title: 'Libido e Bem-estar',
-        description: 'Uso milenar na medicina ayurvedica para vitalidade sexual',
+        description: 'Uso milenar na medicina aiurvédica para vitalidade sexual',
       },
       {
         icon: 'leaf',
         title: 'Dosagem Concentrada',
-        description: '1000mg por capsula — a maior dosagem do mercado',
+        description: '1000mg por cápsula — a maior dosagem do mercado',
       },
     ],
     ingredients:
-      '<strong>Extrato seco de Tribulus Terrestris (fruto) 1000mg</strong>, padronizado em 40% saponinas esteroidais, celulose microcristalina (estabilizante). Capsula de gelatina. <em>Sem gluten. Sem lactose.</em>',
+      '<strong>Extrato seco de Tribulus Terrestris (fruto) 1000mg</strong>, padronizado em 40% saponinas esteroidais, celulose microcristalina (estabilizante). Cápsula de gelatina. <em>Sem glúten. Sem lactose.</em>',
     modoDeUso:
-      'Tomar 1 capsula ao dia, preferencialmente pela manha junto com o cafe da manha, com um copo de agua (200ml). Para melhor absorcao, consumir com uma refeicao contendo gordura.',
+      'Tomar 1 cápsula ao dia, preferencialmente de manhã juntamente com o pequeno-almoço, com um copo de água (200ml). Para melhor absorção, consumir com uma refeição que contenha gordura.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 1 capsula (1000mg)</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 1 cápsula (1000mg)</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>0 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>0 kcal</td><td>0% VD*</td></tr>
     <tr><td>Tribulus Terrestris</td><td>1000mg</td><td>**</td></tr>
     <tr><td>Saponinas Esteroidais (40%)</td><td>400mg</td><td>**</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
         question: 'Tribulus Terrestris aumenta testosterona?',
-        answer: 'O Tribulus auxilia no equilibrio hormonal natural do homem. Estudos sugerem que as saponinas esteroidais contribuem para manter niveis saudaveis de testosterona.',
+        answer: 'O Tribulus auxilia no equilíbrio hormonal natural do homem. Estudos sugerem que as saponinas esteroidais contribuem para manter níveis saudáveis de testosterona.',
       },
       {
         question: 'Mulheres podem tomar?',
-        answer: 'Sim, mulheres tambem podem se beneficiar do Tribulus. Porem, gestantes e lactantes devem consultar o medico antes do uso.',
+        answer: 'Sim, as mulheres também podem beneficiar do Tribulus. Porém, grávidas e lactantes devem consultar o médico antes do uso.',
       },
       {
         question: 'Posso combinar com Maca Peruana?',
-        answer: 'Sim, Tribulus e Maca Peruana sao complementares e muitos usuarios combinam ambos para potencializar os resultados em vitalidade e disposicao.',
+        answer: 'Sim, o Tribulus e a Maca Peruana são complementares e muitos utilizadores combinam ambos para potenciar os resultados em vitalidade e disposição.',
       },
       {
         question: 'Quanto tempo para sentir os efeitos?',
-        answer: 'A maioria dos usuarios relata melhora na disposicao e energia em 2-3 semanas de uso continuo. Resultados plenos a partir de 6-8 semanas.',
+        answer: 'A maioria dos utilizadores relata melhoria na disposição e energia em 2-3 semanas de uso contínuo. Resultados plenos a partir de 6-8 semanas.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -316,18 +316,18 @@ const productDetailsMap: Record<number, ProductDetails> = {
     benefits: [
       {
         icon: 'zap',
-        title: 'Energia e Disposicao',
-        description: 'Aumenta naturalmente os niveis de energia e combate o cansaco',
+        title: 'Energia e Disposição',
+        description: 'Aumenta naturalmente os níveis de energia e combate o cansaço',
       },
       {
         icon: 'flame',
         title: 'Variedade Mais Potente',
-        description: 'Maca Negra tem a maior concentracao de macamidas e macaenos',
+        description: 'A Maca Negra tem a maior concentração de macamidas e macaenos',
       },
       {
         icon: 'shield',
-        title: 'Equilibrio Hormonal',
-        description: 'Adaptogeno natural que auxilia no equilibrio endocrino',
+        title: 'Equilíbrio Hormonal',
+        description: 'Adaptogénio natural que auxilia no equilíbrio endócrino',
       },
       {
         icon: 'heart',
@@ -337,7 +337,7 @@ const productDetailsMap: Record<number, ProductDetails> = {
       {
         icon: 'leaf',
         title: 'Vegano e Puro',
-        description: 'Capsula vegetal HPMC, 100% origem vegetal',
+        description: 'Cápsula vegetal HPMC, 100% origem vegetal',
       },
       {
         icon: 'droplets',
@@ -346,32 +346,32 @@ const productDetailsMap: Record<number, ProductDetails> = {
       },
     ],
     ingredients:
-      '<strong>Extrato seco de Maca Peruana Negra (Lepidium meyenii) 1200mg</strong>, celulose microcristalina (estabilizante), estearato de magnesio (lubrificante). Capsula vegetal (HPMC). <em>Sem gluten. Sem lactose. Vegano.</em>',
+      '<strong>Extrato seco de Maca Peruana Negra (Lepidium meyenii) 1200mg</strong>, celulose microcristalina (estabilizante), estearato de magnésio (lubrificante). Cápsula vegetal (HPMC). <em>Sem glúten. Sem lactose. Vegano.</em>',
     modoDeUso:
-      'Tomar 2 capsulas ao dia, preferencialmente pela manha e no almoco, com um copo de agua (200ml). Para melhores resultados, manter uso continuo por pelo menos 8 semanas.',
+      'Tomar 2 cápsulas ao dia, preferencialmente de manhã e ao almoço, com um copo de água (200ml). Para melhores resultados, manter uso contínuo durante pelo menos 8 semanas.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 2 capsulas (1200mg)</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 2 cápsulas (1200mg)</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>4 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>4 kcal</td><td>0% VD*</td></tr>
     <tr><td>Maca Peruana Negra</td><td>1200mg</td><td>**</td></tr>
     <tr><td>Macamidas</td><td>2,4mg</td><td>**</td></tr>
     <tr><td>Macaenos</td><td>1,8mg</td><td>**</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
         question: 'Qual a diferenca entre Maca Negra, Vermelha e Amarela?',
-        answer: 'A Maca Negra e a mais rara (menos de 15% da colheita) e possui a maior concentracao de macamidas e macaenos. A Vermelha e melhor para saude ossea e a Amarela para energia geral.',
+        answer: 'A Maca Negra é a mais rara (menos de 15% da colheita) e possui a maior concentração de macamidas e macaenos. A Vermelha é melhor para a saúde óssea e a Amarela para energia geral.',
       },
       {
         question: 'Maca Peruana engorda?',
-        answer: 'Nao, a Maca Peruana nao engorda. Pelo contrario, pode auxiliar no aumento de massa magra quando combinada com atividade fisica.',
+        answer: 'Não, a Maca Peruana não engorda. Pelo contrário, pode auxiliar no aumento de massa magra quando combinada com atividade física.',
       },
       {
         question: 'Posso tomar todos os dias?',
-        answer: 'Sim, o uso diario e recomendado para melhores resultados. Alguns especialistas sugerem ciclos de 3 meses de uso com 1 semana de pausa.',
+        answer: 'Sim, o uso diário é recomendado para melhores resultados. Alguns especialistas sugerem ciclos de 3 meses de uso com 1 semana de pausa.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -385,54 +385,54 @@ const productDetailsMap: Record<number, ProductDetails> = {
     benefits: [
       {
         icon: 'zap',
-        title: 'Formula Sinergica 5-em-1',
-        description: 'Tribulus + Maca + Zinco + B6 + Boro em uma unica capsula',
+        title: 'Fórmula Sinérgica 5-em-1',
+        description: 'Tribulus + Maca + Zinco + B6 + Boro numa única cápsula',
       },
       {
         icon: 'flame',
         title: 'Massa Muscular',
-        description: 'Zinco e Boro contribuem para manutencao de niveis hormonais',
+        description: 'Zinco e Boro contribuem para a manutenção dos níveis hormonais',
       },
       {
         icon: 'shield',
-        title: 'Sistema Imunologico',
+        title: 'Sistema Imunológico',
         description: 'Zinco quelato e Vitamina B6 fortalecem a imunidade',
       },
       {
         icon: 'heart',
         title: 'Bem-estar Masculino',
-        description: 'Abordagem completa para vitalidade e disposicao do homem',
+        description: 'Abordagem completa para vitalidade e disposição do homem',
       },
     ],
     ingredients:
-      '<strong>Tribulus Terrestris 500mg</strong>, Maca Peruana 300mg, Zinco Quelato 15mg, Vitamina B6 2mg, Boro 3mg. Capsula de gelatina. <em>Sem gluten. Sem lactose.</em>',
+      '<strong>Tribulus Terrestris 500mg</strong>, Maca Peruana 300mg, Zinco Quelato 15mg, Vitamina B6 2mg, Boro 3mg. Cápsula de gelatina. <em>Sem glúten. Sem lactose.</em>',
     modoDeUso:
-      'Tomar 2 capsulas ao dia, preferencialmente 1 pela manha e 1 no almoco, com um copo de agua (200ml). Nao exceder a dose recomendada.',
+      'Tomar 2 cápsulas ao dia, preferencialmente 1 de manhã e 1 ao almoço, com um copo de água (200ml). Não exceder a dose recomendada.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 2 capsulas</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 2 cápsulas</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>2 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>2 kcal</td><td>0% VD*</td></tr>
     <tr><td>Tribulus Terrestris</td><td>1000mg</td><td>**</td></tr>
     <tr><td>Maca Peruana</td><td>600mg</td><td>**</td></tr>
     <tr><td>Zinco Quelato</td><td>30mg</td><td>429% VD*</td></tr>
     <tr><td>Vitamina B6</td><td>4mg</td><td>308% VD*</td></tr>
     <tr><td>Boro</td><td>6mg</td><td>**</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
         question: 'Testomax substitui terapia hormonal?',
-        answer: 'Nao. O Testomax e um suplemento alimentar que auxilia no equilibrio hormonal natural. Nao substitui tratamento medico nem terapia de reposicao hormonal.',
+        answer: 'Não. O Testomax é um suplemento alimentar que auxilia no equilíbrio hormonal natural. Não substitui tratamento médico nem terapia de reposição hormonal.',
       },
       {
         question: 'A partir de qual idade posso tomar?',
-        answer: 'Recomendado para homens acima de 18 anos. Os beneficios sao mais perceptiveis em homens acima de 30 anos, quando a producao hormonal natural comeca a declinar.',
+        answer: 'Recomendado para homens com mais de 18 anos. Os benefícios são mais percetíveis em homens com mais de 30 anos, quando a produção hormonal natural começa a declinar.',
       },
       {
-        question: 'Preciso de receita medica?',
-        answer: 'Nao, o Testomax e um suplemento alimentar e nao requer receita. Porem, recomendamos consultar um profissional de saude antes do uso.',
+        question: 'Preciso de receita médica?',
+        answer: 'Não, o Testomax é um suplemento alimentar e não requer receita. Porém, recomendamos consultar um profissional de saúde antes do uso.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -446,60 +446,60 @@ const productDetailsMap: Record<number, ProductDetails> = {
     benefits: [
       {
         icon: 'shield',
-        title: 'Adaptogeno #1 do Mundo',
-        description: 'KSM-66 e o extrato de Ashwagandha mais estudado cientificamente',
+        title: 'Adaptogénio #1 do Mundo',
+        description: 'KSM-66 é o extrato de Ashwagandha mais estudado cientificamente',
       },
       {
         icon: 'heart',
-        title: 'Reducao do Estresse',
-        description: 'Reduz os niveis de cortisol em ate 30% em 60 dias',
+        title: 'Redução do Stress',
+        description: 'Reduz os níveis de cortisol em até 30% em 60 dias',
       },
       {
         icon: 'zap',
         title: 'Sono Reparador',
-        description: 'Melhora a qualidade do sono sem causar sonolencia diurna',
+        description: 'Melhora a qualidade do sono sem causar sonolência diurna',
       },
       {
         icon: 'flame',
-        title: 'Foco e Concentracao',
-        description: 'Auxilia na clareza mental e funcao cognitiva',
+        title: 'Foco e Concentração',
+        description: 'Auxilia na clareza mental e função cognitiva',
       },
       {
         icon: 'leaf',
         title: 'Vegano e Puro',
-        description: '5% withanolidos, capsula vegetal, sem aditivos artificiais',
+        description: '5% withanólidos, cápsula vegetal, sem aditivos artificiais',
       },
     ],
     ingredients:
-      '<strong>Extrato padronizado de Ashwagandha KSM-66 (Withania somnifera, raiz) 600mg</strong> — 5% withanolidos, celulose microcristalina (estabilizante). Capsula vegetal (HPMC). <em>Sem gluten. Sem lactose. Vegano.</em>',
+      '<strong>Extrato padronizado de Ashwagandha KSM-66 (Withania somnifera, raiz) 600mg</strong> — 5% withanólidos, celulose microcristalina (estabilizante). Cápsula vegetal (HPMC). <em>Sem glúten. Sem lactose. Vegano.</em>',
     modoDeUso:
-      'Tomar 1 capsula ao dia, preferencialmente a noite, 30 minutos antes de dormir, com um copo de agua (200ml). Para ansiedade/estresse, pode-se dividir em 1 capsula pela manha e 1 a noite.',
+      'Tomar 1 cápsula ao dia, preferencialmente à noite, 30 minutos antes de dormir, com um copo de água (200ml). Para ansiedade/stress, pode dividir-se em 1 cápsula de manhã e 1 à noite.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 1 capsula (600mg)</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 1 cápsula (600mg)</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>0 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>0 kcal</td><td>0% VD*</td></tr>
     <tr><td>Ashwagandha KSM-66</td><td>600mg</td><td>**</td></tr>
-    <tr><td>Withanolidos (5%)</td><td>30mg</td><td>**</td></tr>
+    <tr><td>Withanólidos (5%)</td><td>30mg</td><td>**</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
-        question: 'O que e KSM-66 e por que e importante?',
-        answer: 'KSM-66 e uma marca patenteada do extrato de raiz de Ashwagandha com mais de 24 ensaios clinicos randomizados. E o extrato mais estudado e padronizado do mundo.',
+        question: 'O que é o KSM-66 e porque é importante?',
+        answer: 'O KSM-66 é uma marca patenteada do extrato de raiz de Ashwagandha com mais de 24 ensaios clínicos aleatorizados. É o extrato mais estudado e padronizado do mundo.',
       },
       {
-        question: 'Ashwagandha causa dependencia?',
-        answer: 'Nao, a Ashwagandha nao causa dependencia nem tolerancia. Pode ser usada continuamente. Alguns praticantes recomendam ciclos de 3 meses com pausas de 2 semanas.',
+        question: 'A Ashwagandha causa dependência?',
+        answer: 'Não, a Ashwagandha não causa dependência nem tolerância. Pode ser usada continuamente. Alguns praticantes recomendam ciclos de 3 meses com pausas de 2 semanas.',
       },
       {
         question: 'Posso tomar junto com antidepressivos?',
-        answer: 'A Ashwagandha pode interagir com medicamentos que atuam no sistema nervoso. Consulte seu psiquiatra antes de combinar com qualquer medicamento.',
+        answer: 'A Ashwagandha pode interagir com medicamentos que atuam no sistema nervoso. Consulte o seu psiquiatra antes de combinar com qualquer medicamento.',
       },
       {
         question: 'Em quanto tempo faz efeito?',
-        answer: 'Efeitos no sono e estresse podem ser notados em 2-4 semanas. Efeitos plenos sobre cortisol e composicao corporal em 8-12 semanas de uso continuo.',
+        answer: 'Os efeitos no sono e no stress podem ser notados em 2-4 semanas. Efeitos plenos sobre o cortisol e a composição corporal em 8-12 semanas de uso contínuo.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -514,58 +514,58 @@ const productDetailsMap: Record<number, ProductDetails> = {
       {
         icon: 'droplets',
         title: 'Pele Firme e Hidratada',
-        description: 'Peptideos Verisol estimulam producao natural de colageno na pele',
+        description: 'Os péptidos Verisol estimulam a produção natural de colagénio na pele',
       },
       {
         icon: 'shield',
         title: 'Unhas e Cabelos Fortes',
-        description: 'Biotina e colageno fortalecem unhas e reduzem quebra capilar',
+        description: 'A biotina e o colagénio fortalecem as unhas e reduzem a quebra capilar',
       },
       {
         icon: 'heart',
-        title: 'Anti-idade Cientifica',
-        description: 'Acido hialuronico promove hidratacao profunda e reducao de rugas',
+        title: 'Anti-idade Científica',
+        description: 'O ácido hialurónico promove hidratação profunda e redução de rugas',
       },
       {
         icon: 'zap',
         title: 'Resultados Comprovados',
-        description: 'Verisol e a unica marca com estudos especificos para pele',
+        description: 'Verisol é a única marca com estudos específicos para a pele',
       },
       {
         icon: 'leaf',
         title: 'Vitamina C + Biotina',
-        description: 'Formula completa com cofatores essenciais para a sintese de colageno',
+        description: 'Fórmula completa com cofatores essenciais para a síntese de colagénio',
       },
     ],
     ingredients:
-      '<strong>Peptideos Bioativos de Colageno Verisol 2500mg</strong>, Acido Hialuronico 50mg, Acido Ascorbico (Vitamina C) 45mg, Biotina 30mcg, celulose microcristalina (estabilizante). Capsula de gelatina. <em>Sem gluten. Sem lactose.</em>',
+      '<strong>Péptidos Bioativos de Colagénio Verisol 2500mg</strong>, Ácido Hialurónico 50mg, Ácido Ascórbico (Vitamina C) 45mg, Biotina 30mcg, celulose microcristalina (estabilizante). Cápsula de gelatina. <em>Sem glúten. Sem lactose.</em>',
     modoDeUso:
-      'Tomar 2 capsulas ao dia, preferencialmente em jejum pela manha ou antes de dormir, com um copo de agua (200ml). Resultados visiveis a partir de 4 a 8 semanas de uso continuo.',
+      'Tomar 2 cápsulas ao dia, preferencialmente em jejum de manhã ou antes de dormir, com um copo de água (200ml). Resultados visíveis a partir de 4 a 8 semanas de uso contínuo.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 2 capsulas</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 2 cápsulas</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>10 kcal</td><td>1% VD*</td></tr>
-    <tr><td>Proteinas (Colageno)</td><td>2,5g</td><td>5% VD*</td></tr>
-    <tr><td>Colageno Verisol</td><td>2500mg</td><td>**</td></tr>
-    <tr><td>Acido Hialuronico</td><td>50mg</td><td>**</td></tr>
+    <tr><td>Valor Energético</td><td>10 kcal</td><td>1% VD*</td></tr>
+    <tr><td>Proteínas (Colagénio)</td><td>2,5g</td><td>5% VD*</td></tr>
+    <tr><td>Colagénio Verisol</td><td>2500mg</td><td>**</td></tr>
+    <tr><td>Ácido Hialurónico</td><td>50mg</td><td>**</td></tr>
     <tr><td>Vitamina C</td><td>45mg</td><td>100% VD*</td></tr>
     <tr><td>Biotina</td><td>30mcg</td><td>100% VD*</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
-        question: 'Qual a diferenca entre Verisol e colageno comum?',
-        answer: 'Verisol contem peptideos bitoativos especificos que sao direcionados para a pele. Colageno hidrolisado comum nao tem essa especificidade. Verisol e a unica marca com estudos clinicos em dermatologia.',
+        question: 'Qual a diferença entre Verisol e colagénio comum?',
+        answer: 'O Verisol contém péptidos bioativos específicos que são direcionados para a pele. O colagénio hidrolisado comum não tem essa especificidade. O Verisol é a única marca com estudos clínicos em dermatologia.',
       },
       {
-        question: 'Homens podem tomar colageno?',
-        answer: 'Sim! O colageno beneficia igualmente homens e mulheres. Auxilia na saude da pele, articulacoes, unhas e cabelos de ambos os sexos.',
+        question: 'Os homens podem tomar colagénio?',
+        answer: 'Sim! O colagénio beneficia igualmente homens e mulheres. Auxilia na saúde da pele, articulações, unhas e cabelos de ambos os sexos.',
       },
       {
-        question: 'A partir de que idade devo comecar a tomar colageno?',
-        answer: 'A producao natural de colageno comeca a diminuir a partir dos 25 anos. Recomenda-se iniciar a suplementacao a partir dos 25-30 anos como prevencao.',
+        question: 'A partir de que idade devo começar a tomar colagénio?',
+        answer: 'A produção natural de colagénio começa a diminuir a partir dos 25 anos. Recomenda-se iniciar a suplementação a partir dos 25-30 anos como prevenção.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -580,59 +580,59 @@ const productDetailsMap: Record<number, ProductDetails> = {
       {
         icon: 'shield',
         title: 'Imunidade Reforçada',
-        description: 'Vitamina D3 e essencial para o sistema imunologico funcionar bem',
+        description: 'A Vitamina D3 é essencial para o bom funcionamento do sistema imunológico',
       },
       {
         icon: 'heart',
-        title: 'Saude Ossea',
-        description: 'Aumenta a absorcao de calcio e direciona para ossos e dentes',
+        title: 'Saúde Óssea',
+        description: 'Aumenta a absorção de cálcio e direciona-o para ossos e dentes',
       },
       {
         icon: 'zap',
         title: 'Sinergia D3 + K2',
-        description: 'K2 MK-7 evita que o calcio se deposite nas arterias',
+        description: 'A K2 MK-7 evita que o cálcio se deposite nas artérias',
       },
       {
         icon: 'leaf',
-        title: 'Softgel com Oleo de Oliva',
-        description: 'Vitaminas liposoluveis com absorcao otimizada em oleo',
+        title: 'Softgel com Óleo de Oliva',
+        description: 'Vitaminas lipossolúveis com absorção otimizada em óleo',
       },
       {
         icon: 'flame',
-        title: 'Humor e Disposicao',
-        description: 'Niveis adequados de D3 estao associados a melhor humor e energia',
+        title: 'Humor e Disposição',
+        description: 'Níveis adequados de D3 estão associados a melhor humor e energia',
       },
     ],
     ingredients:
-      '<strong>Vitamina D3 (Colecalciferol) 10.000 UI</strong>, Vitamina K2 (Menaquinona-7) 100mcg, oleo de oliva extra virgem (veiculo). Capsula softgel de gelatina. <em>Sem gluten. Sem lactose.</em>',
+      '<strong>Vitamina D3 (Colecalciferol) 10.000 UI</strong>, Vitamina K2 (Menaquinona-7) 100mcg, azeite extra virgem (veículo). Cápsula softgel de gelatina. <em>Sem glúten. Sem lactose.</em>',
     modoDeUso:
-      'Tomar 1 capsula ao dia, durante uma refeicao que contenha gordura para melhor absorcao, com um copo de agua (200ml). Recomenda-se monitorar os niveis de vitamina D com exame de sangue a cada 6 meses.',
+      'Tomar 1 cápsula ao dia, durante uma refeição que contenha gordura para melhor absorção, com um copo de água (200ml). Recomenda-se monitorizar os níveis de vitamina D com análise ao sangue a cada 6 meses.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 1 capsula softgel</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 1 cápsula softgel</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>5 kcal</td><td>0% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>5 kcal</td><td>0% VD*</td></tr>
     <tr><td>Vitamina D3</td><td>10.000 UI (250mcg)</td><td>5000% VD*</td></tr>
     <tr><td>Vitamina K2 (MK-7)</td><td>100mcg</td><td>154% VD*</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal.</td></tr></tfoot>
 </table>`,
     faq: [
       {
-        question: '10.000 UI de Vitamina D nao e muito?',
-        answer: 'A dosagem adequada depende dos niveis sanguineos de cada pessoa. 10.000 UI e uma dosagem de reposicao comum para quem tem niveis muito baixos. Recomendamos realizar exame de 25-OH-D antes de iniciar.',
+        question: '10.000 UI de Vitamina D não é muito?',
+        answer: 'A dosagem adequada depende dos níveis sanguíneos de cada pessoa. 10.000 UI é uma dosagem de reposição comum para quem tem níveis muito baixos. Recomendamos realizar a análise de 25-OH-D antes de iniciar.',
       },
       {
         question: 'Por que precisa de K2 junto com D3?',
-        answer: 'A Vitamina D3 aumenta a absorcao de calcio. Sem K2, esse calcio pode se depositar nas arterias. A K2 MK-7 direciona o calcio para ossos e dentes, onde realmente deve ir.',
+        answer: 'A Vitamina D3 aumenta a absorção de cálcio. Sem K2, esse cálcio pode depositar-se nas artérias. A K2 MK-7 direciona o cálcio para ossos e dentes, onde realmente deve ir.',
       },
       {
         question: 'Pode tomar com outros suplementos?',
-        answer: 'Sim, a combinacao D3+K2 e compativel com a maioria dos suplementos. Evite tomar junto com calcio em doses muito altas sem orientacao medica.',
+        answer: 'Sim, a combinação D3+K2 é compatível com a maioria dos suplementos. Evite tomar juntamente com cálcio em doses muito altas sem orientação médica.',
       },
       {
         question: 'Qual a melhor hora para tomar?',
-        answer: 'No almoco ou jantar, durante uma refeicao que contenha gordura (azeite, abacate, etc). Vitaminas D e K sao liposoluveis e precisam de gordura para serem absorvidas.',
+        answer: 'Ao almoço ou ao jantar, durante uma refeição que contenha gordura (azeite, abacate, etc.). As vitaminas D e K são lipossolúveis e precisam de gordura para serem absorvidas.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,
@@ -646,58 +646,58 @@ const productDetailsMap: Record<number, ProductDetails> = {
     benefits: [
       {
         icon: 'flame',
-        title: 'Metabolismo Lipidico',
-        description: 'CLA do Cartamo auxilia no metabolismo de gorduras',
+        title: 'Metabolismo Lipídico',
+        description: 'O CLA do Cártamo auxilia no metabolismo de gorduras',
       },
       {
         icon: 'zap',
-        title: 'Energia Rapida',
-        description: 'TCM do Oleo de Coco fornece energia de absorcao imediata',
+        title: 'Energia Rápida',
+        description: 'O TCM do Óleo de Coco fornece energia de absorção imediata',
       },
       {
         icon: 'shield',
-        title: 'Acao Combinada',
-        description: 'Sinergia entre CLA e TCM para resultados potencializados',
+        title: 'Ação Combinada',
+        description: 'Sinergia entre CLA e TCM para resultados potenciados',
       },
       {
         icon: 'heart',
-        title: 'Saude Cardiovascular',
-        description: 'Acidos graxos essenciais que auxiliam no colesterol',
+        title: 'Saúde Cardiovascular',
+        description: 'Ácidos gordos essenciais que auxiliam no colesterol',
       },
       {
         icon: 'leaf',
         title: 'Softgel Premium',
-        description: 'Capsulas softgel para maxima absorcao e praticidade',
+        description: 'Cápsulas softgel para máxima absorção e praticidade',
       },
     ],
     ingredients:
-      '<strong>Oleo de Cartamo (Carthamus tinctorius) 500mg</strong> rico em CLA (Acido Linoleico Conjugado), <strong>Oleo de Coco (Cocos nucifera) 500mg</strong> rico em TCM (Triglicerideos de Cadeia Media), vitamina E (tocoferol) como antioxidante. Capsula softgel de gelatina. <em>Sem gluten. Sem lactose.</em>',
+      '<strong>Óleo de Cártamo (Carthamus tinctorius) 500mg</strong> rico em CLA (Ácido Linoleico Conjugado), <strong>Óleo de Coco (Cocos nucifera) 500mg</strong> rico em TCM (Triglicéridos de Cadeia Média), vitamina E (tocoferol) como antioxidante. Cápsula softgel de gelatina. <em>Sem glúten. Sem lactose.</em>',
     modoDeUso:
-      'Tomar 2 capsulas ao dia, 1 antes do almoco e 1 antes do jantar, com um copo de agua (200ml). Para quem pratica atividade fisica, tomar 1 capsula 30 minutos antes do treino.',
+      'Tomar 2 cápsulas ao dia, 1 antes do almoço e 1 antes do jantar, com um copo de água (200ml). Para quem pratica atividade física, tomar 1 cápsula 30 minutos antes do treino.',
     tabelaNutricional: `<table>
-  <thead><tr><th colspan="3">Informacao Nutricional</th></tr>
-  <tr><td colspan="3">Porcao: 2 capsulas (2000mg)</td></tr></thead>
+  <thead><tr><th colspan="3">Informação Nutricional</th></tr>
+  <tr><td colspan="3">Porção: 2 cápsulas (2000mg)</td></tr></thead>
   <tbody>
-    <tr><td>Valor Energetico</td><td>18 kcal</td><td>1% VD*</td></tr>
+    <tr><td>Valor Energético</td><td>18 kcal</td><td>1% VD*</td></tr>
     <tr><td>Gorduras Totais</td><td>2g</td><td>4% VD*</td></tr>
-    <tr><td>Oleo de Cartamo (CLA)</td><td>1000mg</td><td>**</td></tr>
-    <tr><td>Oleo de Coco (TCM)</td><td>1000mg</td><td>**</td></tr>
+    <tr><td>Óleo de Cártamo (CLA)</td><td>1000mg</td><td>**</td></tr>
+    <tr><td>Óleo de Coco (TCM)</td><td>1000mg</td><td>**</td></tr>
     <tr><td>Vitamina E</td><td>10mg</td><td>100% VD*</td></tr>
   </tbody>
-  <tfoot><tr><td colspan="3">*Valores Diarios com base em uma dieta de 2.000 kcal. **VD nao estabelecido.</td></tr></tfoot>
+  <tfoot><tr><td colspan="3">*Valores Diários com base numa dieta de 2.000 kcal. **VD não estabelecido.</td></tr></tfoot>
 </table>`,
     faq: [
       {
-        question: 'Oleo de Cartamo emagrece?',
-        answer: 'O CLA presente no Oleo de Cartamo auxilia no metabolismo de gorduras e na composicao corporal. Resultados sao melhores quando combinado com exercicios e alimentacao equilibrada.',
+        question: 'Óleo de Cártamo emagrece?',
+        answer: 'O CLA presente no Óleo de Cártamo auxilia no metabolismo de gorduras e na composição corporal. Os resultados são melhores quando combinado com exercício e alimentação equilibrada.',
       },
       {
-        question: 'Qual a diferenca para oleo de coco puro?',
-        answer: 'Nosso produto combina o CLA do Cartamo com os TCM do Coco. Essa combinacao oferece dois mecanismos complementares: o CLA atua no metabolismo de gordura e os TCM fornecem energia rapida.',
+        question: 'Qual a diferença para o óleo de coco puro?',
+        answer: 'O nosso produto combina o CLA do Cártamo com os TCM do Coco. Esta combinação oferece dois mecanismos complementares: o CLA atua no metabolismo da gordura e os TCM fornecem energia rápida.',
       },
       {
         question: 'Pode tomar em jejum?',
-        answer: 'Recomendamos tomar junto com refeicoes para evitar desconforto gastrico. As capsulas softgel facilitam a ingestao e protegem o estomago.',
+        answer: 'Recomendamos tomar juntamente com as refeições para evitar desconforto gástrico. As cápsulas softgel facilitam a ingestão e protegem o estômago.',
       },
     ],
     disclaimer: ANVISA_DISCLAIMER,

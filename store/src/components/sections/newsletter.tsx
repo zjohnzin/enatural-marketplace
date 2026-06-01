@@ -16,13 +16,13 @@ export function Newsletter() {
 
       if (!email || !email.includes('@')) {
         setStatus('error')
-        setErrorMsg('Por favor, insira um e-mail valido.')
+        setErrorMsg('Por favor, introduza um e-mail válido.')
         return
       }
 
       if (!consent) {
         setStatus('error')
-        setErrorMsg('Voce precisa aceitar a Politica de Privacidade.')
+        setErrorMsg('Tem de aceitar a Política de Privacidade.')
         return
       }
 
@@ -56,10 +56,10 @@ export function Newsletter() {
               </svg>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl text-green-900 mb-3 tracking-tight">
-              Cupom enviado com sucesso!
+              Cupão enviado com sucesso!
             </h2>
             <p className="text-sm sm:text-base text-green-800/60 leading-relaxed">
-              Confira seu e-mail e use o cupom de <strong className="text-green-700">10% OFF</strong> na sua proxima compra. A oferta e exclusiva e por tempo limitado.
+              Verifique o seu e-mail e use o cupão de <strong className="text-green-700">10% OFF</strong> na sua próxima compra. A oferta é exclusiva e por tempo limitado.
             </p>
           </ScrollAnimate>
         </div>
@@ -95,7 +95,7 @@ export function Newsletter() {
 
           <ScrollAnimate animation="fade-up" delay={100}>
             <p className="text-base sm:text-lg text-green-800/60 mb-5 leading-relaxed">
-              Cadastre seu melhor e-mail e receba um cupom exclusivo. Aproveite para conhecer nossos suplementos com desconto especial.
+              Registe o seu melhor e-mail e receba um cupão exclusivo. Aproveite para conhecer os nossos suplementos com desconto especial.
             </p>
           </ScrollAnimate>
 
@@ -114,7 +114,7 @@ export function Newsletter() {
                 ))}
               </div>
               <span className="text-sm font-medium">
-                12.000+ clientes ja receberam
+                12.000+ clientes já receberam
               </span>
             </div>
           </ScrollAnimate>
@@ -136,8 +136,8 @@ export function Newsletter() {
                   }}
                   autoComplete="email"
                   spellCheck="false"
-                  placeholder="Seu melhor e-mail"
-                  aria-label="Endereco de e-mail"
+                  placeholder="O seu melhor e-mail"
+                  aria-label="Endereço de e-mail"
                   required
                   className={cn(
                     'flex-1 h-12 px-5 rounded-[--radius-md] border text-sm',
@@ -159,7 +159,7 @@ export function Newsletter() {
                     'min-w-[44px] cursor-pointer'
                   )}
                 >
-                  Quero meu cupom de 10% OFF
+                  Quero o meu cupão de 10% OFF
                 </button>
               </div>
 
@@ -181,7 +181,7 @@ export function Newsletter() {
                     href="/privacy"
                     className="underline hover:text-green-900 transition-colors"
                   >
-                    Politica de Privacidade
+                    Política de Privacidade
                   </a>{' '}
                   para receber novidades e ofertas exclusivas da GE Naturais.
                 </span>

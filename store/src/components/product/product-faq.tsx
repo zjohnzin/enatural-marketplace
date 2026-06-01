@@ -26,7 +26,7 @@ export function ProductFAQSection({ faqs, productName }: ProductFAQProps) {
           Perguntas Frequentes
         </span>
         <h2 className="font-display text-2xl sm:text-3xl text-green-900 tracking-tight">
-          Duvidas sobre {productName}
+          Dúvidas sobre {productName}
         </h2>
       </div>
 

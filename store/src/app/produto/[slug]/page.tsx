@@ -29,7 +29,7 @@ export async function generateMetadata({
   const { slug } = await params
   const result = await getProduct(slug)
   if (!result) {
-    return { title: 'Produto nao encontrado | GE Naturais' }
+    return { title: 'Produto não encontrado | GE Naturais' }
   }
   const product = result.data
   return {
@@ -154,7 +154,7 @@ export default async function ProductPage({
                 </div>
                 <span className="text-sm text-green-700/60">
                   {averageRating.toFixed(1)} ({reviews.length}{' '}
-                  {reviews.length === 1 ? 'avaliacao' : 'avaliacoes'})
+                  {reviews.length === 1 ? 'avaliação' : 'avaliações'})
                 </span>
               </div>
 
@@ -178,7 +178,7 @@ export default async function ProductPage({
 
             {/* WhatsApp Contextual Button */}
             <a
-              href={`https://wa.me/5561982306759?text=Ola! Tenho uma duvida sobre o produto ${encodeURIComponent(product.name)}. Pode me ajudar?`}
+              href={`https://wa.me/351926585686?text=Olá! Tenho uma dúvida sobre o produto ${encodeURIComponent(product.name)}. Pode ajudar-me?`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 w-full flex items-center justify-center gap-2 py-3 min-h-[44px] border border-[#25D366]/30 text-[#128C7E] rounded-[--radius-md] text-sm font-medium hover:bg-[#25D366]/5 transition-colors duration-200"
@@ -186,7 +186,7 @@ export default async function ProductPage({
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
               </svg>
-              Duvida sobre {product.name}? Fale conosco
+              Dúvida sobre {product.name}? Fale connosco
             </a>
           </div>
         </div>
@@ -195,13 +195,13 @@ export default async function ProductPage({
         <div className="mt-12 lg:mt-16 space-y-12 lg:space-y-16">
           {/* Section 6: Benefits */}
           {details && (
-            <section aria-label="Beneficios">
+            <section aria-label="Benefícios">
               <div className="text-center mb-8">
                 <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-2">
                   Por Que Escolher
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl text-green-900 tracking-tight">
-                  Beneficios de {product.name}
+                  Benefícios de {product.name}
                 </h2>
               </div>
               <ProductBenefits
@@ -213,7 +213,7 @@ export default async function ProductPage({
 
           {/* Section 7: Tabs (Ingredientes / Modo de Uso / Tabela) */}
           {tabItems.length > 0 && (
-            <section aria-label="Informacoes do produto">
+            <section aria-label="Informações do produto">
               <div className="max-w-3xl mx-auto">
                 <Tabs items={tabItems} />
               </div>
@@ -222,13 +222,13 @@ export default async function ProductPage({
 
           {/* Section 8: Reviews */}
           {reviews.length > 0 && (
-            <section aria-label="Avaliacoes">
+            <section aria-label="Avaliações">
               <div className="text-center mb-8">
                 <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-2">
-                  Avaliacao dos Clientes
+                  Avaliação dos Clientes
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl text-green-900 tracking-tight">
-                  O que nossos clientes dizem
+                  O que os nossos clientes dizem
                 </h2>
               </div>
               <div className="max-w-3xl mx-auto">

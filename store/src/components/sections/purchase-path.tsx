@@ -7,9 +7,9 @@ import { ScrollAnimate } from '@/components/ui/scroll-animate'
 const shortcuts = [
   {
     eyebrow: 'Comece aqui',
-    title: 'Campeoes de venda da semana',
+    title: 'Campeões de vendas da semana',
     description:
-      'Produtos escolhidos por quem entende. A decisao mais segura para quem quer comecar sem erro.',
+      'Produtos escolhidos por quem percebe do assunto. A decisão mais segura para quem quer começar sem erro.',
     filterTarget: 'Mais Vendidos',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -21,7 +21,7 @@ const shortcuts = [
     eyebrow: 'Primeira compra',
     title: 'Produtos a partir de R$29,90',
     description:
-      'Entrada acessivel para conhecer a qualidade GE Naturais. Comece pequeno, volte sempre.',
+      'Entrada acessível para conhecer a qualidade GE Naturais. Comece aos poucos, volte sempre.',
     filterTarget: 'Ate R$50',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -30,10 +30,10 @@ const shortcuts = [
     ),
   },
   {
-    eyebrow: 'Melhor custo-beneficio',
-    title: 'Kits com ate 25% de desconto',
+    eyebrow: 'Melhor custo-benefício',
+    title: 'Kits com até 25% de desconto',
     description:
-      'Combine suplementos favoritos e economize. A escolha inteligente para quem leva a saude a serio.',
+      'Combine os suplementos favoritos e poupe. A escolha inteligente para quem leva a saúde a sério.',
     href: '#kits',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -79,10 +79,10 @@ export function PurchasePath() {
             Atalhos de Compra
           </span>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
-            Encontre o caminho mais rapido ate seu produto ideal
+            Encontre o caminho mais rápido até ao seu produto ideal
           </h2>
           <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
-            Filtre por objetivo, dieta ou faixa de preco. Cada atalho foi pensado para reduzir sua indecisao e acelerar a compra.
+            Filtre por objetivo, dieta ou escalão de preço. Cada atalho foi pensado para reduzir a sua indecisão e acelerar a compra.
           </p>
         </ScrollAnimate>
 
@@ -138,7 +138,7 @@ export function PurchasePath() {
           <div
             className="flex flex-wrap gap-2 justify-center"
             role="group"
-            aria-label="Filtros rapidos de compra"
+            aria-label="Filtros rápidos de compra"
           >
             {filterPills.map((pill) => (
               <button

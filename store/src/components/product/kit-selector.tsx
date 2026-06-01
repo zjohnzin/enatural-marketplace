@@ -151,7 +151,7 @@ export function KitSelector({
               {/* Savings Badge */}
               {savingsPercent > 0 && (
                 <span className="mt-1 text-[10px] sm:text-xs font-medium text-terracotta bg-terracotta/10 px-2 py-0.5 rounded-full">
-                  Economize {savingsPercent}%
+                  Poupe {savingsPercent}%
                 </span>
               )}
 

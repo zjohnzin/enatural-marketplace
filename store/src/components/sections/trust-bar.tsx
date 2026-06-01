@@ -74,8 +74,8 @@ const trustItems = [
         <circle cx="18.5" cy="18.5" r="2.5" />
       </svg>
     ),
-    title: 'Entrega para Todo Brasil',
-    description: 'Frete gratis acima de R$150',
+    title: 'Entrega para Todo o País',
+    description: 'Portes grátis acima de R$150',
     counterTarget: null as number | null,
   },
   {
@@ -92,8 +92,8 @@ const trustItems = [
         <path d="M2 10h20" />
       </svg>
     ),
-    title: '5% OFF no PIX',
-    description: 'Economia em todas as compras',
+    title: '5% de Desconto',
+    description: 'Poupança em todas as compras',
     counterTarget: null,
   },
   {
@@ -197,7 +197,7 @@ export function TrustBar() {
         <div className="mt-8 pt-8 border-t border-green-100">
           <div className="grid grid-cols-3 gap-6 max-w-lg mx-auto">
             <SocialCounter target={8000} suffix="+" label="clientes satisfeitos" />
-            <SocialCounter target={4.8} suffix="/5" label="avaliacao media" />
+            <SocialCounter target={4.8} suffix="/5" label="avaliação média" />
             <SocialCounter target={30} suffix="" label="dias de garantia" />
           </div>
         </div>

@@ -42,7 +42,7 @@ export function useCheckoutRedirect(): CheckoutRedirectResult {
 
     if (isMock) {
       // In mock mode, show the URL instead of redirecting
-      alert(`[Mock] Redirecionando para checkout:\n${checkoutUrl}`)
+      alert(`[Mock] A redirecionar para o checkout:\n${checkoutUrl}`)
       setIsRedirecting(false)
       return
     }

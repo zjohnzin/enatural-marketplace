@@ -50,10 +50,10 @@ export function StickyCta({
 
   const kitLabel =
     selectedKitSize === 1
-      ? '1 Pote'
+      ? '1 Frasco'
       : selectedKitSize === 3
-        ? '3 Potes'
-        : '5 Potes'
+        ? '3 Frascos'
+        : '5 Frascos'
 
   const handleClick = useCallback(() => {
     onBuy()

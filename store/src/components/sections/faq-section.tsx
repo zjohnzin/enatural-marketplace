@@ -6,34 +6,34 @@ import { ScrollAnimate } from '@/components/ui/scroll-animate'
 
 const faqItems = [
   {
-    question: 'Como funciona o frete gratis?',
+    question: 'Como funcionam os portes grátis?',
     answer:
-      'Compras acima de R$150 tem frete gratis para todo o Brasil. O prazo medio de entrega e de 3 a 7 dias uteis, com rastreio em tempo real pelo seu painel de pedidos.',
+      'Compras acima de R$150 têm portes grátis para todo o país. O prazo médio de entrega é de 3 a 7 dias úteis, com rastreio em tempo real através do seu painel de encomendas.',
   },
   {
-    question: 'Os suplementos sao realmente naturais?',
+    question: 'Os suplementos são realmente naturais?',
     answer:
-      'Sim, 100%. Todos os produtos da GE Naturais passam por curadoria rigorosa. Trabalhamos apenas com produtores que possuem certificacao de origem, laudos tecnicos e boas praticas de fabricacao.',
+      'Sim, 100%. Todos os produtos da GE Naturais passam por uma curadoria rigorosa. Trabalhamos apenas com produtores que possuem certificação de origem, relatórios técnicos e boas práticas de fabrico.',
   },
   {
-    question: 'Posso trocar ou devolver se nao gostar?',
+    question: 'Posso trocar ou devolver se não gostar?',
     answer:
-      'Voce tem ate 7 dias apos o recebimento para solicitar troca ou devolucao sem burocracia. Basta entrar em contato pelo nosso WhatsApp que resolvemos rapidamente.',
+      'Tem até 7 dias após a receção para solicitar a troca ou devolução sem burocracia. Basta entrar em contacto através do nosso WhatsApp que resolvemos rapidamente.',
   },
   {
-    question: 'Quais formas de pagamento sao aceitas?',
+    question: 'Quais as formas de pagamento aceites?',
     answer:
-      'Aceitamos PIX (com 5% de desconto imediato), cartoes Visa, Mastercard e Elo em ate 12x sem juros, alem de boleto bancario com compensacao em ate 3 dias uteis.',
+      'Aceitamos vários métodos de pagamento seguros, incluindo cartões Visa e Mastercard, com a opção de pagamento em prestações. Todas as transações são processadas de forma segura no checkout.',
   },
   {
     question: 'Como escolher o suplemento certo para mim?',
     answer:
-      'Use nossos atalhos de compra na homepage para filtrar por objetivo (energia, imunidade, emagrecimento). Voce tambem pode comparar kits prontos ou falar com nosso time no WhatsApp para uma recomendacao personalizada.',
+      'Use os nossos atalhos de compra na homepage para filtrar por objetivo (energia, imunidade, emagrecimento). Também pode comparar kits prontos ou falar com a nossa equipa no WhatsApp para uma recomendação personalizada.',
   },
   {
-    question: 'Os produtos tem registro na ANVISA?',
+    question: 'Os produtos têm registo nas entidades reguladoras?',
     answer:
-      'Sim. Todos os suplementos alimentares comercializados na GE Naturais possuem notificacao junto a ANVISA, conforme exigido pela legislacao brasileira vigente.',
+      'Sim. Todos os suplementos alimentares comercializados na GE Naturais possuem a devida notificação junto das entidades reguladoras competentes, conforme exigido pela legislação em vigor.',
   },
 ]
 
@@ -54,13 +54,13 @@ export function FAQSection() {
         {/* Section Header */}
         <ScrollAnimate animation="fade-up" className="text-center mb-12">
           <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-3">
-            Tire Suas Duvidas
+            Esclareça as Suas Dúvidas
           </span>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
-            Tudo o que voce precisa saber antes de comprar
+            Tudo o que precisa de saber antes de comprar
           </h2>
           <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
-            Respondemos as duvidas mais comuns sobre frete, pagamento, qualidade e devolucao para que voce compre com total tranquilidade.
+            Respondemos às dúvidas mais comuns sobre portes de envio, pagamento, qualidade e devolução para que possa comprar com total tranquilidade.
           </p>
         </ScrollAnimate>
 
@@ -138,10 +138,10 @@ export function FAQSection() {
         {/* CTA below FAQ */}
         <ScrollAnimate animation="fade-up" delay={300} className="text-center mt-10">
           <p className="text-sm text-green-800/60 mb-4">
-            Ainda tem duvidas? Nosso time esta pronto para ajudar.
+            Ainda tem dúvidas? A nossa equipa está pronta para ajudar.
           </p>
           <a
-            href="https://wa.me/5561982306759"
+            href="https://wa.me/351926585686"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-[--radius-md] bg-green-700 text-white text-base font-medium hover:bg-green-800 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 min-h-[44px]"

@@ -13,7 +13,7 @@ export function RelatedProducts({ products }: RelatedProductsProps) {
       {/* Section Header */}
       <div className="text-center mb-8">
         <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-2">
-          Voce Tambem Vai Gostar
+          Também Pode Gostar
         </span>
         <h2 className="font-display text-2xl sm:text-3xl text-green-900 tracking-tight">
           Produtos Relacionados

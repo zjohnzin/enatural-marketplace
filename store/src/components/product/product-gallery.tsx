@@ -132,7 +132,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
                 'hidden lg:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 items-center justify-center shadow-md hover:bg-white transition-all duration-200',
                 activeIndex === images.length - 1 && 'opacity-30 pointer-events-none'
               )}
-              aria-label="Proxima imagem"
+              aria-label="Imagem seguinte"
             >
               <svg className="w-5 h-5 text-green-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M9 18l6-6-6-6" />

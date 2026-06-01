@@ -23,7 +23,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: 'GE Naturais | Suplementos Naturais',
   description:
-    'Suplementos naturais de alta qualidade para emagrecimento, vitalidade e bem-estar. Entrega rapida para todo o Brasil. Produtos com procedencia e eficacia comprovada.',
+    'Suplementos naturais de alta qualidade para emagrecimento, vitalidade e bem-estar. Entrega rápida em Portugal. Produtos com procedência e eficácia comprovada.',
 }
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="pt-BR"
+      lang="pt-PT"
       className={`${fraunces.variable} ${outfit.variable}`}
       suppressHydrationWarning
     >

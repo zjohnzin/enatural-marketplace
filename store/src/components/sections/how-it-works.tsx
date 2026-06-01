@@ -7,7 +7,7 @@ const steps = [
     number: '01',
     title: 'Escolha pelo seu objetivo',
     description:
-      'Use os filtros inteligentes para encontrar exatamente o que seu corpo precisa: energia, imunidade, emagrecimento ou relaxamento.',
+      'Use os filtros inteligentes para encontrar exatamente o que o seu corpo precisa: energia, imunidade, emagrecimento ou relaxamento.',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -24,9 +24,9 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Monte seu pedido com economia',
+    title: 'Monte o seu pedido com poupança',
     description:
-      'Compare precos, aproveite kits com ate 25% OFF e garanta 5% de desconto extra no PIX. Sua saude e seu bolso agradecem.',
+      'Compare preços, aproveite kits com até 25% OFF e garanta 5% de desconto extra com os nossos métodos de pagamento seguros. A sua saúde e o seu bolso agradecem.',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -44,9 +44,9 @@ const steps = [
   },
   {
     number: '03',
-    title: 'Receba com total confianca',
+    title: 'Receba com total confiança',
     description:
-      'Pagamento seguro, rastreio em tempo real e suporte humanizado no WhatsApp. Satisfacao garantida ou devolucao em 7 dias.',
+      'Pagamento seguro, rastreio em tempo real e apoio ao cliente humanizado no WhatsApp. Satisfação garantida ou devolução em 7 dias.',
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -77,10 +77,10 @@ export function HowItWorks() {
             Simples e Seguro
           </span>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-3 tracking-tight">
-            Do clique a sua porta em 3 passos
+            Do clique à sua porta em 3 passos
           </h2>
           <p className="text-base sm:text-lg text-green-800/60 max-w-2xl mx-auto leading-relaxed">
-            Comprar suplementos naturais de qualidade nunca foi tao facil. Sem complicacao, sem letra miuda.
+            Comprar suplementos naturais de qualidade nunca foi tão fácil. Sem complicações, sem letras miudinhas.
           </p>
         </ScrollAnimate>
 

@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
 
     if (!code) {
       return NextResponse.json(
-        { valid: false, error: 'Codigo do cupom e obrigatorio' },
+        { valid: false, error: 'Codigo do cupao e obrigatorio' },
         { status: 400 }
       )
     }
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       }
       return NextResponse.json({
         valid: false,
-        error: 'Cupom invalido',
+        error: 'Cupao invalido',
       })
     }
 
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
 
     if (!yampiRes.ok) {
       return NextResponse.json(
-        { valid: false, error: 'Erro ao validar cupom' },
+        { valid: false, error: 'Erro ao validar cupao' },
         { status: 502 }
       )
     }
@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
     const coupon = data?.data?.[0]
 
     if (!coupon || !coupon.active) {
-      return NextResponse.json({ valid: false, error: 'Cupom invalido' })
+      return NextResponse.json({ valid: false, error: 'Cupao invalido' })
     }
 
     return NextResponse.json({

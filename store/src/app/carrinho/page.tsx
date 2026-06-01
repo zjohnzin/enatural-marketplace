@@ -183,10 +183,10 @@ export default function CarrinhoPage() {
             </svg>
           </div>
           <h1 className="text-2xl font-display font-semibold text-green-900 mb-3">
-            Seu carrinho esta vazio
+            O seu carrinho está vazio
           </h1>
           <p className="text-base text-green-600 mb-8 max-w-md">
-            Descubra nossos produtos naturais e comece a cuidar da sua saude hoje mesmo.
+            Descubra os nossos produtos naturais e comece a cuidar da sua saúde hoje mesmo.
           </p>
           <Link
             href="/produtos"
@@ -200,7 +200,7 @@ export default function CarrinhoPage() {
         {recommended.length > 0 && (
           <section className="mt-16">
             <h2 className="text-xl font-display font-semibold text-green-900 mb-6 text-center">
-              Voce tambem vai gostar
+              Também vai gostar
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
               {recommended.map((product) => (
@@ -274,7 +274,7 @@ export default function CarrinhoPage() {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
-                  Redirecionando...
+                  A redirecionar...
                 </>
               ) : (
                 'Finalizar Compra'
@@ -296,7 +296,7 @@ export default function CarrinhoPage() {
       {recommended.length > 0 && (
         <section className="mt-12 lg:mt-16">
           <h2 className="text-xl font-display font-semibold text-green-900 mb-6">
-            Voce tambem vai gostar
+            Também vai gostar
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
             {recommended.map((product) => (

@@ -7,10 +7,10 @@ const institutionalLinks = [
 ]
 
 const helpLinks = [
-  { href: '/#faq', label: 'Central de Ajuda' },
-  { href: '/termos', label: 'Trocas e Devolucoes' },
-  { href: '/privacidade', label: 'Politica de Privacidade' },
-  { href: '/termos', label: 'Termos de Uso' },
+  { href: '/#faq', label: 'Apoio ao Cliente' },
+  { href: '/termos', label: 'Trocas e Devoluções' },
+  { href: '/privacidade', label: 'Política de Privacidade' },
+  { href: '/termos', label: 'Termos de Utilização' },
 ]
 
 const categoryLinks = [
@@ -52,10 +52,10 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-base text-green-200/70 leading-relaxed mb-1">
-              Para uma vida mais saudavel, de verdade.
+              Para uma vida mais saudável, a sério.
             </p>
             <p className="text-sm lg:text-base text-green-200/50 leading-relaxed max-w-xs mb-5">
-              Suplementos naturais com procedencia rastreavel, curadoria rigorosa e entrega para todo o Brasil. Conectamos ciencia e natureza com a sua saude.
+              Suplementos naturais com proveniência rastreável, curadoria rigorosa e entrega para todo o país. Ligamos a ciência e a natureza à sua saúde.
             </p>
 
             {/* Social Media */}
@@ -81,10 +81,10 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="https://wa.me/5561982306759"
+                href="https://wa.me/351926585686"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
+                aria-label="Fale connosco no WhatsApp"
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-green-800 text-green-200 hover:bg-green-700 hover:text-cream hover:scale-110 transition-all duration-300"
               >
                 <svg
@@ -118,10 +118,10 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Atendimento */}
-          <nav aria-label="Atendimento">
+          {/* Apoio ao Cliente */}
+          <nav aria-label="Apoio ao Cliente">
             <h3 className="font-display text-lg text-cream mb-4 tracking-tight">
-              Atendimento
+              Apoio ao Cliente
             </h3>
             <ul className="space-y-2.5">
               {helpLinks.map((link, i) => (
@@ -158,7 +158,7 @@ export function Footer() {
         </div>
 
         {/* Security Seals */}
-        <div className="mt-10 pt-8 border-t border-green-800/60" aria-label="Selos de seguranca e certificacao">
+        <div className="mt-10 pt-8 border-t border-green-800/60" aria-label="Selos de segurança e certificação">
           <div className="flex flex-wrap items-center justify-center gap-6 lg:gap-10 mb-8">
             {/* Site Seguro */}
             <div className="flex items-center gap-2.5 text-green-300 group">
@@ -216,8 +216,8 @@ export function Footer() {
                 </svg>
               </div>
               <div>
-                <span className="block text-xs font-medium text-green-200">LGPD Compliant</span>
-                <span className="block text-[11px] text-green-400">Dados criptografados</span>
+                <span className="block text-xs font-medium text-green-200">Conforme o RGPD</span>
+                <span className="block text-[11px] text-green-400">Dados encriptados</span>
               </div>
             </div>
           </div>
@@ -248,29 +248,45 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Business Info (Decreto 7.962/2013 compliance) */}
+          {/* Business Info (Decreto-Lei n.º 24/2014 — contratos à distância) */}
           <div className="mt-6 pt-5 border-t border-green-800/40 text-center space-y-1.5">
             <p className="text-[11px] text-green-400/60 leading-relaxed">
-              Ge Naturais Comercio de Suplementos Ltda | CNPJ: XX.XXX.XXX/XXXX-XX
+              GE Naturais, Lda. | NIF: XXXXXXXXX
             </p>
             <p className="text-[11px] text-green-400/60 leading-relaxed">
-              Brasilia/DF | WhatsApp:{' '}
+              Lisboa, Portugal | WhatsApp:{' '}
               <a
-                href="https://wa.me/5561982306759"
+                href="https://wa.me/351926585686"
                 className="hover:text-cream transition-colors"
               >
-                +55 61 98230-6759
+                +351 926 585 686
               </a>{' '}
               | E-mail:{' '}
               <a
-                href="mailto:contato@genaturais.com.br"
+                href="mailto:contacto@realdesign.tech"
                 className="hover:text-cream transition-colors"
               >
-                contato@genaturais.com.br
+                contacto@realdesign.tech
               </a>
             </p>
             <p className="text-[10px] text-green-400/40">
               &copy; {currentYear} GE Naturais. Todos os direitos reservados.
+            </p>
+            <p className="text-[10px] text-green-400/40 leading-relaxed">
+              Loja desenvolvida pela Real Design ·{' '}
+              <a
+                href="mailto:contacto@realdesign.tech"
+                className="hover:text-cream transition-colors"
+              >
+                contacto@realdesign.tech
+              </a>{' '}
+              ·{' '}
+              <a
+                href="https://wa.me/351926585686"
+                className="hover:text-cream transition-colors"
+              >
+                +351 926 585 686
+              </a>
             </p>
           </div>
         </div>

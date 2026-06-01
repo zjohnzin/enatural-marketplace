@@ -33,7 +33,7 @@ export function TrustBadges({ showFreeShipping = false }: TrustBadgesProps) {
           <circle cx="18.5" cy="18.5" r="2.5" />
         </svg>
       ),
-      label: 'Frete Gratis',
+      label: 'Portes Grátis',
     })
   }
 

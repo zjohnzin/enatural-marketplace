@@ -26,10 +26,10 @@ export function WhatsAppFloat() {
 
   // Build WhatsApp message based on context
   const waMessage = productName
-    ? `Ola! Tenho uma duvida sobre o produto ${productName}. Pode me ajudar?`
+    ? `Ola! Tenho uma duvida sobre o produto ${productName}. Pode ajudar-me?`
     : 'Ola! Gostaria de saber mais sobre os produtos GE Naturais.'
 
-  const waUrl = `https://wa.me/5561982306759?text=${encodeURIComponent(waMessage)}`
+  const waUrl = `https://wa.me/351926585686?text=${encodeURIComponent(waMessage)}`
 
   // Listen for sticky CTA visibility to shift position
   useEffect(() => {
@@ -101,8 +101,8 @@ export function WhatsAppFloat() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={productName ? `Duvida sobre ${productName}? Fale conosco no WhatsApp!` : 'Precisa de ajuda? Fale conosco no WhatsApp!'}
-        title={productName ? `Duvida sobre ${productName}?` : 'Precisa de ajuda? Fale conosco!'}
+        aria-label={productName ? `Duvida sobre ${productName}? Fale connosco no WhatsApp!` : 'Precisa de ajuda? Fale connosco no WhatsApp!'}
+        title={productName ? `Duvida sobre ${productName}?` : 'Precisa de ajuda? Fale connosco!'}
         className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 motion-safe:animate-[pulse-whatsapp_2s_ease-in-out_3]"
       >
         <svg

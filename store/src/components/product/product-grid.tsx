@@ -103,13 +103,13 @@ export function ProductGrid({
         {/* Section Header */}
         <div className="text-center mb-12">
           <span className="inline-block text-xs sm:text-sm font-medium uppercase tracking-wider text-terracotta mb-3">
-            Selecao Premium
+            Seleção Premium
           </span>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.5rem] text-green-900 mb-4 tracking-tight">
             Os mais desejados da semana
           </h2>
           <p className="text-base sm:text-lg text-green-800/60 max-w-xl mx-auto leading-relaxed mb-5">
-            Suplementos naturais escolhidos a dedo, com avaliacao real e resultados comprovados por milhares de clientes.
+            Suplementos naturais criteriosamente selecionados, com avaliações reais e resultados comprovados por milhares de clientes.
           </p>
           <div className="section-divider">
             <svg

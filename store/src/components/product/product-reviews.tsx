@@ -66,7 +66,7 @@ function ReviewCard({ review }: { review: Review }) {
     .join('')
     .toUpperCase()
 
-  const formattedDate = new Date(review.date).toLocaleDateString('pt-BR', {
+  const formattedDate = new Date(review.date).toLocaleDateString('pt-PT', {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -131,7 +131,7 @@ export function ProductReviews({ reviews, averageRating }: ProductReviewsProps) 
           </span>
           <StarRow rating={Math.round(averageRating)} />
           <span className="text-xs text-green-700/50 mt-1">
-            {reviews.length} {reviews.length === 1 ? 'avaliacao' : 'avaliacoes'}
+            {reviews.length} {reviews.length === 1 ? 'avaliação' : 'avaliações'}
           </span>
         </div>
 

@@ -1,13 +1,13 @@
 /**
  * Mock data for Yampi SDK (development mode)
  *
- * Realistic Brazilian nutraceutical products focused on:
+ * Realistic Portuguese nutraceutical products focused on:
  * - Emagrecimento (weight loss)
  * - Testosterona e Vitalidade (testosterone/vitality)
  * - Naturais e Bem-estar (natural wellness)
  *
  * Each product has De/Por pricing, multiple SKU options
- * (1 pote, 3 potes, 5 potes), and placeholder images.
+ * (1 frasco, 3 frascos, 5 frascos), and placeholder images.
  */
 
 import type {
@@ -206,13 +206,13 @@ const mockProducts: YampiProduct[] = [
     searchable: true,
     brand_id: null,
     description:
-      'Extrato seco de Laranja Moro (Citrus sinensis) com 500mg por capsula. Rico em antocianinas, flavonoides e acido ascorbico. Auxiliar no gerenciamento de peso corporal quando associado a dieta equilibrada e pratica de atividade fisica. 60 capsulas por pote.',
+      'Extrato seco de Laranja Moro (Citrus sinensis) com 500mg por cápsula. Rico em antocianinas, flavonoides e ácido ascórbico. Auxiliar na gestão de peso corporal quando associado a uma dieta equilibrada e à prática de atividade física. 60 cápsulas por frasco.',
     specifications:
-      'Ingredientes: Extrato seco de Citrus sinensis (Laranja Moro) 500mg, celulose microcristalina, estearato de magnesio. Capsula de gelatina. Contem gluten: nao. Contem lactose: nao.',
+      'Ingredientes: Extrato seco de Citrus sinensis (Laranja Moro) 500mg, celulose microcristalina, estearato de magnésio. Cápsula de gelatina. Contém glúten: não. Contém lactose: não.',
     video: null,
-    seo_title: 'Morosil Laranja Moro 500mg - 60 Capsulas | GE Naturais',
+    seo_title: 'Morosil Laranja Moro 500mg - 60 Cápsulas | GE Naturais',
     seo_description:
-      'Morosil com extrato de Laranja Moro 500mg. Rico em antocianinas. 60 capsulas vegetais. Frete gratis para todo o Brasil.',
+      'Morosil com extrato de Laranja Moro 500mg. Rico em antocianinas. 60 cápsulas vegetais. Portes grátis para todo o país.',
     seo_keywords: 'morosil, laranja moro, emagrecimento, antocianinas',
     canonical_url: null,
     rating: 4.8,
@@ -229,14 +229,14 @@ const mockProducts: YampiProduct[] = [
     searchable: true,
     brand_id: null,
     description:
-      'Berberina HCL 500mg extraida da raiz de Berberis aristata. Composto bioativo com potencial para auxiliar no metabolismo de carboidratos e lipideos. 90 capsulas vegetais por pote. Uso recomendado: 1 capsula antes das principais refeicoes.',
+      'Berberina HCL 500mg extraída da raiz de Berberis aristata. Composto bioativo com potencial para auxiliar no metabolismo de hidratos de carbono e lípidos. 90 cápsulas vegetais por frasco. Uso recomendado: 1 cápsula antes das principais refeições.',
     specifications:
-      'Ingredientes: Cloridrato de Berberina (Berberis aristata) 500mg, celulose microcristalina, dioxido de silicio. Capsula vegetal (HPMC). Sem gluten. Sem lactose. Vegano.',
+      'Ingredientes: Cloridrato de Berberina (Berberis aristata) 500mg, celulose microcristalina, dióxido de silício. Cápsula vegetal (HPMC). Sem glúten. Sem lactose. Vegano.',
     video: null,
     seo_title:
-      'Berberina 500mg - Ozempic Natural - 90 Capsulas | GE Naturais',
+      'Berberina 500mg - Ozempic Natural - 90 Cápsulas | GE Naturais',
     seo_description:
-      'Berberina HCL 500mg de alta pureza. 90 capsulas vegetais. Auxilia no metabolismo. Entrega rapida.',
+      'Berberina HCL 500mg de alta pureza. 90 cápsulas vegetais. Auxilia no metabolismo. Entrega rápida.',
     seo_keywords: 'berberina, ozempic natural, metabolismo, emagrecimento',
     canonical_url: null,
     rating: 4.7,
@@ -247,21 +247,21 @@ const mockProducts: YampiProduct[] = [
   },
   {
     id: 3,
-    name: 'Seca Barriga Composto Termogenico',
+    name: 'Seca Barriga Composto Termogénico',
     slug: 'seca-barriga-composto-termogenico',
     active: true,
     searchable: true,
     brand_id: null,
     description:
-      'Composto termogenico com Cha Verde, Gengibre, Canela, Spirulina e Picolinato de Cromo. Formula exclusiva para auxiliar na termogenese e no gerenciamento de peso. 120 capsulas por pote. Uso recomendado: 2 capsulas 30 minutos antes do treino.',
+      'Composto termogénico com Chá Verde, Gengibre, Canela, Spirulina e Picolinato de Crómio. Fórmula exclusiva para auxiliar na termogénese e na gestão de peso. 120 cápsulas por frasco. Uso recomendado: 2 cápsulas 30 minutos antes do treino.',
     specifications:
-      'Ingredientes: Extrato de Cha Verde (Camellia sinensis) 300mg, Gengibre (Zingiber officinale) 150mg, Canela (Cinnamomum cassia) 100mg, Spirulina 100mg, Picolinato de Cromo 35mcg. Sem gluten. Sem lactose.',
+      'Ingredientes: Extrato de Chá Verde (Camellia sinensis) 300mg, Gengibre (Zingiber officinale) 150mg, Canela (Cinnamomum cassia) 100mg, Spirulina 100mg, Picolinato de Crómio 35mcg. Sem glúten. Sem lactose.',
     video: null,
     seo_title:
-      'Seca Barriga Termogenico Natural - 120 Capsulas | GE Naturais',
+      'Seca Barriga Termogénico Natural - 120 Cápsulas | GE Naturais',
     seo_description:
-      'Composto termogenico natural com Cha Verde, Gengibre e Spirulina. 120 capsulas. Queima de gordura natural.',
-    seo_keywords: 'termogenico, seca barriga, cha verde, gengibre, spirulina',
+      'Composto termogénico natural com Chá Verde, Gengibre e Spirulina. 120 cápsulas. Queima de gordura natural.',
+    seo_keywords: 'termogénico, seca barriga, chá verde, gengibre, spirulina',
     canonical_url: null,
     rating: 4.6,
     badge: 'novo',
@@ -279,16 +279,16 @@ const mockProducts: YampiProduct[] = [
     searchable: true,
     brand_id: null,
     description:
-      'Extrato concentrado de Tribulus Terrestris com 1000mg por capsula e 40% de saponinas. Planta utilizada ha seculos na medicina ayurvedica para auxiliar na vitalidade e disposicao masculina. 120 capsulas por pote.',
+      'Extrato concentrado de Tribulus Terrestris com 1000mg por cápsula e 40% de saponinas. Planta utilizada há séculos na medicina ayurvédica para auxiliar na vitalidade e disposição masculina. 120 cápsulas por frasco.',
     specifications:
-      'Ingredientes: Extrato seco de Tribulus Terrestris (fruto) 1000mg padronizado em 40% saponinas esteroidais, celulose microcristalina. Capsula de gelatina. Sem gluten. Sem lactose.',
+      'Ingredientes: Extrato seco de Tribulus Terrestris (fruto) 1000mg padronizado em 40% saponinas esteroidais, celulose microcristalina. Cápsula de gelatina. Sem glúten. Sem lactose.',
     video: null,
     seo_title:
-      'Tribulus Terrestris 1000mg - 40% Saponinas - 120 Cap | GE Naturais',
+      'Tribulus Terrestris 1000mg - 40% Saponinas - 120 Cáp | GE Naturais',
     seo_description:
-      'Tribulus Terrestris 1000mg com 40% de saponinas. 120 capsulas. Auxilia na vitalidade masculina.',
+      'Tribulus Terrestris 1000mg com 40% de saponinas. 120 cápsulas. Auxilia na vitalidade masculina.',
     seo_keywords:
-      'tribulus terrestris, testosterona, vitalidade, saponinas, disposicao masculina',
+      'tribulus terrestris, testosterona, vitalidade, saponinas, disposição masculina',
     canonical_url: null,
     rating: 4.9,
     badge: 'mais-vendido',
@@ -304,16 +304,16 @@ const mockProducts: YampiProduct[] = [
     searchable: true,
     brand_id: null,
     description:
-      'Maca Peruana Negra (Lepidium meyenii) de alta concentracao com 1200mg por dose. A variedade negra e a mais rara e potente, contendo maior concentracao de macamidas e macaenos. Auxilia na energia, disposicao e vitalidade. 90 capsulas vegetais.',
+      'Maca Peruana Negra (Lepidium meyenii) de alta concentração com 1200mg por dose. A variedade negra é a mais rara e potente, contendo maior concentração de macamidas e macaenos. Auxilia na energia, disposição e vitalidade. 90 cápsulas vegetais.',
     specifications:
-      'Ingredientes: Extrato seco de Maca Peruana Negra (Lepidium meyenii) 1200mg, celulose microcristalina, estearato de magnesio. Capsula vegetal (HPMC). Sem gluten. Sem lactose. Vegano.',
+      'Ingredientes: Extrato seco de Maca Peruana Negra (Lepidium meyenii) 1200mg, celulose microcristalina, estearato de magnésio. Cápsula vegetal (HPMC). Sem glúten. Sem lactose. Vegano.',
     video: null,
     seo_title:
-      'Maca Peruana Negra Premium 1200mg - 90 Capsulas | GE Naturais',
+      'Maca Peruana Negra Premium 1200mg - 90 Cápsulas | GE Naturais',
     seo_description:
-      'Maca Peruana Negra Premium com 1200mg por dose. Variedade mais potente. 90 capsulas vegetais.',
+      'Maca Peruana Negra Premium com 1200mg por dose. Variedade mais potente. 90 cápsulas vegetais.',
     seo_keywords:
-      'maca peruana, maca peruana negra, vitalidade, energia, disposicao',
+      'maca peruana, maca peruana negra, vitalidade, energia, disposição',
     canonical_url: null,
     rating: 4.8,
     badge: null,
@@ -329,14 +329,14 @@ const mockProducts: YampiProduct[] = [
     searchable: true,
     brand_id: null,
     description:
-      'Complexo masculino com Tribulus Terrestris, Maca Peruana, Zinco Quelato, Vitamina B6 e Boro. Formula desenvolvida para auxiliar na vitalidade, disposicao e bem-estar masculino. 60 capsulas por pote. Uso recomendado: 2 capsulas ao dia.',
+      'Complexo masculino com Tribulus Terrestris, Maca Peruana, Zinco Quelato, Vitamina B6 e Boro. Fórmula desenvolvida para auxiliar na vitalidade, disposição e bem-estar masculino. 60 cápsulas por frasco. Uso recomendado: 2 cápsulas ao dia.',
     specifications:
-      'Ingredientes: Tribulus Terrestris 500mg, Maca Peruana 300mg, Zinco Quelato 15mg, Vitamina B6 2mg, Boro 3mg. Capsula de gelatina. Sem gluten. Sem lactose.',
+      'Ingredientes: Tribulus Terrestris 500mg, Maca Peruana 300mg, Zinco Quelato 15mg, Vitamina B6 2mg, Boro 3mg. Cápsula de gelatina. Sem glúten. Sem lactose.',
     video: null,
     seo_title:
-      'Testomax Complexo Masculino - 60 Capsulas | GE Naturais',
+      'Testomax Complexo Masculino - 60 Cápsulas | GE Naturais',
     seo_description:
-      'Complexo masculino com Tribulus, Maca Peruana e Zinco. 60 capsulas. Vitalidade e disposicao.',
+      'Complexo masculino com Tribulus, Maca Peruana e Zinco. 60 cápsulas. Vitalidade e disposição.',
     seo_keywords:
       'testomax, complexo masculino, tribulus, maca peruana, zinco, vitalidade',
     canonical_url: null,
@@ -356,15 +356,15 @@ const mockProducts: YampiProduct[] = [
     searchable: true,
     brand_id: null,
     description:
-      'Ashwagandha (Withania somnifera) na forma patenteada KSM-66, o extrato mais estudado do mundo. 600mg por dose com padronizacao em 5% withanolidos. Auxilia na adaptacao ao estresse, qualidade do sono e bem-estar geral. 60 capsulas vegetais.',
+      'Ashwagandha (Withania somnifera) na forma patenteada KSM-66, o extrato mais estudado do mundo. 600mg por dose com padronização em 5% withanólidos. Auxilia na adaptação ao stress, qualidade do sono e bem-estar geral. 60 cápsulas vegetais.',
     specifications:
-      'Ingredientes: Extrato padronizado de Ashwagandha KSM-66 (Withania somnifera, raiz) 600mg - 5% withanolidos, celulose microcristalina. Capsula vegetal (HPMC). Sem gluten. Sem lactose. Vegano.',
+      'Ingredientes: Extrato padronizado de Ashwagandha KSM-66 (Withania somnifera, raiz) 600mg - 5% withanólidos, celulose microcristalina. Cápsula vegetal (HPMC). Sem glúten. Sem lactose. Vegano.',
     video: null,
-    seo_title: 'Ashwagandha KSM-66 600mg - 60 Capsulas | GE Naturais',
+    seo_title: 'Ashwagandha KSM-66 600mg - 60 Cápsulas | GE Naturais',
     seo_description:
-      'Ashwagandha KSM-66 600mg com 5% withanolidos. Auxilia no estresse e sono. 60 capsulas vegetais.',
+      'Ashwagandha KSM-66 600mg com 5% withanólidos. Auxilia no stress e sono. 60 cápsulas vegetais.',
     seo_keywords:
-      'ashwagandha, ksm-66, adaptogeno, estresse, sono, bem-estar',
+      'ashwagandha, ksm-66, adaptogéneo, stress, sono, bem-estar',
     canonical_url: null,
     rating: 4.9,
     badge: 'escolha-1',
@@ -374,22 +374,22 @@ const mockProducts: YampiProduct[] = [
   },
   {
     id: 8,
-    name: 'Colageno Verisol + Acido Hialuronico',
+    name: 'Colagénio Verisol + Ácido Hialurónico',
     slug: 'colageno-verisol-acido-hialuronico',
     active: true,
     searchable: true,
     brand_id: null,
     description:
-      'Colageno Hidrolisado Verisol 2500mg + Acido Hialuronico 50mg + Vitamina C 45mg + Biotina 30mcg. Peptideos biotoativos especificos para pele, unhas e cabelos. Absorcao otimizada. 60 capsulas. Resultados visiveis em 4 a 8 semanas de uso continuo.',
+      'Colagénio Hidrolisado Verisol 2500mg + Ácido Hialurónico 50mg + Vitamina C 45mg + Biotina 30mcg. Péptidos bioativos específicos para pele, unhas e cabelos. Absorção otimizada. 60 cápsulas. Resultados visíveis em 4 a 8 semanas de uso contínuo.',
     specifications:
-      'Ingredientes: Peptideos Bitoativos de Colageno Verisol 2500mg, Acido Hialuronico 50mg, Acido Ascorbico (Vitamina C) 45mg, Biotina 30mcg, celulose microcristalina. Capsula de gelatina. Sem gluten. Sem lactose.',
+      'Ingredientes: Péptidos Bioativos de Colagénio Verisol 2500mg, Ácido Hialurónico 50mg, Ácido Ascórbico (Vitamina C) 45mg, Biotina 30mcg, celulose microcristalina. Cápsula de gelatina. Sem glúten. Sem lactose.',
     video: null,
     seo_title:
-      'Colageno Verisol + Acido Hialuronico - 60 Cap | GE Naturais',
+      'Colagénio Verisol + Ácido Hialurónico - 60 Cáp | GE Naturais',
     seo_description:
-      'Colageno Verisol 2500mg com Acido Hialuronico e Vitamina C. Pele, unhas e cabelos. 60 capsulas.',
+      'Colagénio Verisol 2500mg com Ácido Hialurónico e Vitamina C. Pele, unhas e cabelos. 60 cápsulas.',
     seo_keywords:
-      'colageno verisol, acido hialuronico, pele, unhas, cabelos, biotina',
+      'colagénio verisol, ácido hialurónico, pele, unhas, cabelos, biotina',
     canonical_url: null,
     rating: 4.8,
     badge: 'escolha-1',
@@ -405,14 +405,14 @@ const mockProducts: YampiProduct[] = [
     searchable: true,
     brand_id: null,
     description:
-      'Vitamina D3 (Colecalciferol) 10.000 UI em combinacao com Vitamina K2 na forma MK-7 100mcg. A vitamina K2 direciona o calcio absorvido pela D3 para os ossos e dentes, evitando deposito nas arterias. 120 capsulas softgel com oleo de oliva.',
+      'Vitamina D3 (Colecalciferol) 10.000 UI em combinação com Vitamina K2 na forma MK-7 100mcg. A vitamina K2 direciona o cálcio absorvido pela D3 para os ossos e dentes, evitando depósito nas artérias. 120 cápsulas softgel com azeite.',
     specifications:
-      'Ingredientes: Vitamina D3 (Colecalciferol) 10.000 UI, Vitamina K2 (Menaquinona-7) 100mcg, oleo de oliva extra virgem. Capsula softgel de gelatina. Sem gluten. Sem lactose.',
+      'Ingredientes: Vitamina D3 (Colecalciferol) 10.000 UI, Vitamina K2 (Menaquinona-7) 100mcg, azeite extra virgem. Cápsula softgel de gelatina. Sem glúten. Sem lactose.',
     video: null,
-    seo_title: 'Vitamina D3 10.000 UI + K2 MK-7 - 120 Capsulas | GE Naturais',
+    seo_title: 'Vitamina D3 10.000 UI + K2 MK-7 - 120 Cápsulas | GE Naturais',
     seo_description:
-      'Vitamina D3 10.000 UI + K2 MK-7 100mcg. Saude ossea e imunidade. 120 capsulas softgel.',
-    seo_keywords: 'vitamina d3, vitamina k2, mk-7, imunidade, ossos, saude',
+      'Vitamina D3 10.000 UI + K2 MK-7 100mcg. Saúde óssea e imunidade. 120 cápsulas softgel.',
+    seo_keywords: 'vitamina d3, vitamina k2, mk-7, imunidade, ossos, saúde',
     canonical_url: null,
     rating: 4.9,
     badge: null,
@@ -422,22 +422,22 @@ const mockProducts: YampiProduct[] = [
   },
   {
     id: 10,
-    name: 'Oleo de Cartamo + Oleo de Coco 1000mg',
+    name: 'Óleo de Cártamo + Óleo de Coco 1000mg',
     slug: 'oleo-de-cartamo-oleo-de-coco-1000mg',
     active: true,
     searchable: true,
     brand_id: null,
     description:
-      'Combinacao sinergica de Oleo de Cartamo (CLA - Acido Linoleico Conjugado) com Oleo de Coco (TCM - Triglicerideos de Cadeia Media). 1000mg por capsula softgel. Auxilia no metabolismo lipidico e fornece energia de absorcao rapida. 120 capsulas.',
+      'Combinação sinérgica de Óleo de Cártamo (CLA - Ácido Linoleico Conjugado) com Óleo de Coco (TCM - Triglicéridos de Cadeia Média). 1000mg por cápsula softgel. Auxilia no metabolismo lipídico e fornece energia de absorção rápida. 120 cápsulas.',
     specifications:
-      'Ingredientes: Oleo de Cartamo (Carthamus tinctorius) 500mg rico em CLA, Oleo de Coco (Cocos nucifera) 500mg rico em TCM, vitamina E (tocoferol). Capsula softgel de gelatina. Sem gluten. Sem lactose.',
+      'Ingredientes: Óleo de Cártamo (Carthamus tinctorius) 500mg rico em CLA, Óleo de Coco (Cocos nucifera) 500mg rico em TCM, vitamina E (tocoferol). Cápsula softgel de gelatina. Sem glúten. Sem lactose.',
     video: null,
     seo_title:
-      'Oleo de Cartamo + Coco 1000mg - 120 Capsulas | GE Naturais',
+      'Óleo de Cártamo + Coco 1000mg - 120 Cápsulas | GE Naturais',
     seo_description:
-      'Oleo de Cartamo CLA + Oleo de Coco TCM. 1000mg, 120 capsulas softgel. Metabolismo e energia.',
+      'Óleo de Cártamo CLA + Óleo de Coco TCM. 1000mg, 120 cápsulas softgel. Metabolismo e energia.',
     seo_keywords:
-      'oleo de cartamo, oleo de coco, cla, tcm, metabolismo, emagrecimento',
+      'óleo de cártamo, óleo de coco, cla, tcm, metabolismo, emagrecimento',
     canonical_url: null,
     rating: 4.5,
     badge: 'oferta',

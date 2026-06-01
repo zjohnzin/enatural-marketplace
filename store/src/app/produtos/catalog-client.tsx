@@ -135,8 +135,8 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
             <input
               type="search"
               autoComplete="off"
-              placeholder="Buscar..."
-              aria-label="Buscar produtos"
+              placeholder="Pesquisar..."
+              aria-label="Pesquisar produtos"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full h-9 pl-9 pr-3 rounded-full border border-green-200 bg-white text-sm text-green-900 placeholder:text-green-400 focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500 transition-all duration-200"
@@ -151,8 +151,8 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
             className="h-9 px-3 pr-8 rounded-full border border-green-200 bg-white text-sm text-green-800 focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500 transition-all duration-200 appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232D6A4F%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M6%209l6%206%206-6%22%2F%3E%3C%2Fsvg%3E')] bg-[length:12px] bg-[right_10px_center] bg-no-repeat"
           >
             <option value="mais-vendidos">Mais vendidos</option>
-            <option value="menor-preco">Menor preco</option>
-            <option value="maior-preco">Maior preco</option>
+            <option value="menor-preco">Menor preço</option>
+            <option value="maior-preco">Maior preço</option>
             <option value="mais-recentes">Mais recentes</option>
           </select>
         </div>
@@ -185,7 +185,7 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
             Nenhum produto encontrado
           </h3>
           <p className="text-sm text-green-800/60 max-w-sm mx-auto">
-            Tente buscar com outros termos ou selecione outra categoria.
+            Tente pesquisar com outros termos ou selecione outra categoria.
           </p>
           <button
             type="button"

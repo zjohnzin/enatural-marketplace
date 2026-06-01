@@ -17,7 +17,7 @@ export function TopBar() {
               <circle cx="5.5" cy="18.5" r="2.5" />
               <circle cx="18.5" cy="18.5" r="2.5" />
             </svg>
-            <strong className="font-medium">Frete gratis</strong> acima de R$150
+            <strong className="font-medium">Portes gratis</strong> acima de R$150
           </span>
           <span className="hidden xs:flex items-center gap-1.5 shrink-0">
             <svg
@@ -31,7 +31,7 @@ export function TopBar() {
               <rect x="2" y="5" width="20" height="14" rx="2" />
               <path d="M2 10h20" />
             </svg>
-            <strong className="font-medium">5% OFF</strong> no PIX
+            <strong className="font-medium">5% OFF</strong> em pagamentos seguros
           </span>
           <span className="flex items-center gap-1.5 shrink-0">
             <svg

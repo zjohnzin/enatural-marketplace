@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Termos de Uso | GE Naturais',
+  title: 'Termos de Utilização | GE Naturais',
   description:
-    'Termos de Uso da plataforma GE Naturais. Leia antes de utilizar nossos serviços.',
+    'Termos de Utilização da plataforma GE Naturais. Leia antes de utilizar os nossos serviços.',
   robots: 'noindex',
 }
 
@@ -18,7 +18,7 @@ export default function TermosPage() {
             Legal
           </span>
           <h1 className="font-display text-3xl sm:text-4xl text-green-900 tracking-tight mb-3">
-            Termos de Uso
+            Termos de Utilização
           </h1>
           <p className="text-sm text-green-700/60">
             Última atualização: março de 2026
@@ -38,9 +38,9 @@ export default function TermosPage() {
         {/* Content */}
         <div className="space-y-8 text-green-900/80 leading-relaxed">
           <p>
-            Bem-vindo à <strong className="text-green-900">GE Naturais</strong>. Ao acessar ou
-            usar nosso site, você concorda com os presentes Termos de Uso. Leia
-            com atenção antes de utilizar nossos conteúdos e canais de contato.
+            Bem-vindo à <strong className="text-green-900">GE Naturais</strong>. Ao aceder ou
+            utilizar o nosso site, concorda com os presentes Termos de Utilização. Leia
+            com atenção antes de utilizar os nossos conteúdos e canais de contacto.
           </p>
 
           <section>
@@ -48,9 +48,9 @@ export default function TermosPage() {
               1. Aceitação dos termos
             </h2>
             <p>
-              O uso da plataforma GE Naturais (site, aplicativo e serviços
-              relacionados) implica a aceitação integral destes Termos. Se você
-              não concordar com alguma cláusula, não utilize o serviço.
+              A utilização da plataforma GE Naturais (site, aplicação e serviços
+              relacionados) implica a aceitação integral destes Termos. Se não
+              concordar com alguma cláusula, não utilize o serviço.
             </p>
           </section>
 
@@ -60,38 +60,38 @@ export default function TermosPage() {
             </h2>
             <p>
               A GE Naturais opera como um e-commerce de produtos naturais,
-              orgânicos e suplementos. O site oferece catálogo digital, checkout
-              via plataforma Yampi e atendimento por canais externos como
+              biológicos e suplementos. O site oferece catálogo digital, checkout
+              através da plataforma Yampi e apoio por canais externos como
               WhatsApp.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              3. Cadastro e comunicações
+              3. Registo e comunicações
             </h2>
             <p>
-              O cadastro de newsletter e demais formulários do site devem ser
+              O registo na newsletter e os restantes formulários do site devem ser
               utilizados com informações verdadeiras e atualizadas.
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              4. Responsabilidades do usuário
+              4. Responsabilidades do utilizador
             </h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                Fornecer informações corretas ao entrar em contato conosco ou se
-                cadastrar em formulários do site;
+                Fornecer informações corretas ao entrar em contacto connosco ou ao
+                registar-se em formulários do site;
               </li>
-              <li>Usar a plataforma apenas para fins lícitos;</li>
+              <li>Utilizar a plataforma apenas para fins lícitos;</li>
               <li>
                 Não tentar comprometer a segurança, disponibilidade ou
                 integridade do site;
               </li>
               <li>
-                Não usar nossos canais para spam, fraude ou conteúdo ilícito.
+                Não utilizar os nossos canais para spam, fraude ou conteúdo ilícito.
               </li>
             </ul>
           </section>
@@ -102,17 +102,17 @@ export default function TermosPage() {
             </h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                As informações, preços, disponibilidade e imagens exibidos no
+                As informações, preços, disponibilidade e imagens apresentados no
                 catálogo podem ser atualizados, corrigidos ou removidos a
                 qualquer momento;
               </li>
               <li>
-                Nem toda vitrine ou chamada promocional representa oferta
+                Nem toda a montra ou chamada promocional representa uma oferta
                 transacional imediata no próprio site;
               </li>
               <li>
-                A GE Naturais busca manter o conteúdo atualizado, mas não
-                garante ausência de erros tipográficos, visuais ou temporários.
+                A GE Naturais procura manter o conteúdo atualizado, mas não
+                garante a ausência de erros tipográficos, visuais ou temporários.
               </li>
             </ul>
           </section>
@@ -124,26 +124,26 @@ export default function TermosPage() {
             <p className="mb-3">É proibido:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                Usar a plataforma para atividades ilegais ou fraudulentas;
+                Utilizar a plataforma para atividades ilegais ou fraudulentas;
               </li>
               <li>
-                Fazer declarações falsas sobre si mesmo ou sobre solicitações
-                enviadas pelos canais de contato;
+                Fazer declarações falsas sobre si próprio ou sobre pedidos
+                enviados pelos canais de contacto;
               </li>
               <li>
-                Realizar engenharia reversa, scraping ou ataques à plataforma.
+                Realizar engenharia inversa, scraping ou ataques à plataforma.
               </li>
             </ul>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              7. Atendimento e etapas comerciais
+              7. Apoio ao cliente e etapas comerciais
             </h2>
             <p>
-              Quando houver interesse em um produto, a compra é realizada via
-              checkout Yampi. A continuidade do atendimento pode acontecer por
-              canais externos informados pela GE Naturais, como WhatsApp.
+              Quando houver interesse num produto, a compra é realizada através do
+              checkout Yampi. A continuidade do apoio pode ocorrer através de
+              canais externos indicados pela GE Naturais, como o WhatsApp.
             </p>
           </section>
 
@@ -152,10 +152,12 @@ export default function TermosPage() {
               8. Cancelamentos e devoluções
             </h2>
             <p>
-              De acordo com o Código de Defesa do Consumidor (Art. 49), o
-              consumidor pode desistir da compra em até 7 dias corridos após o
-              recebimento do produto. Políticas detalhadas de cancelamento, troca
-              ou devolução devem ser confirmadas no canal de atendimento.
+              De acordo com o Decreto-Lei n.º 24/2014 (contratos celebrados à
+              distância), o consumidor dispõe do direito de livre resolução,
+              podendo resolver o contrato no prazo de 14 dias seguidos a contar
+              da receção do produto, sem necessidade de indicar qualquer motivo.
+              As políticas detalhadas de cancelamento, troca ou devolução devem
+              ser confirmadas no canal de apoio ao cliente.
             </p>
           </section>
 
@@ -165,10 +167,10 @@ export default function TermosPage() {
             </h2>
             <p>
               Todos os elementos do site (marca, layout, textos e imagens
-              desenvolvidos pela GE Naturais) são protegidos por direitos
-              autorais. O conteúdo enviado por vendedores (fotos de produtos,
-              descrições) permanece de propriedade do vendedor, que concede à GE
-              Naturais licença não exclusiva para exibi-lo na plataforma.
+              desenvolvidos pela GE Naturais) são protegidos por direitos de
+              autor. O conteúdo enviado por vendedores (fotografias de produtos,
+              descrições) permanece propriedade do vendedor, que concede à GE
+              Naturais uma licença não exclusiva para o apresentar na plataforma.
             </p>
           </section>
 
@@ -178,9 +180,10 @@ export default function TermosPage() {
             </h2>
             <p>
               A GE Naturais não se responsabiliza por indisponibilidades
-              temporárias de internet, falhas de serviços de terceiros, decisões
-              tomadas com base em conteúdo desatualizado não confirmado em
-              atendimento, ou uso indevido da plataforma pelo usuário.
+              temporárias de Internet, falhas de serviços de terceiros, decisões
+              tomadas com base em conteúdo desatualizado não confirmado junto do
+              apoio ao cliente, ou pela utilização indevida da plataforma pelo
+              utilizador.
             </p>
           </section>
 
@@ -189,10 +192,10 @@ export default function TermosPage() {
               11. Alterações nos termos
             </h2>
             <p>
-              Podemos alterar estes Termos a qualquer momento. Notificaremos
-              usuários cadastrados por e-mail em caso de mudanças relevantes. O
-              uso continuado da plataforma após a notificação implica aceitação
-              das alterações.
+              Podemos alterar estes Termos a qualquer momento. Notificaremos os
+              utilizadores registados por e-mail em caso de alterações relevantes.
+              A utilização continuada da plataforma após a notificação implica a
+              aceitação das alterações.
             </p>
           </section>
 
@@ -201,32 +204,41 @@ export default function TermosPage() {
               12. Foro e lei aplicável
             </h2>
             <p>
-              Estes Termos são regidos pelas leis da República Federativa do
-              Brasil. Fica eleito o foro da Comarca de Brasília/DF para dirimir
-              eventuais conflitos, com renúncia a qualquer outro, por mais
-              privilegiado que seja.
+              Estes Termos são regidos pela lei portuguesa, designadamente pela
+              legislação de defesa do consumidor em vigor em Portugal. Para a
+              resolução de eventuais conflitos é competente o foro do tribunal da
+              comarca de Lisboa, Portugal, sem prejuízo dos direitos do
+              consumidor. O consumidor pode ainda apresentar reclamações através
+              do Livro de Reclamações eletrónico, disponível em{' '}
+              <a
+                href="https://www.livroreclamacoes.pt"
+                className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"
+              >
+                www.livroreclamacoes.pt
+              </a>
+              .
             </p>
           </section>
 
           <section>
             <h2 className="font-display text-xl text-green-900 mb-3">
-              13. Contato
+              13. Contacto
             </h2>
             <p>
               GE Naturais —{' '}
               <a
-                href="mailto:contato@genaturais.com.br"
+                href="mailto:contacto@realdesign.tech"
                 className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"
               >
-                contato@genaturais.com.br
+                contacto@realdesign.tech
               </a>
               <br />
               WhatsApp:{' '}
               <a
-                href="https://wa.me/5561982306759"
+                href="https://wa.me/351926585686"
                 className="text-green-600 underline underline-offset-2 hover:text-green-700 transition-colors"
               >
-                +55 61 98230-6759
+                +351 926 585 686
               </a>
             </p>
           </section>
