@@ -5,7 +5,7 @@ import { CatalogClient } from './catalog-client'
 export const metadata: Metadata = {
   title: 'Todos os Produtos | GE Naturais',
   description:
-    'Explore o nosso catálogo completo de suplementos naturais. Emagrecimento, vitalidade, bem-estar. Portes grátis acima de R$150.',
+    'Explore o nosso catálogo completo de suplementos naturais. Emagrecimento, vitalidade, bem-estar. Portes grátis acima de €25.',
 }
 
 export default async function ProdutosPage() {

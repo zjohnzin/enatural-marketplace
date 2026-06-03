@@ -97,7 +97,7 @@ export default async function ProductPage({
   // Free shipping check
   const threeKitPrice = product.skus?.[1]?.price_discount ?? 0
   const freeShippingThreshold = Number(
-    process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 200
+    process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD ?? 150
   )
   const showFreeShipping = threeKitPrice >= freeShippingThreshold
 

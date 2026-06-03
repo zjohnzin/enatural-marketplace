@@ -227,7 +227,7 @@ export function Footer() {
             <div className="flex items-center gap-3 text-green-300">
               <span className="text-xs text-green-400">Pagamentos:</span>
               <div className="flex items-center gap-2">
-                {['PIX', 'Visa', 'Master', 'Elo', 'Boleto'].map((method) => (
+                {['MB WAY', 'Multibanco', 'Visa', 'Mastercard', 'PayPal'].map((method) => (
                   <span
                     key={method}
                     className="px-2.5 py-1 bg-green-800/50 rounded-[--radius-sm] text-[11px] font-medium text-green-200 hover:bg-green-800 transition-colors duration-200"

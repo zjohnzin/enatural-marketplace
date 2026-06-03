@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from 'react'
 import { cn } from '@/lib/utils'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 import { useCart } from '@/components/cart/cart-provider'
 import { Badge } from '@/components/ui/badge'
 import type { YampiSku } from '@/lib/yampi/types'
@@ -131,13 +131,13 @@ export function KitSelector({
 
               {/* Unit Price */}
               <span className="text-xs text-green-700/50 line-through mt-1">
-                {formatBRL(originalUnitPrice)}/un
+                {formatEUR(originalUnitPrice)}/un
               </span>
               <span className={cn(
                 'text-xs sm:text-sm font-medium',
                 isSelected ? 'text-green-700' : 'text-green-700/70'
               )}>
-                {formatBRL(unitPrice)}/un
+                {formatEUR(unitPrice)}/un
               </span>
 
               {/* Total Price */}
@@ -145,7 +145,7 @@ export function KitSelector({
                 'text-lg sm:text-xl font-bold mt-1',
                 isSelected ? 'text-green-700' : 'text-green-800'
               )}>
-                {formatBRL(sku.price_discount)}
+                {formatEUR(sku.price_discount)}
               </span>
 
               {/* Savings Badge */}

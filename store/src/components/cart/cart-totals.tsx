@@ -10,7 +10,7 @@
 
 import { useCart } from '@/components/cart/cart-provider'
 import { freeShippingRemaining } from '@/lib/cart/utils'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 
 export function CartTotals() {
   const { subtotal, total, state } = useCart()
@@ -21,14 +21,14 @@ export function CartTotals() {
       {/* Subtotal */}
       <div className="flex justify-between text-green-700">
         <span>Subtotal</span>
-        <span>{formatBRL(subtotal)}</span>
+        <span>{formatEUR(subtotal)}</span>
       </div>
 
       {/* Coupon discount (only when applied) */}
       {state.couponCode && state.couponDiscount > 0 && (
         <div className="flex justify-between text-green-600">
           <span>Desconto cupão</span>
-          <span className="text-green-600">-{formatBRL(state.couponDiscount)}</span>
+          <span className="text-green-600">-{formatEUR(state.couponDiscount)}</span>
         </div>
       )}
 
@@ -46,7 +46,7 @@ export function CartTotals() {
       {/* Total */}
       <div className="flex justify-between text-green-900 font-bold text-base">
         <span>Total</span>
-        <span>{formatBRL(total)}</span>
+        <span>{formatEUR(total)}</span>
       </div>
     </div>
   )

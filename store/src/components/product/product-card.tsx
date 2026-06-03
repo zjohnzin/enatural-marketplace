@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 import type { YampiProduct } from '@/lib/yampi'
 import type { ProductBadge } from '@/lib/yampi/types'
 
@@ -150,12 +150,12 @@ export function ProductCard({ product, className }: ProductCardProps) {
           <div className="space-y-1 pt-1">
             {discountPercent > 0 && (
               <p className="text-sm text-green-700/40 line-through font-body">
-                De {formatBRL(priceSale)}
+                De {formatEUR(priceSale)}
               </p>
             )}
             <div className="flex items-baseline gap-2">
               <p className="text-2xl font-bold text-green-700 font-body tracking-tight">
-                {formatBRL(priceDiscount > 0 ? priceDiscount : priceSale)}
+                {formatEUR(priceDiscount > 0 ? priceDiscount : priceSale)}
               </p>
               {discountPercent > 0 && (
                 <span className="text-xs font-medium text-terracotta">
@@ -166,9 +166,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
             {firstSku?.prices?.[0]?.installments &&
               firstSku.prices[0].installments.length > 1 && (
                 <p className="text-sm text-green-700/60 font-body">
-                  ou {firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].quantity}x de{' '}
-                  {formatBRL(firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].value)}{' '}
-                  sem juros
+                  ou em {firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].quantity} prestações de{' '}
+                  {formatEUR(firstSku.prices[0].installments[firstSku.prices[0].installments.length - 1].value)}
                 </p>
               )}
             <p className="text-xs text-green-600 font-medium flex items-center gap-1">
@@ -176,7 +175,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
                 <rect x="2" y="5" width="20" height="14" rx="2" />
                 <path d="M2 10h20" />
               </svg>
-              5% de desconto em pagamento imediato
+              5% de desconto a pronto pagamento
             </p>
           </div>
         </div>

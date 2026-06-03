@@ -11,7 +11,7 @@
 
 import { useCart } from '@/components/cart/cart-provider'
 import { freeShippingRemaining, FREE_SHIPPING_THRESHOLD } from '@/lib/cart/utils'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 
 interface FreeShippingBarProps {
   variant: 'drawer' | 'banner'
@@ -34,7 +34,7 @@ export function FreeShippingBar({ variant }: FreeShippingBarProps) {
             {isFree ? (
               <>Parabéns! Ganhou <strong>PORTES GRÁTIS!</strong></>
             ) : (
-              <>Faltam <strong>{formatBRL(remaining)}</strong> para <strong>PORTES GRÁTIS!</strong></>
+              <>Faltam <strong>{formatEUR(remaining)}</strong> para <strong>PORTES GRÁTIS!</strong></>
             )}
           </p>
         </div>
@@ -52,7 +52,7 @@ export function FreeShippingBar({ variant }: FreeShippingBarProps) {
           </span>
         ) : (
           <>
-            Faltam <strong className="text-green-700">{formatBRL(remaining)}</strong> para{' '}
+            Faltam <strong className="text-green-700">{formatEUR(remaining)}</strong> para{' '}
             <strong className="text-green-700">PORTES GRÁTIS!</strong>
           </>
         )}

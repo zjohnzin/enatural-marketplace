@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 import type { YampiSku } from '@/lib/yampi/types'
 
 interface StickyCtaProps {
@@ -85,7 +85,7 @@ export function StickyCta({
             <line x1="3" y1="6" x2="21" y2="6" />
             <path d="M16 10a4 4 0 01-8 0" />
           </svg>
-          COMPRAR - {kitLabel} {formatBRL(price)}
+          COMPRAR - {kitLabel} {formatEUR(price)}
         </button>
       </div>
     </div>

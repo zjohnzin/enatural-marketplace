@@ -36,7 +36,7 @@ const slides: HeroSlide[] = [
     ),
     title: 'A sua saúde merece o que a natureza tem de melhor',
     subtitle:
-      'Descubra suplementos com proveniência rastreável, formulações de alta concentração e resultados que sente no corpo. Portes grátis acima de R$150 e 5% de desconto no pagamento.',
+      'Descubra suplementos com proveniência rastreável, formulações de alta concentração e resultados que sente no corpo. Portes grátis acima de €25 e 5% de desconto no pagamento.',
     ctas: [
       { label: 'Ver Mais Vendidos', href: '#produtos', variant: 'primary' },
       {
@@ -46,9 +46,9 @@ const slides: HeroSlide[] = [
       },
     ],
     benefits: [
-      'Portes grátis acima de R$150',
+      'Portes grátis acima de €25',
       '5% de desconto no pagamento',
-      'Devolução garantida em 7 dias',
+      'Devolução garantida em 14 dias',
     ],
     image: '/images/hero/hero-slide-1.png',
     gradient: 'from-green-800 to-green-900',

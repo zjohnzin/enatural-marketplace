@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef } from 'react'
 import { KitSelector } from '@/components/product/kit-selector'
 import { StickyCta } from '@/components/sections/sticky-cta'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 import type { YampiSku } from '@/lib/yampi/types'
 
 interface ProductPurchaseAreaProps {
@@ -63,12 +63,12 @@ export function ProductPurchaseArea({
       <div className="space-y-1 mb-5">
         {discountPercent > 0 && (
           <p className="text-sm text-green-700/40 line-through">
-            De {formatBRL(priceSale)}
+            De {formatEUR(priceSale)}
           </p>
         )}
         <div className="flex items-baseline gap-3">
           <span className="text-3xl font-bold text-green-700 font-body tracking-tight transition-all duration-200">
-            {formatBRL(priceDiscount > 0 ? priceDiscount : priceSale)}
+            {formatEUR(priceDiscount > 0 ? priceDiscount : priceSale)}
           </span>
           {discountPercent > 0 && (
             <span className="text-sm font-semibold text-white bg-terracotta px-2 py-0.5 rounded-full">
@@ -81,7 +81,7 @@ export function ProductPurchaseArea({
             <rect x="2" y="5" width="20" height="14" rx="2" />
             <path d="M2 10h20" />
           </svg>
-          5% OFF no PIX
+          5% de desconto a pronto pagamento
         </p>
       </div>
 

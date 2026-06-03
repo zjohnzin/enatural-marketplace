@@ -75,7 +75,7 @@ const trustItems = [
       </svg>
     ),
     title: 'Entrega para Todo o País',
-    description: 'Portes grátis acima de R$150',
+    description: 'Portes grátis acima de €25',
     counterTarget: null as number | null,
   },
   {

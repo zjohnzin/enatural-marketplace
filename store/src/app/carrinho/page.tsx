@@ -19,7 +19,7 @@ import { CartTotals } from '@/components/cart/cart-totals'
 import { FreeShippingBar } from '@/components/cart/free-shipping-bar'
 import { useCheckoutRedirect } from '@/components/cart/checkout-redirect'
 import { ProductCard } from '@/components/product/product-card'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 import type { YampiProduct } from '@/lib/yampi'
 
 // ─── Cart Item (larger display for full page) ─────────────────────
@@ -116,7 +116,7 @@ function CartPageItem({
           {/* Price + Remove */}
           <div className="flex items-center gap-4">
             <p className="text-base font-bold text-green-800">
-              {formatBRL(item.priceDiscount * item.quantity)}
+              {formatEUR(item.priceDiscount * item.quantity)}
             </p>
             <button
               type="button"

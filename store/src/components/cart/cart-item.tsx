@@ -10,7 +10,7 @@
 
 import Image from 'next/image'
 import { useCart } from '@/components/cart/cart-provider'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 import type { CartItem as CartItemType } from '@/lib/cart/types'
 
 interface CartItemProps {
@@ -67,7 +67,7 @@ export function CartItemRow({ item }: CartItemProps) {
           {kitLabels[item.kitSize] || `${item.kitSize} Potes`}
         </p>
         <p className="text-sm font-bold text-green-800 mt-1">
-          {formatBRL(item.priceDiscount)}
+          {formatEUR(item.priceDiscount)}
         </p>
 
         {/* Quantity controls + Remove */}

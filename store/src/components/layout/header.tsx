@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
-import { formatBRL } from '@/lib/utils'
+import { formatEUR } from '@/lib/utils'
 import { useCart } from '@/components/cart/cart-provider'
 import { CartDrawer } from '@/components/cart/cart-drawer'
 import { CartToast } from '@/components/cart/cart-toast'
@@ -61,7 +61,7 @@ function SearchDropdown({
                 {product.name}
               </p>
               <p className="text-sm font-bold text-green-700">
-                {formatBRL(price)}
+                {formatEUR(price)}
               </p>
             </div>
           </Link>

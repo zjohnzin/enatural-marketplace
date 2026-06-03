@@ -31,7 +31,7 @@ const testimonials = [
   {
     name: 'Pedro Henrique C.',
     location: 'Coimbra',
-    quote: 'O desconto no pagamento é real e os portes grátis compensam montar kits. Poupei quase R$80 na última compra.',
+    quote: 'O desconto no pagamento é real e os portes grátis compensam montar kits. Poupei quase €13 na última compra.',
     stars: 5,
     verified: true,
     product: 'Kit Imunidade',

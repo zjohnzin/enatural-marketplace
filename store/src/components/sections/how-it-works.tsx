@@ -46,7 +46,7 @@ const steps = [
     number: '03',
     title: 'Receba com total confiança',
     description:
-      'Pagamento seguro, rastreio em tempo real e apoio ao cliente humanizado no WhatsApp. Satisfação garantida ou devolução em 7 dias.',
+      'Pagamento seguro, rastreio em tempo real e apoio ao cliente humanizado no WhatsApp. Satisfação garantida ou devolução em 14 dias.',
     icon: (
       <svg
         viewBox="0 0 24 24"

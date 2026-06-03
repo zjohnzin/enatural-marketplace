@@ -10,14 +10,15 @@
 import type { CartItem } from './types'
 
 /**
- * Free shipping threshold in BRL.
- * Reads from NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD env var, defaults to 200.
+ * Free shipping threshold in BRL (the underlying prices are in BRL; the UI
+ * converts to EUR via formatEUR). 150 BRL = €25 at the current rate.
+ * Reads from NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD env var, defaults to 150.
  */
 export const FREE_SHIPPING_THRESHOLD: number =
   typeof process !== 'undefined' &&
   process.env?.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD
     ? Number(process.env.NEXT_PUBLIC_FREE_SHIPPING_THRESHOLD)
-    : 200
+    : 150
 
 /**
  * Sum of (priceDiscount * quantity) for all items.

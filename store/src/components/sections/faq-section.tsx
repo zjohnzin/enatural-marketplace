@@ -8,7 +8,7 @@ const faqItems = [
   {
     question: 'Como funcionam os portes grátis?',
     answer:
-      'Compras acima de R$150 têm portes grátis para todo o país. O prazo médio de entrega é de 3 a 7 dias úteis, com rastreio em tempo real através do seu painel de encomendas.',
+      'Compras acima de €25 têm portes grátis para todo o país. O prazo médio de entrega é de 3 a 7 dias úteis, com rastreio em tempo real através do seu painel de encomendas.',
   },
   {
     question: 'Os suplementos são realmente naturais?',
@@ -18,7 +18,7 @@ const faqItems = [
   {
     question: 'Posso trocar ou devolver se não gostar?',
     answer:
-      'Tem até 7 dias após a receção para solicitar a troca ou devolução sem burocracia. Basta entrar em contacto através do nosso WhatsApp que resolvemos rapidamente.',
+      'Tem até 14 dias após a receção para solicitar a troca ou devolução sem burocracia. Basta entrar em contacto através do nosso WhatsApp que resolvemos rapidamente.',
   },
   {
     question: 'Quais as formas de pagamento aceites?',

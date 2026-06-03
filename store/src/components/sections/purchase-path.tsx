@@ -19,10 +19,10 @@ const shortcuts = [
   },
   {
     eyebrow: 'Primeira compra',
-    title: 'Produtos a partir de R$29,90',
+    title: 'Produtos a partir de €4,99',
     description:
       'Entrada acessível para conhecer a qualidade GE Naturais. Comece aos poucos, volte sempre.',
-    filterTarget: 'Ate R$50',
+    filterTarget: 'Até €8',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
@@ -46,9 +46,9 @@ const shortcuts = [
 
 const filterPills = [
   'Mais Vendidos',
-  'Ate R$50',
+  'Até €8',
   'Vegano',
-  'Sem Gluten',
+  'Sem Glúten',
   'Zero Lactose',
   'Imunidade',
   'Energia',
